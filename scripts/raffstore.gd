@@ -11,7 +11,7 @@ extends Node3D
 const SCHALTER_LAYER: int = 8        # eigener Layer, damit Schalter nie das Gehen blockieren
 const NEIGUNGEN: Array[float] = [30.0, 60.0, 0.0]
 
-@export_file("*.json") var daten: String = "res://assets/raffstores.json"
+@export_file("*.json") var daten: String = "res://assets/Exportordner/raffstores.json"
 ## Nur diese Fenster (Namen aus der JSON). Leer = alle.
 @export var nur: PackedStringArray = []
 ## Prozent pro Sekunde
