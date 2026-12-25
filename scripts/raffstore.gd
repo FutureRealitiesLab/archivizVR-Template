@@ -9,6 +9,7 @@
 ##
 ## Die Bedienung gilt für jede Area3D auf SCHALTER_LAYER mit meta "trigger" (und optional "grip"),
 ## also auch für die Drehflügel aus drehfenster.gd.
+## Knoten der Gruppe "greifbar" (greife/ziehe) haben beim Grip Vorrang vor dem Zielstrahl.
 extends Node3D
 
 const SCHALTER_LAYER: int = 8        # eigener Layer, damit Schalter nie das Gehen blockieren
@@ -21,7 +22,7 @@ const NEIGUNGEN: Array[float] = [30.0, 60.0, 0.0]
 @export var tempo: float = 20.0
 
 var _stores: Array[Dictionary] = []
-var _haende: Array[Dictionary] = []   # je Controller: aim, strahl, trigger, grip
+var _haende: Array[Dictionary] = []   # je Controller: aim, strahl, trigger, grip, gefasst
 var _zielpunkt: CanvasLayer
 var _klick := 0                      # Mausklick, wird im Physik-Schritt ausgewertet
 var _lamellen_material: ShaderMaterial
@@ -221,17 +222,38 @@ func _bediene(hand: Dictionary) -> void:
 	var aim: XRController3D = hand.aim
 	var strahl: MeshInstance3D = hand.strahl
 	var von := aim.global_position
+	var trigger := aim.is_button_pressed("trigger_click")
+	var grip := aim.is_button_pressed("grip_click")
+
+	# Ein gefasster Griff folgt der Hand, bis Grip losgelassen wird
+	if not hand.gefasst.is_empty() and grip:
+		strahl.visible = false
+		hand.gefasst.knoten.ziehe(hand.gefasst, von)
+		hand.trigger = trigger
+		return
+	hand.gefasst = {}
+	if grip and not hand.grip:
+		for knoten in get_tree().get_nodes_in_group("greifbar"):
+			var gefasst: Dictionary = knoten.greife(von)
+			if not gefasst.is_empty():
+				gefasst.knoten = knoten
+				hand.gefasst = gefasst
+				hand.grip = true
+				aim.trigger_haptic_pulse("haptic", 0.0, 0.6, 0.05, 0.0)
+				return
+
 	var treffer := _ziel_unter(von, -aim.global_basis.z)
 	strahl.visible = not treffer.is_empty()
 	if strahl.visible:
 		var laenge := von.distance_to(treffer.position)
 		strahl.scale.z = laenge
 		strahl.position = Vector3(0, 0, -laenge * 0.5)
-	for taste: String in ["trigger", "grip"]:
-		var gedrueckt := aim.is_button_pressed(taste + "_click")
-		if gedrueckt and not hand[taste] and treffer and treffer.collider.has_meta(taste):
-			treffer.collider.get_meta(taste).call()
-		hand[taste] = gedrueckt
+	if trigger and not hand.trigger and treffer and treffer.collider.has_meta("trigger"):
+		treffer.collider.get_meta("trigger").call()
+	if grip and not hand.grip and treffer and treffer.collider.has_meta("grip"):
+		treffer.collider.get_meta("grip").call()
+	hand.trigger = trigger
+	hand.grip = grip
 
 
 ## Je Hand ein zweiter Knoten mit "aim"-Pose (zeigt nach vorn, anders als "grip").
@@ -254,7 +276,7 @@ func _erzeuge_zielstrahlen() -> void:
 		strahl.mesh = box
 		strahl.visible = false
 		aim.add_child(strahl)
-		_haende.append({"aim": aim, "strahl": strahl, "trigger": false, "grip": false})
+		_haende.append({"aim": aim, "strahl": strahl, "trigger": false, "grip": false, "gefasst": {}})
 
 
 func _unhandled_input(event: InputEvent) -> void:
