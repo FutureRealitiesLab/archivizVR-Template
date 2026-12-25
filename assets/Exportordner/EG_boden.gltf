@@ -1,8 +1,11 @@
 {
 	"asset":{
-		"generator":"Khronos glTF Blender I/O v5.1.18",
+		"generator":"Khronos glTF Blender I/O v5.3.43",
 		"version":"2.0"
 	},
+	"extensionsUsed":[
+		"KHR_materials_unlit"
+	],
 	"scene":0,
 	"scenes":[
 		{
@@ -16,12 +19,7 @@
 	"nodes":[
 		{
 			"mesh":0,
-			"name":"Boden.006",
-			"scale":[
-				1,
-				0.5,
-				1
-			],
+			"name":"Boden.001",
 			"translation":[
 				16.250099182128906,
 				-0.14999999105930328,
@@ -30,12 +28,7 @@
 		},
 		{
 			"mesh":1,
-			"name":"Boden.007",
-			"scale":[
-				1,
-				0.5,
-				1
-			],
+			"name":"Boden.002",
 			"translation":[
 				16.250099182128906,
 				-0.29999998211860657,
@@ -46,31 +39,22 @@
 	"materials":[
 		{
 			"doubleSided":true,
-			"name":"Parkett.001",
+			"extensions":{
+				"KHR_materials_unlit":{}
+			},
+			"name":"Baked_EG_boden",
 			"pbrMetallicRoughness":{
 				"baseColorTexture":{
 					"index":0
 				},
-				"metallicFactor":0
-			}
-		},
-		{
-			"doubleSided":true,
-			"name":"Beton_Rough",
-			"pbrMetallicRoughness":{
-				"baseColorFactor":[
-					0.3583049178123474,
-					0.3314575254917145,
-					0.36859366297721863,
-					1
-				],
-				"metallicFactor":0
+				"metallicFactor":0,
+				"roughnessFactor":0.9
 			}
 		}
 	],
 	"meshes":[
 		{
-			"name":"B\u00e9zierCurve.014",
+			"name":"Boden.001",
 			"primitives":[
 				{
 					"attributes":{
@@ -84,7 +68,7 @@
 			]
 		},
 		{
-			"name":"B\u00e9zierCurve.015",
+			"name":"Boden.002",
 			"primitives":[
 				{
 					"attributes":{
@@ -92,8 +76,8 @@
 						"NORMAL":5,
 						"TEXCOORD_0":6
 					},
-					"indices":3,
-					"material":1
+					"indices":7,
+					"material":0
 				}
 			]
 		}
@@ -107,18 +91,18 @@
 	"images":[
 		{
 			"mimeType":"image/jpeg",
-			"name":"eicheindustrie.jpg",
-			"uri":"eicheindustrie.jpg.jpg"
+			"name":"EG_boden",
+			"uri":"EG_boden.jpg"
 		}
 	],
 	"accessors":[
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":60,
+			"count":58,
 			"max":[
 				9.18558120727539,
-				0.29999998211860657,
+				0.14999999105930328,
 				4.76837158203125e-07
 			],
 			"min":[
@@ -131,13 +115,13 @@
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":60,
+			"count":58,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":60,
+			"count":58,
 			"type":"VEC2"
 		},
 		{
@@ -149,10 +133,10 @@
 		{
 			"bufferView":4,
 			"componentType":5126,
-			"count":60,
+			"count":58,
 			"max":[
 				9.18558120727539,
-				0.29999998211860657,
+				0.14999999105930328,
 				4.76837158203125e-07
 			],
 			"min":[
@@ -165,58 +149,70 @@
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":60,
+			"count":58,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":60,
+			"count":58,
 			"type":"VEC2"
+		},
+		{
+			"bufferView":7,
+			"componentType":5123,
+			"count":120,
+			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":720,
+			"byteLength":696,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":720,
-			"byteOffset":720,
+			"byteLength":696,
+			"byteOffset":696,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":480,
-			"byteOffset":1440,
+			"byteLength":464,
+			"byteOffset":1392,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":240,
-			"byteOffset":1920,
+			"byteOffset":1856,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":720,
-			"byteOffset":2160,
+			"byteLength":696,
+			"byteOffset":2096,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":720,
-			"byteOffset":2880,
+			"byteLength":696,
+			"byteOffset":2792,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":480,
-			"byteOffset":3600,
+			"byteLength":464,
+			"byteOffset":3488,
 			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":240,
+			"byteOffset":3952,
+			"target":34963
 		}
 	],
 	"samplers":[
@@ -227,7 +223,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":4080,
+			"byteLength":4192,
 			"uri":"EG_boden.bin"
 		}
 	]

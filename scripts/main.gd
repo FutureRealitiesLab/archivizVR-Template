@@ -31,6 +31,11 @@ func _ready() -> void:
 	SceneManager.load_scene(startup_scene, false)
 	await SceneManager.scene_loaded
 
+	# Startposition aus der Szene übernehmen, falls dort ein SpawnPoint liegt
+	var spawn: Node3D = get_node_or_null("World/NavigationPoints/SpawnPoint")
+	if spawn:
+		XRManager.spawn_position = spawn.global_position + Vector3.UP * 0.1
+
 	# XR initialisieren (spawnt Player automatisch)
 	XRManager.initialize()
 
