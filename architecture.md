@@ -108,11 +108,11 @@ XRManager.set_render_scale(scale: float)  # 0.5–2.0, live tuning
 | MSAA | 4x | Anti-aliasing |
 | TAA | off | Ghosting on head movement |
 | Render scale | 1.0 | Quest 2 native per-eye res |
-| VRS | disabled | Conflicts with Meta FFR Extension |
-| Foveation | Level 2 | Via `project.godot`, handled by vendor plugin |
+| VRS | `VRS_XR` | Required for foveation on the Mobile renderer (target: Pico) |
+| Foveation | Level 2, eye tracking off | Via `project.godot`; eye tracking can crash the Pico runtime |
 | Physics FPS | 90 Hz | Matches Quest 2 display rate |
 | Tonemapper | Filmic | Warm, cinematic look |
-| Glow | on (0.4) | Subtle bloom |
+| Glow | off | Post effects disable foveation |
 | SDFGI / SSAO / SSR | off | Not available in Mobile renderer |
 
 **FPV Rendering Profile** (`_configure_rendering_for_fpv()`):

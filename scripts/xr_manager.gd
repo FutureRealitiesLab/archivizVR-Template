@@ -250,41 +250,37 @@ func _configure_rendering_for_vr() -> void:
 	vp.scaling_3d_scale = VR_RENDER_SCALE
 	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
 
-	# MSAA 4x – in gl_compatibility problemlos, kein Subpass-Konflikt
+	# MSAA 4x
 	# TAA in VR deaktivieren (erzeugt Ghosting bei Kopfbewegung)
 	vp.msaa_3d = Viewport.MSAA_4X
 	vp.use_taa = false
 	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
 
-	# Foveated Rendering über project.godot (openxr/foveation_level=2) geregelt.
-	# VRS_XR NICHT setzen – kollidiert mit der Meta-eigenen FFR-Extension.
-	vp.vrs_mode = Viewport.VRS_DISABLED
+	# Foveated Rendering (Zielgerät Pico): Stärke in project.godot (openxr/foveation_level).
+	# Der Mobile-Renderer braucht dafür zusätzlich VRS_XR.
+	# Meta-Sicherheitsvariante (zurückgestellt): VRS_DISABLED, Stand Commit 1ad4b90.
+	vp.vrs_mode = Viewport.VRS_XR
 
 	# Physics für 90Hz
 	Engine.physics_ticks_per_second = PHYSICS_FPS_VR
 
-	# Umgebungsqualität für gl_compatibility:
-	# SDFGI/SSAO/SSIL/SSR sind in gl_compatibility nicht verfügbar → deaktivieren.
-	# Tonemapping und Glow funktionieren und verbessern die Bildqualität deutlich.
+	# Umgebungsqualität für den Mobile-Renderer:
+	# SDFGI/SSAO/SSIL/SSR sind hier nicht verfügbar → deaktivieren.
+	# Glow bleibt aus, weil Post-Effekte das Foveated Rendering abschalten.
 	var world_env: WorldEnvironment = _find_world_environment()
 	if world_env and world_env.environment:
 		var env: Environment = world_env.environment
-		env.sdfgi_enabled = false   # Nicht in gl_compatibility
-		env.ssao_enabled = false    # Nicht in gl_compatibility
-		env.ssil_enabled = false    # Nicht in gl_compatibility
-		env.ssr_enabled = false     # Nicht in gl_compatibility
+		env.sdfgi_enabled = false
+		env.ssao_enabled = false
+		env.ssil_enabled = false
+		env.ssr_enabled = false
 		# Filmic Tonemapping: warme, filmische Wirkung – ideal für Architekturviz
 		env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 		env.tonemap_exposure = 1.0
 		env.tonemap_white = 6.0
-		# Glow: subtiler Bloom-Effekt für Lichter und helle Flächen
-		env.glow_enabled = true
-		env.glow_normalized = true
-		env.glow_intensity = 0.4
-		env.glow_bloom = 0.05
-		env.glow_blend_mode = Environment.GLOW_BLEND_MODE_ADDITIVE
+		env.glow_enabled = false
 
-	print("XRManager: VR-Rendering konfiguriert (gl_compatibility, MSAA 4x, Filmic Tonemapping, Glow).")
+	print("XRManager: VR-Rendering konfiguriert (Mobile, MSAA 4x, Foveation, Filmic Tonemapping).")
 
 
 func _configure_rendering_for_fpv() -> void:

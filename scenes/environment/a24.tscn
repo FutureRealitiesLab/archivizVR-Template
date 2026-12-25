@@ -79,7 +79,6 @@ ambient_light_source = 3
 ambient_light_sky_contribution = 0.5
 tonemap_mode = 2
 tonemap_white = 6.0
-glow_enabled = true
 glow_normalized = true
 glow_intensity = 0.4
 glow_bloom = 0.05
@@ -106,6 +105,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.50937, 0, -14.224901)
 [node name="______________________________________________1" type="Node" parent="." unique_id=552547203]
 
 [node name="lichter2" type="Node3D" parent="." unique_id=551810738]
+visible = false
 
 [node name="Point" type="OmniLight3D" parent="lichter2" unique_id=1982845932]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 19.39442, 5.6711535, -14.614522)
