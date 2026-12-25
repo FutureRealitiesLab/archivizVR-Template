@@ -166,7 +166,7 @@ shadow_mesh = SubResource("ArrayMesh_2ok2m")
 [node name="SceneChanger" type="Node" parent="." unique_id=482910371]
 script = ExtResource("1_eaxre")
 next_scene = "res://scenes/environment/a24.tscn"
-previous_scene = "res://scenes/environment/a_24_sleep2"
+previous_scene = "res://scenes/environment/a_24_sleep2.tscn"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1095599563]
 environment = SubResource("Environment_1")
