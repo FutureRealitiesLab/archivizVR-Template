@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dp2frlebl33lp" path="res://scripts/scene_changer.gd" id="36_scchg"]
 [ext_resource type="Script" path="res://scripts/raffstore.gd" id="37_raff"]
+[ext_resource type="Script" path="res://scripts/drehfenster.gd" id="38_dreh"]
 [ext_resource type="PackedScene" uid="uid://c2h7mhpibjt3f" path="res://assets/Exportordner/BadLayout_2.gltf" id="n0"]
 [ext_resource type="PackedScene" uid="uid://d2qgbfd1lcyys" path="res://assets/Exportordner/Bath_Towel_Set.001.gltf" id="n1"]
 [ext_resource type="PackedScene" uid="uid://bccwdlf2ukr6q" path="res://assets/Exportordner/Bathroom_Faucet_Steel.gltf" id="n2"]
@@ -89,6 +90,9 @@ glow_blend_mode = 2
 
 [node name="Raffstores" type="Node3D" parent="."]
 script = ExtResource("37_raff")
+
+[node name="Drehfenster" type="Node" parent="."]
+script = ExtResource("38_dreh")
 
 [node name="SceneChanger" type="Node" parent="." unique_id=482910371]
 script = ExtResource("36_scchg")

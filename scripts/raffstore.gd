@@ -4,8 +4,11 @@
 ## die Lamellen, die Endschiene und innen einen Schalter. Kasten und Führungsschienen
 ## stecken im exportierten Modell (dort immer 0 % = offen).
 ##
-## Bedienung: VR: mit dem rechten Controller auf den Schalter zielen, Trigger = fahren/stoppen,
+## Bedienung: VR: mit einem der beiden Controller auf den Schalter zielen, Trigger = fahren/stoppen,
 ## Grip = Lamellenneigung. Desktop: Blick auf den Schalter, linke / rechte Maustaste.
+##
+## Die Bedienung gilt für jede Area3D auf SCHALTER_LAYER mit meta "trigger" (und optional "grip"),
+## also auch für die Drehflügel aus drehfenster.gd.
 extends Node3D
 
 const SCHALTER_LAYER: int = 8        # eigener Layer, damit Schalter nie das Gehen blockieren
@@ -18,10 +21,7 @@ const NEIGUNGEN: Array[float] = [30.0, 60.0, 0.0]
 @export var tempo: float = 20.0
 
 var _stores: Array[Dictionary] = []
-var _aim: XRController3D
-var _strahl: MeshInstance3D
-var _trigger_alt := false
-var _grip_alt := false
+var _haende: Array[Dictionary] = []   # je Controller: aim, strahl, trigger, grip
 var _zielpunkt: CanvasLayer
 var _klick := 0                      # Mausklick, wird im Physik-Schritt ausgewertet
 var _lamellen_material: ShaderMaterial
@@ -133,13 +133,14 @@ func _setze_schalter(s: Dictionary) -> void:
 	var schalter := Area3D.new()
 	schalter.collision_layer = SCHALTER_LAYER
 	schalter.collision_mask = 0
-	schalter.set_meta("store", s)
+	schalter.set_meta("trigger", schalte.bind(s))
+	schalter.set_meta("grip", neige.bind(s))
 	wurzel.add_child(schalter)
 	schalter.position = lokal
 
 	var form := CollisionShape3D.new()
 	var quader := BoxShape3D.new()
-	quader.size = Vector3(0.14, 0.18, 0.04)
+	quader.size = Vector3(0.28, 0.36, 0.08)      # doppelt so groß wie die Platte braucht
 	form.shape = quader
 	schalter.add_child(form)
 
@@ -200,7 +201,7 @@ func _ziel_unter(von: Vector3, richtung: Vector3) -> Dictionary:
 	var q := PhysicsRayQueryParameters3D.create(von, von + richtung * 5.0, SCHALTER_LAYER | 1)
 	q.collide_with_areas = true
 	var treffer := get_world_3d().direct_space_state.intersect_ray(q)
-	if treffer and treffer.collider is Area3D and treffer.collider.has_meta("store"):
+	if treffer and treffer.collider is Area3D and treffer.collider.has_meta("trigger"):
 		return treffer
 	return {}
 
@@ -209,46 +210,51 @@ func _physics_process(_delta: float) -> void:
 	if not XRManager.is_vr_active():
 		_desktop_klick()
 		return
-	if not is_instance_valid(_aim):
-		_erzeuge_zielstrahl()
+	if _haende.is_empty():
+		_erzeuge_zielstrahlen()
 		return
-	var von := _aim.global_position
-	var treffer := _ziel_unter(von, -_aim.global_basis.z)
-	_strahl.visible = not treffer.is_empty()
-	if _strahl.visible:
+	for hand in _haende:
+		_bediene(hand)
+
+
+func _bediene(hand: Dictionary) -> void:
+	var aim: XRController3D = hand.aim
+	var strahl: MeshInstance3D = hand.strahl
+	var von := aim.global_position
+	var treffer := _ziel_unter(von, -aim.global_basis.z)
+	strahl.visible = not treffer.is_empty()
+	if strahl.visible:
 		var laenge := von.distance_to(treffer.position)
-		_strahl.scale.z = laenge
-		_strahl.position = Vector3(0, 0, -laenge * 0.5)
-	var trigger := _aim.is_button_pressed("trigger_click")
-	var grip := _aim.is_button_pressed("grip_click")
-	if treffer:
-		if trigger and not _trigger_alt:
-			schalte(treffer.collider.get_meta("store"))
-		if grip and not _grip_alt:
-			neige(treffer.collider.get_meta("store"))
-	_trigger_alt = trigger
-	_grip_alt = grip
+		strahl.scale.z = laenge
+		strahl.position = Vector3(0, 0, -laenge * 0.5)
+	for taste: String in ["trigger", "grip"]:
+		var gedrueckt := aim.is_button_pressed(taste + "_click")
+		if gedrueckt and not hand[taste] and treffer and treffer.collider.has_meta(taste):
+			treffer.collider.get_meta(taste).call()
+		hand[taste] = gedrueckt
 
 
-## Zweiter Knoten für die rechte Hand mit "aim"-Pose (zeigt nach vorn, anders als "grip").
-func _erzeuge_zielstrahl() -> void:
+## Je Hand ein zweiter Knoten mit "aim"-Pose (zeigt nach vorn, anders als "grip").
+func _erzeuge_zielstrahlen() -> void:
 	var kamera := XRManager.get_camera()
 	if kamera == null:
 		return
-	_aim = XRController3D.new()
-	_aim.tracker = &"right_hand"
-	_aim.pose = &"aim"
-	kamera.get_parent().add_child(_aim)
-	_strahl = MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = Vector3(0.003, 0.003, 1.0)
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.albedo_color = Color(0.95, 0.55, 0.1)
+	var box := BoxMesh.new()
+	box.size = Vector3(0.003, 0.003, 1.0)
 	box.material = mat
-	_strahl.mesh = box
-	_strahl.visible = false
-	_aim.add_child(_strahl)
+	for tracker: StringName in [&"left_hand", &"right_hand"]:
+		var aim := XRController3D.new()
+		aim.tracker = tracker
+		aim.pose = &"aim"
+		kamera.get_parent().add_child(aim)
+		var strahl := MeshInstance3D.new()
+		strahl.mesh = box
+		strahl.visible = false
+		aim.add_child(strahl)
+		_haende.append({"aim": aim, "strahl": strahl, "trigger": false, "grip": false})
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -279,12 +285,12 @@ func _desktop_klick() -> void:
 	var treffer := _ziel_unter(kamera.global_position, -kamera.global_basis.z)
 	if treffer.is_empty():
 		return
-	if taste == MOUSE_BUTTON_LEFT:
-		schalte(treffer.collider.get_meta("store"))
-	else:
-		neige(treffer.collider.get_meta("store"))
+	var aktion := "trigger" if taste == MOUSE_BUTTON_LEFT else "grip"
+	if treffer.collider.has_meta(aktion):
+		treffer.collider.get_meta(aktion).call()
 
 
 func _exit_tree() -> void:
-	if is_instance_valid(_aim):
-		_aim.queue_free()
+	for hand in _haende:
+		if is_instance_valid(hand.aim):
+			hand.aim.queue_free()
