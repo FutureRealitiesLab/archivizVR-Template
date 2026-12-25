@@ -73,6 +73,9 @@ var _is_crouching: bool = false
 # ---------------------------------------------------------------------------
 
 func _ready() -> void:
+	# Die Treppenrampen sind in den Wendungen bis ca. 70° steil (Wände haben 90°)
+	floor_max_angle = deg_to_rad(75.0)
+
 	# Kamera einrichten
 	camera.fov = walk_fov
 	_target_fov = walk_fov

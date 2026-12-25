@@ -94,8 +94,8 @@ environment = SubResource("Environment_1")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1080872424]
 transform = Transform3D(0.866, -0.433, 0.25, 0, 0.5, 0.866, -0.5, -0.75, 0.433, 0, 8, 0)
+visible = false
 light_bake_mode = 1
-shadow_enabled = true
 
 [node name="NavigationPoints" type="Node3D" parent="." unique_id=1311637161]
 
@@ -372,8 +372,8 @@ omni_attenuation = 2.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.057644, -4.565833, -25.11764)
 
 [node name="ReflectionProbe5" type="ReflectionProbe" parent="LightmapGI" unique_id=949083221]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.030056, 6.0292335, 17.91485)
-size = Vector3(11.4187565, 5.0137577, 6.2615557)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.664675, 6.0292335, 18.166214)
+size = Vector3(9.35713, 5.0137577, 4.2912188)
 box_projection = true
 
 [node name="ReflectionProbe" type="ReflectionProbe" parent="LightmapGI" unique_id=2031695134]
@@ -398,7 +398,6 @@ box_projection = true
 
 [node name="ReflectionProbe7" type="ReflectionProbe" parent="LightmapGI" unique_id=1501186044]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.23774, 9.622144, 13.28413)
-update_mode = 1
 size = Vector3(6.9099903, 5.003165, 2.9954565)
 box_projection = true
 
