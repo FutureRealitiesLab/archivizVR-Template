@@ -27,6 +27,10 @@ SceneManager="*res://scripts/scene_manager.gd"
 window/size/viewport_width=2560
 window/size/viewport_height=1440
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/scene_list/plugin.cfg")
+
 [importer_defaults]
 
 texture={

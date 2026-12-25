@@ -207,27 +207,18 @@ All turns use this helper instead of `rotate_y()`. It compensates for the HMD of
 
 ---
 
-### `scene_changer.gd` — Szenen-Navigation
+### `scene_changer.gd` + `scene_list.gd` — Szenen-Navigation
 
-Attach to any environment scene as a plain `Node` child. Export-Variablen steuern, welche Szene beim Drücken von A (next) bzw. B (previous) geladen wird.
+Reihenfolge und An/Aus aller Szenen stehen zentral in `scenes/scene_list.tres`. Kein Pfad wird mehr eingetippt.
 
-```gdscript
-@export var next_scene: String = ""      # res://scenes/environment/foo.tscn
-@export var previous_scene: String = ""  # leer = kein Wechsel in diese Richtung
-```
+**Bearbeiten:** In einer beliebigen Szene den `SceneChanger`-Node auswählen; die Liste erscheint oben im Inspector (Plugin `addons/scene_list`).
+- Zeile ziehen: Reihenfolge ändern
+- Haken: Szene an/aus
+- Die oberste aktive Szene ist die Startszene
+- "Ordner…": Quellordner wählen (Standard `res://scenes/environment`)
+- "Neu einlesen": neue `.tscn` werden aktiv unten angehängt, gelöschte entfernt
 
-**Verhalten:**
-- Registriert sich in der Gruppe `"scene_changer"` – `xr_locomotion.gd` sucht den Node per Gruppen-Lookup, keine harte Referenz nötig.
-- **Preload on ready**: startet `ResourceLoader.load_threaded_request()` für `next_scene` und `previous_scene` im Hintergrund, sobald die Szene geladen ist. Beim tatsächlichen Wechsel ist die Ressource bereits im Cache → minimale Wartezeit.
-- **Sound**: spielt `assets/mixkit-modern-technology-select-3124.wav` über einen `AudioStreamPlayer` beim Button-Press.
-- **"Loading …" Label**: spawnt ein `Label3D` als Kind der aktiven Kamera (VR oder FPV), 1 m vor der Kamera leicht unterhalb der Mitte. Wird automatisch entfernt wenn `SceneManager.scene_loaded` feuert.
-- Guard: ignoriert Doppelklicks während ein Load läuft (`SceneManager.is_loading()`).
-- Fehlt der Node in einer Szene, passiert bei A/B nichts.
-
-**Neue Szene einbinden:**
-1. `SceneChanger`-Node (Typ `Node`, Script `res://scripts/scene_changer.gd`) zur Szene hinzufügen
-2. `next_scene` / `previous_scene` als vollständige `res://`-Pfade setzen
-3. In der Vorgängerszene `next_scene` auf die neue Szene zeigen lassen
+**Zur Laufzeit:** A = nächste, B = vorherige aktive Szene, am Ende wird umgebrochen. Eine neue Szene braucht einen `SceneChanger`-Node (Typ `Node`, Script `res://scripts/scene_changer.gd`), sonst tun A/B dort nichts. Umbenannte Szenen erscheinen nach "Neu einlesen" als neue Einträge.
 
 ---
 
@@ -347,7 +338,7 @@ common/physics_fps = 90
 4. Create new scene in `scenes/environment/`, drag GLTF assets in
 5. Add `StaticBody3D` + `CollisionShape3D` on **Collision Layer 1** for walkable floors
 6. Add `WorldEnvironment` + `DirectionalLight3D`
-7. Add a `SceneChanger` node (type `Node`, script `res://scripts/scene_changer.gd`), set `next_scene` and/or `previous_scene`
+7. Add a `SceneChanger` node (type `Node`, script `res://scripts/scene_changer.gd`), then click "Neu einlesen" in its inspector list and drag the scene into place
 8. Set `startup_scene` in `main.gd` or call at runtime:
    ```gdscript
    SceneManager.load_scene("res://scenes/environment/your_scene.tscn")

@@ -1,26 +1,32 @@
 class_name SceneChanger
 extends Node
 
-@export var next_scene: String = ""
-@export var previous_scene: String = ""
+## Reihenfolge und An/Aus: zentrale Liste, im Inspector dieses Nodes bearbeitbar.
+const LIST_PATH := "res://scenes/scene_list.tres"
 
 var _audio: AudioStreamPlayer
 
 func _ready() -> void:
 	add_to_group("scene_changer")
-	_preload_scenes()
+	# Deferred: SceneManager setzt den aktuellen Pfad erst nach add_child().
+	_preload_scenes.call_deferred()
 	_setup_audio()
 
 func go_next() -> void:
-	if next_scene != "":
-		_trigger(next_scene)
+	_trigger(_neighbour(1))
 
 func go_previous() -> void:
-	if previous_scene != "":
-		_trigger(previous_scene)
+	_trigger(_neighbour(-1))
+
+func _neighbour(step: int) -> String:
+	var list: Resource = load(LIST_PATH)
+	var current := SceneManager.get_current_scene_path()
+	var target: String = list.neighbour(current, step)
+	return "" if target == current else target
 
 func _preload_scenes() -> void:
-	for path in [next_scene, previous_scene]:
+	for step in [1, -1]:
+		var path := _neighbour(step)
 		if path != "":
 			ResourceLoader.load_threaded_request(path, "PackedScene")
 
@@ -30,7 +36,7 @@ func _setup_audio() -> void:
 	add_child(_audio)
 
 func _trigger(scene_path: String) -> void:
-	if SceneManager.is_loading():
+	if scene_path == "" or SceneManager.is_loading():
 		return
 	if _audio.stream:
 		_audio.play()

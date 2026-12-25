@@ -28,7 +28,9 @@ func _ready() -> void:
 	XRManager.spawn_position = Vector3(0.0, 0.1, 5.0)
 
 	# Startszene laden
-	SceneManager.load_scene(startup_scene, false)
+	# Oberste aktive Szene der Szenenliste startet, startup_scene ist nur Reserve
+	var first: String = load("res://scenes/scene_list.tres").first()
+	SceneManager.load_scene(first if first != "" else startup_scene, false)
 	await SceneManager.scene_loaded
 
 	# Startposition aus der Szene übernehmen, falls dort ein SpawnPoint liegt
