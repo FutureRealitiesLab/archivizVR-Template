@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://uotc4vvjy8nn"]
 
 [ext_resource type="Script" uid="uid://dp2frlebl33lp" path="res://scripts/scene_changer.gd" id="36_scchg"]
-
 [ext_resource type="PackedScene" uid="uid://c2h7mhpibjt3f" path="res://assets/Exportordner/BadLayout_2.gltf" id="n0"]
 [ext_resource type="PackedScene" uid="uid://d2qgbfd1lcyys" path="res://assets/Exportordner/Bath_Towel_Set.001.gltf" id="n1"]
 [ext_resource type="PackedScene" uid="uid://bccwdlf2ukr6q" path="res://assets/Exportordner/Bathroom_Faucet_Steel.gltf" id="n2"]
@@ -395,8 +394,14 @@ size = Vector3(4.453348, 5.0137577, 4.854896)
 box_projection = true
 
 [node name="ReflectionProbe2" type="ReflectionProbe" parent="LightmapGI" unique_id=441544841]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.226427, 8.774623, 10.739574)
-size = Vector3(6.8873634, 6.698206, 8.319565)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.226427, 9.431841, 10.678939)
+size = Vector3(6.8873634, 5.383771, 2.1565533)
+box_projection = true
+
+[node name="ReflectionProbe7" type="ReflectionProbe" parent="LightmapGI" unique_id=1501186044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.23774, 9.622144, 13.28413)
+update_mode = 1
+size = Vector3(6.9099903, 5.003165, 2.9954565)
 box_projection = true
 
 [node name="ReflectionProbe6" type="ReflectionProbe" parent="LightmapGI" unique_id=482417220]
@@ -406,132 +411,132 @@ box_projection = true
 
 [node name="______________________________________________2" type="Node" parent="." unique_id=972022452]
 
-[node name="Modell" type="Node3D" parent="."]
+[node name="Modell" type="Node3D" parent="." unique_id=530180778]
 
-[node name="BadLayout_2" parent="Modell" instance=ExtResource("n0")]
+[node name="BadLayout_2" parent="Modell" unique_id=188992165 instance=ExtResource("n0")]
 
-[node name="Bath_Towel_Set_001" parent="Modell" instance=ExtResource("n1")]
+[node name="Bath_Towel_Set_001" parent="Modell" unique_id=944227690 instance=ExtResource("n1")]
 
-[node name="Bathroom_Faucet_Steel" parent="Modell" instance=ExtResource("n2")]
+[node name="Bathroom_Faucet_Steel" parent="Modell" unique_id=158894122 instance=ExtResource("n2")]
 
-[node name="Bike1" parent="Modell" instance=ExtResource("n3")]
+[node name="Bike1" parent="Modell" unique_id=998106396 instance=ExtResource("n3")]
 
-[node name="Books_004" parent="Modell" instance=ExtResource("n4")]
+[node name="Books_004" parent="Modell" unique_id=280420136 instance=ExtResource("n4")]
 
-[node name="DG_Fassade" parent="Modell" instance=ExtResource("n5")]
+[node name="DG_Fassade" parent="Modell" unique_id=4795327 instance=ExtResource("n5")]
 
-[node name="Dach_Aussen" parent="Modell" instance=ExtResource("n6")]
+[node name="Dach_Aussen" parent="Modell" unique_id=2147101773 instance=ExtResource("n6")]
 
-[node name="Dach_Hochbett" parent="Modell" instance=ExtResource("n7")]
+[node name="Dach_Hochbett" parent="Modell" unique_id=601480955 instance=ExtResource("n7")]
 
-[node name="Dach_Innen_001" parent="Modell" instance=ExtResource("n8")]
+[node name="Dach_Innen_001" parent="Modell" unique_id=1897369551 instance=ExtResource("n8")]
 
-[node name="Dach_PV" parent="Modell" instance=ExtResource("n9")]
+[node name="Dach_PV" parent="Modell" unique_id=1286498352 instance=ExtResource("n9")]
 
-[node name="Dachfenster" parent="Modell" instance=ExtResource("n10")]
+[node name="Dachfenster" parent="Modell" unique_id=519388367 instance=ExtResource("n10")]
 
-[node name="Decor_Shelf" parent="Modell" instance=ExtResource("n11")]
+[node name="Decor_Shelf" parent="Modell" unique_id=1122539695 instance=ExtResource("n11")]
 
-[node name="EG_3D" parent="Modell" instance=ExtResource("n12")]
+[node name="EG_3D" parent="Modell" unique_id=1106574970 instance=ExtResource("n12")]
 
-[node name="EG_Aussen" parent="Modell" instance=ExtResource("n13")]
+[node name="EG_Aussen" parent="Modell" unique_id=604926528 instance=ExtResource("n13")]
 
-[node name="EG_Aussenwände" parent="Modell" instance=ExtResource("n14")]
+[node name="EG_Aussenwände" parent="Modell" unique_id=227673886 instance=ExtResource("n14")]
 
-[node name="EG_Fassade" parent="Modell" instance=ExtResource("n15")]
+[node name="EG_Fassade" parent="Modell" unique_id=158140348 instance=ExtResource("n15")]
 
-[node name="EG_Fenster" parent="Modell" instance=ExtResource("n16")]
+[node name="EG_Fenster" parent="Modell" unique_id=237330118 instance=ExtResource("n16")]
 
-[node name="EG_Frühstücksecke" parent="Modell" instance=ExtResource("n17")]
+[node name="EG_Frühstücksecke" parent="Modell" unique_id=1754525656 instance=ExtResource("n17")]
 
-[node name="EG_Laufschiene" parent="Modell" instance=ExtResource("n18")]
+[node name="EG_Laufschiene" parent="Modell" unique_id=1536028651 instance=ExtResource("n18")]
 
-[node name="EG_Licht" parent="Modell" instance=ExtResource("n19")]
+[node name="EG_Licht" parent="Modell" unique_id=1711794035 instance=ExtResource("n19")]
 
-[node name="EG_Möbel" parent="Modell" instance=ExtResource("n20")]
+[node name="EG_Möbel" parent="Modell" unique_id=1196035513 instance=ExtResource("n20")]
 
-[node name="EG_Treppe_-_Stahl" parent="Modell" instance=ExtResource("n21")]
+[node name="EG_Treppe_-_Stahl" parent="Modell" unique_id=199407274 instance=ExtResource("n21")]
 
-[node name="EG_Türen" parent="Modell" instance=ExtResource("n22")]
+[node name="EG_Türen" parent="Modell" unique_id=515211643 instance=ExtResource("n22")]
 
-[node name="EG_boden" parent="Modell" instance=ExtResource("n23")]
+[node name="EG_boden" parent="Modell" unique_id=1412737267 instance=ExtResource("n23")]
 
-[node name="Fassade" parent="Modell" instance=ExtResource("n24")]
+[node name="Fassade" parent="Modell" unique_id=1161464140 instance=ExtResource("n24")]
 
-[node name="Garten_Landschaft" parent="Modell" instance=ExtResource("n25")]
+[node name="Garten_Landschaft" parent="Modell" unique_id=589914447 instance=ExtResource("n25")]
 
-[node name="Garten_Rasen" parent="Modell" instance=ExtResource("n26")]
+[node name="Garten_Rasen" parent="Modell" unique_id=696156329 instance=ExtResource("n26")]
 
-[node name="Garten_Stuff" parent="Modell" instance=ExtResource("n27")]
+[node name="Garten_Stuff" parent="Modell" unique_id=258658179 instance=ExtResource("n27")]
 
-[node name="Hanging_Towel_001" parent="Modell" instance=ExtResource("n28")]
+[node name="Hanging_Towel_001" parent="Modell" unique_id=1236772457 instance=ExtResource("n28")]
 
-[node name="Hecken" parent="Modell" instance=ExtResource("n29")]
+[node name="Hecken" parent="Modell" unique_id=1357719994 instance=ExtResource("n29")]
 
-[node name="Magnetic_Track_LED-Spot_Light" parent="Modell" instance=ExtResource("n30")]
+[node name="Magnetic_Track_LED-Spot_Light" parent="Modell" unique_id=604996992 instance=ExtResource("n30")]
 
-[node name="Nische_1_001" parent="Modell" instance=ExtResource("n31")]
+[node name="Nische_1_001" parent="Modell" unique_id=1507769094 instance=ExtResource("n31")]
 
-[node name="Nische_2_001" parent="Modell" instance=ExtResource("n32")]
+[node name="Nische_2_001" parent="Modell" unique_id=1921764613 instance=ExtResource("n32")]
 
-[node name="OG_3D" parent="Modell" instance=ExtResource("n33")]
+[node name="OG_3D" parent="Modell" unique_id=692503364 instance=ExtResource("n33")]
 
-[node name="OG_Bad-Essentials" parent="Modell" instance=ExtResource("n34")]
+[node name="OG_Bad-Essentials" parent="Modell" unique_id=551178089 instance=ExtResource("n34")]
 
-[node name="OG_Fassade" parent="Modell" instance=ExtResource("n35")]
+[node name="OG_Fassade" parent="Modell" unique_id=1054595224 instance=ExtResource("n35")]
 
-[node name="OG_Fenster" parent="Modell" instance=ExtResource("n36")]
+[node name="OG_Fenster" parent="Modell" unique_id=1892036075 instance=ExtResource("n36")]
 
-[node name="OG_Hausbau" parent="Modell" instance=ExtResource("n37")]
+[node name="OG_Hausbau" parent="Modell" unique_id=331273950 instance=ExtResource("n37")]
 
-[node name="OG_Innenwände" parent="Modell" instance=ExtResource("n38")]
+[node name="OG_Innenwände" parent="Modell" unique_id=1156441365 instance=ExtResource("n38")]
 
-[node name="OG_Möbel" parent="Modell" instance=ExtResource("n39")]
+[node name="OG_Möbel" parent="Modell" unique_id=1509919485 instance=ExtResource("n39")]
 
-[node name="OG_Türen" parent="Modell" instance=ExtResource("n40")]
+[node name="OG_Türen" parent="Modell" unique_id=635804665 instance=ExtResource("n40")]
 
-[node name="SchlafzimmerLayout_03" parent="Modell" instance=ExtResource("n41")]
+[node name="SchlafzimmerLayout_03" parent="Modell" unique_id=206581087 instance=ExtResource("n41")]
 
-[node name="Towel_rack_001" parent="Modell" instance=ExtResource("n42")]
+[node name="Towel_rack_001" parent="Modell" unique_id=766715077 instance=ExtResource("n42")]
 
-[node name="UG" parent="Modell" instance=ExtResource("n43")]
+[node name="UG" parent="Modell" unique_id=312587565 instance=ExtResource("n43")]
 
-[node name="UG_3D_002" parent="Modell" instance=ExtResource("n44")]
+[node name="UG_3D_002" parent="Modell" unique_id=975993802 instance=ExtResource("n44")]
 
-[node name="UG_Türen" parent="Modell" instance=ExtResource("n45")]
+[node name="UG_Türen" parent="Modell" unique_id=730134153 instance=ExtResource("n45")]
 
-[node name="Umgebung" parent="Modell" instance=ExtResource("n46")]
+[node name="Umgebung" parent="Modell" unique_id=436235023 instance=ExtResource("n46")]
 
-[node name="Umgebung_K_00_00" parent="Modell" instance=ExtResource("n47")]
+[node name="Umgebung_K_00_00" parent="Modell" unique_id=1227647385 instance=ExtResource("n47")]
 
-[node name="Umgebung_K_00_01" parent="Modell" instance=ExtResource("n48")]
+[node name="Umgebung_K_00_01" parent="Modell" unique_id=2097932839 instance=ExtResource("n48")]
 
-[node name="Umgebung_K_00_02" parent="Modell" instance=ExtResource("n49")]
+[node name="Umgebung_K_00_02" parent="Modell" unique_id=1756990370 instance=ExtResource("n49")]
 
-[node name="Umgebung_K_00_03" parent="Modell" instance=ExtResource("n50")]
+[node name="Umgebung_K_00_03" parent="Modell" unique_id=778387148 instance=ExtResource("n50")]
 
-[node name="Umgebung_K_01_00" parent="Modell" instance=ExtResource("n51")]
+[node name="Umgebung_K_01_00" parent="Modell" unique_id=528393697 instance=ExtResource("n51")]
 
-[node name="Umgebung_K_01_01" parent="Modell" instance=ExtResource("n52")]
+[node name="Umgebung_K_01_01" parent="Modell" unique_id=1544085089 instance=ExtResource("n52")]
 
-[node name="Umgebung_K_01_02" parent="Modell" instance=ExtResource("n53")]
+[node name="Umgebung_K_01_02" parent="Modell" unique_id=2021916246 instance=ExtResource("n53")]
 
-[node name="Umgebung_K_01_03" parent="Modell" instance=ExtResource("n54")]
+[node name="Umgebung_K_01_03" parent="Modell" unique_id=298990370 instance=ExtResource("n54")]
 
-[node name="Umgebung_K_02_00" parent="Modell" instance=ExtResource("n55")]
+[node name="Umgebung_K_02_00" parent="Modell" unique_id=1578431664 instance=ExtResource("n55")]
 
-[node name="Umgebung_K_02_01" parent="Modell" instance=ExtResource("n56")]
+[node name="Umgebung_K_02_01" parent="Modell" unique_id=169841496 instance=ExtResource("n56")]
 
-[node name="Umgebung_K_02_02" parent="Modell" instance=ExtResource("n57")]
+[node name="Umgebung_K_02_02" parent="Modell" unique_id=1721173808 instance=ExtResource("n57")]
 
-[node name="Umgebung_K_02_03" parent="Modell" instance=ExtResource("n58")]
+[node name="Umgebung_K_02_03" parent="Modell" unique_id=1433072353 instance=ExtResource("n58")]
 
-[node name="Umgebung_K_03_00" parent="Modell" instance=ExtResource("n59")]
+[node name="Umgebung_K_03_00" parent="Modell" unique_id=659701796 instance=ExtResource("n59")]
 
-[node name="Umgebung_K_03_01" parent="Modell" instance=ExtResource("n60")]
+[node name="Umgebung_K_03_01" parent="Modell" unique_id=1275473394 instance=ExtResource("n60")]
 
-[node name="Umgebung_K_03_02" parent="Modell" instance=ExtResource("n61")]
+[node name="Umgebung_K_03_02" parent="Modell" unique_id=1028422729 instance=ExtResource("n61")]
 
-[node name="Umgebung_K_03_03" parent="Modell" instance=ExtResource("n62")]
+[node name="Umgebung_K_03_03" parent="Modell" unique_id=1547838722 instance=ExtResource("n62")]
 
-[node name="Kollision" parent="." instance=ExtResource("n63")]
+[node name="Kollision" parent="." unique_id=1003953826 instance=ExtResource("n63")]
