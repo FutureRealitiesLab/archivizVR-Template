@@ -1,0 +1,210 @@
+[
+ {
+  "name": "Bad.001_Raffstore",
+  "position": [
+   25.6208,
+   3.9593,
+   -13.67
+  ],
+  "yaw": 90.0,
+  "width": 1.5,
+  "height": 1.35,
+  "depth": 0.2,
+  "box_d": 0.16,
+  "box_h": 0.2,
+  "slat_w": 0.08,
+  "slat_tilt": 30.0
+ },
+ {
+  "name": "Cut-Früh.005_Raffstore",
+  "position": [
+   22.3077,
+   0.0,
+   -5.179
+  ],
+  "yaw": 0.0,
+  "width": 0.95,
+  "height": 2.45,
+  "depth": 0.2,
+  "box_d": 0.16,
+  "box_h": 0.2,
+  "slat_w": 0.08,
+  "slat_tilt": 30.0
+ },
+ {
+  "name": "Cut-Office.005_Raffstore",
+  "position": [
+   19.7434,
+   0.95,
+   -5.179
+  ],
+  "yaw": 0.0,
+  "width": 1.2549,
+  "height": 1.5,
+  "depth": 0.2,
+  "box_d": 0.16,
+  "box_h": 0.2,
+  "slat_w": 0.08,
+  "slat_tilt": 30.0
+ },
+ {
+  "name": "Cut-Office.006_Raffstore",
+  "position": [
+   16.0651,
+   3.16,
+   -11.5545
+  ],
+  "yaw": -90.0,
+  "width": 0.625,
+  "height": 2.2,
+  "depth": 0.2,
+  "box_d": 0.16,
+  "box_h": 0.2,
+  "slat_w": 0.08,
+  "slat_tilt": 30.0
+ },
+ {
+  "name": "Cut-Office.008_Raffstore",
+  "position": [
+   23.569,
+   0.0,
+   -16.7671
+  ],
+  "yaw": -180.0,
+  "width": 0.625,
+  "height": 2.45,
+  "depth": 0.2,
+  "box_d": 0.16,
+  "box_h": 0.2,
+  "slat_w": 0.08,
+  "slat_tilt": 30.0
+ },
+ {
+  "name": "Cut_BreakfastOffice.004_Raffstore",
+  "position": [
+   24.7544,
+   3.96,
+   -5.6615
+  ],
+  "yaw": 90.0,
+  "width": 2.0504,
+  "height": 1.35,
+  "depth": 0.2,
+  "box_d": 0.16,
+  "box_h": 0.2,
+  "slat_w": 0.08,
+  "slat_tilt": 30.0
+ },
+ {
+  "name": "Cut_BreakfastOffice.007_Raffstore",
+  "position": [
+   24.7544,
+   0.0,
+   -5.6615
+  ],
+  "yaw": 90.0,
+  "width": 2.05,
+  "height": 2.45,
+  "depth": 0.2,
+  "box_d": 0.16,
+  "box_h": 0.2,
+  "slat_w": 0.08,
+  "slat_tilt": 30.0
+ },
+ {
+  "name": "TürElement.001_Raffstore",
+  "position": [
+   16.0651,
+   3.16,
+   -15.9341
+  ],
+  "yaw": -90.0,
+  "width": 3.75,
+  "height": 2.2,
+  "depth": 0.2,
+  "box_d": 0.16,
+  "box_h": 0.2,
+  "slat_w": 0.08,
+  "slat_tilt": 46.98
+ },
+ {
+  "name": "TürElement.002_Raffstore",
+  "position": [
+   16.0651,
+   0.0,
+   -13.3386
+  ],
+  "yaw": -90.0,
+  "width": 5.0,
+  "height": 2.45,
+  "depth": 0.2,
+  "box_d": 0.16,
+  "box_h": 0.2,
+  "slat_w": 0.08,
+  "slat_tilt": 30.0
+ },
+ {
+  "name": "TürElement.003_Raffstore",
+  "position": [
+   23.2921,
+   4.01,
+   -5.179
+  ],
+  "yaw": 0.0,
+  "width": 0.95,
+  "height": 1.35,
+  "depth": 0.2,
+  "box_d": 0.16,
+  "box_h": 0.2,
+  "slat_w": 0.08,
+  "slat_tilt": 30.0
+ },
+ {
+  "name": "TürElement.004_Raffstore",
+  "position": [
+   16.0651,
+   4.0093,
+   -8.8886
+  ],
+  "yaw": -90.0,
+  "width": 3.25,
+  "height": 1.35,
+  "depth": 0.2,
+  "box_d": 0.16,
+  "box_h": 0.2,
+  "slat_w": 0.08,
+  "slat_tilt": 30.0
+ },
+ {
+  "name": "TürElement.005_Raffstore",
+  "position": [
+   16.476,
+   4.01,
+   -5.179
+  ],
+  "yaw": 0.0,
+  "width": 1.25,
+  "height": 1.35,
+  "depth": 0.2,
+  "box_d": 0.16,
+  "box_h": 0.2,
+  "slat_w": 0.08,
+  "slat_tilt": 30.0
+ },
+ {
+  "name": "TürElement_Raffstore",
+  "position": [
+   16.0651,
+   0.0,
+   -7.5136
+  ],
+  "yaw": -90.0,
+  "width": 1.25,
+  "height": 2.45,
+  "depth": 0.2,
+  "box_d": 0.16,
+  "box_h": 0.2,
+  "slat_w": 0.08,
+  "slat_tilt": 30.0
+ }
+]
