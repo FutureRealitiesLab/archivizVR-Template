@@ -1,11 +1,10 @@
 {
 	"asset":{
-		"generator":"Khronos glTF Blender I/O v5.1.18",
+		"generator":"Khronos glTF Blender I/O v5.3.43",
 		"version":"2.0"
 	},
 	"extensionsUsed":[
-		"KHR_materials_specular",
-		"KHR_materials_ior"
+		"KHR_materials_unlit"
 	],
 	"scene":0,
 	"scenes":[
@@ -14,132 +13,155 @@
 			"nodes":[
 				0,
 				1,
-				2
+				2,
+				3
 			]
 		}
 	],
 	"nodes":[
 		{
 			"mesh":0,
-			"name":"Material_Tile-142-63-1-1_1.001",
-			"rotation":[
-				0,
-				0.02548680640757084,
-				0,
-				0.9996751546859741
-			],
+			"name":"Ground.001",
 			"translation":[
-				29.883228302001953,
-				-0.31449586153030396,
-				-1.2732625007629395
+				0,
+				-0.5293324589729309,
+				0
 			]
 		},
 		{
 			"mesh":1,
-			"name":"Cube.270",
-			"scale":[
-				5,
-				3.5,
-				5
+			"name":"tripo_node_8b7298db-f135-495d-97eb-3b52077b50e9.002",
+			"rotation":[
+				0,
+				-0.9991514086723328,
+				0,
+				0.041188228875398636
 			],
 			"translation":[
-				25,
-				-0.5249999761581421,
-				-24
+				12.180854797363281,
+				-2.8499999046325684,
+				3.542187213897705
 			]
 		},
 		{
 			"mesh":2,
-			"name":"Cube.271",
-			"scale":[
-				1.9086451530456543,
-				1.2284804582595825,
-				1.2218149900436401
-			],
+			"name":"Umgebung_Platzhalter_Weiss_01.001",
 			"translation":[
 				25.02452850341797,
 				-0.5249999761581421,
 				-20.29638671875
+			]
+		},
+		{
+			"mesh":3,
+			"name":"Umgebung_Platzhalter_Weiss_02.001",
+			"translation":[
+				25,
+				-0.5249999761581421,
+				-24
 			]
 		}
 	],
 	"materials":[
 		{
 			"doubleSided":true,
-			"name":"Material_Tile-142-63-1-1_1",
+			"extensions":{
+				"KHR_materials_unlit":{}
+			},
+			"name":"Baked_Umgebung",
 			"pbrMetallicRoughness":{
 				"baseColorTexture":{
-					"index":0
+					"index":0,
+					"texCoord":1
 				},
-				"metallicFactor":0
+				"metallicFactor":0,
+				"roughnessFactor":0.9
+			}
+		},
+		{
+			"name":"tripo_material_8b7298db-f135-495d-97eb-3b52077b50e9.001",
+			"normalTexture":{
+				"index":1
+			},
+			"pbrMetallicRoughness":{
+				"baseColorTexture":{
+					"index":2
+				},
+				"metallicRoughnessTexture":{
+					"index":3
+				}
 			}
 		},
 		{
 			"doubleSided":true,
 			"extensions":{
-				"KHR_materials_specular":{
-					"specularFactor":0
-				},
-				"KHR_materials_ior":{
-					"ior":1
-				}
+				"KHR_materials_unlit":{}
 			},
-			"name":"Material_Tile-142-63-1-1_0",
+			"name":"Baked_Umgebung",
 			"pbrMetallicRoughness":{
 				"baseColorTexture":{
-					"index":1
+					"index":0
 				},
-				"metallicFactor":0
+				"metallicFactor":0,
+				"roughnessFactor":0.9
 			}
 		}
 	],
 	"meshes":[
 		{
-			"name":"Mesh.060",
+			"name":"Ground.001",
 			"primitives":[
 				{
 					"attributes":{
 						"POSITION":0,
 						"NORMAL":1,
-						"TEXCOORD_0":2
+						"TEXCOORD_0":2,
+						"TEXCOORD_1":3
 					},
-					"indices":3,
+					"indices":4,
 					"material":0
-				},
+				}
+			]
+		},
+		{
+			"name":"tripo_node_8b7298db-f135-495d-97eb-3b52077b50e9.002",
+			"primitives":[
 				{
 					"attributes":{
-						"POSITION":4,
-						"NORMAL":5,
-						"TEXCOORD_0":6
+						"POSITION":5,
+						"NORMAL":6,
+						"TEXCOORD_0":7
 					},
-					"indices":7,
+					"indices":8,
 					"material":1
 				}
 			]
 		},
 		{
-			"name":"Cube.438",
+			"name":"Umgebung_Platzhalter_Weiss_01.001",
 			"primitives":[
 				{
 					"attributes":{
-						"POSITION":8,
-						"NORMAL":9,
-						"TEXCOORD_0":10
+						"POSITION":9,
+						"NORMAL":10,
+						"TEXCOORD_0":11
 					},
-					"indices":11
+					"indices":12,
+					"material":2
 				}
 			]
 		},
 		{
-			"name":"Cube.442",
+			"name":"Umgebung_Platzhalter_Weiss_02.001",
 			"primitives":[
 				{
 					"attributes":{
-						"POSITION":12,
-						"NORMAL":13,
-						"TEXCOORD_0":14
+						"POSITION":13,
+						"NORMAL":14,
+						"TEXCOORD_0":15
 					},
-					"indices":11
+					"indices":12,
+					"material":2
 				}
 			]
 		}
@@ -152,147 +174,171 @@
 		{
 			"sampler":0,
 			"source":1
+		},
+		{
+			"sampler":0,
+			"source":2
+		},
+		{
+			"sampler":0,
+			"source":3
 		}
 	],
 	"images":[
 		{
 			"mimeType":"image/jpeg",
-			"name":"Tile-142-63-1-1_00001_Diffuse",
-			"uri":"Tile-142-63-1-1_00001_Diffuse.jpg"
+			"name":"Umgebung",
+			"uri":"Umgebung.jpg"
+		},
+		{
+			"mimeType":"image/png",
+			"name":"bd8b7aba-4c47-41ee-99e1-75f8b10bd657_normal.png.001",
+			"uri":"bd8b7aba-4c47-41ee-99e1-75f8b10bd657_normal.png.001.png"
 		},
 		{
 			"mimeType":"image/jpeg",
-			"name":"Tile-142-63-1-1_00000_Diffuse",
-			"uri":"Tile-142-63-1-1_00000_Diffuse.jpg"
+			"name":"bd8b7aba-4c47-41ee-99e1-75f8b10bd657_basecolor.jpg.001",
+			"uri":"bd8b7aba-4c47-41ee-99e1-75f8b10bd657_basecolor.jpg.001.jpg"
+		},
+		{
+			"mimeType":"image/jpeg",
+			"name":"bd8b7aba-4c47-41ee-99e1-75f8b10bd657_rm.jpg.001",
+			"uri":"bd8b7aba-4c47-41ee-99e1-75f8b10bd657_rm.jpg.001.jpg"
 		}
 	],
 	"accessors":[
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":10605,
+			"count":185,
 			"max":[
-				5.917216777801514,
-				16.324174880981445,
-				10.621638298034668
+				100,
+				0,
+				100
 			],
 			"min":[
-				-62.08936309814453,
-				-1.1558656692504883,
-				-63.382442474365234
+				-100,
+				-17.580684661865234,
+				-100
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":10605,
+			"count":185,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":10605,
+			"count":185,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
-			"componentType":5123,
-			"count":21882,
-			"type":"SCALAR"
+			"componentType":5126,
+			"count":185,
+			"type":"VEC2"
 		},
 		{
 			"bufferView":4,
-			"componentType":5126,
-			"count":77725,
-			"max":[
-				46.44578170776367,
-				19.28835678100586,
-				56.169132232666016
-			],
-			"min":[
-				-64.60897064208984,
-				-1.0742895603179932,
-				-65.3824462890625
-			],
-			"type":"VEC3"
+			"componentType":5123,
+			"count":420,
+			"type":"SCALAR"
 		},
 		{
 			"bufferView":5,
 			"componentType":5126,
-			"count":77725,
+			"count":8699,
+			"max":[
+				9.940149307250977,
+				23.067970275878906,
+				8.474678039550781
+			],
+			"min":[
+				-9.940149307250977,
+				2.1004319190979004,
+				-8.474678039550781
+			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":6,
 			"componentType":5126,
-			"count":77725,
-			"type":"VEC2"
+			"count":8699,
+			"type":"VEC3"
 		},
 		{
 			"bufferView":7,
-			"componentType":5125,
-			"count":153855,
-			"type":"SCALAR"
+			"componentType":5126,
+			"count":8699,
+			"type":"VEC2"
 		},
 		{
 			"bufferView":8,
-			"componentType":5126,
-			"count":34,
-			"max":[
-				0,
-				2.889524221420288,
-				0
-			],
-			"min":[
-				-2,
-				0,
-				-2
-			],
-			"type":"VEC3"
+			"componentType":5123,
+			"count":27447,
+			"type":"SCALAR"
 		},
 		{
 			"bufferView":9,
 			"componentType":5126,
 			"count":34,
+			"max":[
+				0,
+				2.6903631687164307,
+				0
+			],
+			"min":[
+				-3.8172903060913086,
+				0,
+				-2.4436299800872803
+			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":10,
 			"componentType":5126,
 			"count":34,
-			"type":"VEC2"
+			"type":"VEC3"
 		},
 		{
 			"bufferView":11,
+			"componentType":5126,
+			"count":34,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":12,
 			"componentType":5123,
 			"count":48,
 			"type":"SCALAR"
 		},
 		{
-			"bufferView":12,
+			"bufferView":13,
 			"componentType":5126,
 			"count":34,
 			"max":[
 				0,
-				2.189992666244507,
+				10.113334655761719,
 				0
 			],
 			"min":[
-				-2,
+				-10,
 				0,
-				-2
+				-10
 			],
 			"type":"VEC3"
 		},
 		{
-			"bufferView":13,
+			"bufferView":14,
 			"componentType":5126,
 			"count":34,
 			"type":"VEC3"
 		},
 		{
-			"bufferView":14,
+			"bufferView":15,
 			"componentType":5126,
 			"count":34,
 			"type":"VEC2"
@@ -301,92 +347,98 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":127260,
+			"byteLength":2220,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":127260,
-			"byteOffset":127260,
+			"byteLength":2220,
+			"byteOffset":2220,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":84840,
-			"byteOffset":254520,
+			"byteLength":1480,
+			"byteOffset":4440,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":43764,
-			"byteOffset":339360,
+			"byteLength":1480,
+			"byteOffset":5920,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":840,
+			"byteOffset":7400,
 			"target":34963
 		},
 		{
 			"buffer":0,
-			"byteLength":932700,
-			"byteOffset":383124,
+			"byteLength":104388,
+			"byteOffset":8240,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":932700,
-			"byteOffset":1315824,
+			"byteLength":104388,
+			"byteOffset":112628,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":621800,
-			"byteOffset":2248524,
+			"byteLength":69592,
+			"byteOffset":217016,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":615420,
-			"byteOffset":2870324,
+			"byteLength":54894,
+			"byteOffset":286608,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":408,
-			"byteOffset":3485744,
+			"byteOffset":341504,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":408,
-			"byteOffset":3486152,
+			"byteOffset":341912,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":272,
-			"byteOffset":3486560,
+			"byteOffset":342320,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":96,
-			"byteOffset":3486832,
+			"byteOffset":342592,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":408,
-			"byteOffset":3486928,
+			"byteOffset":342688,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":408,
-			"byteOffset":3487336,
+			"byteOffset":343096,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":272,
-			"byteOffset":3487744,
+			"byteOffset":343504,
 			"target":34962
 		}
 	],
@@ -398,7 +450,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":3488016,
+			"byteLength":343776,
 			"uri":"Umgebung.bin"
 		}
 	]

@@ -27,6 +27,14 @@ SceneManager="*res://scripts/scene_manager.gd"
 window/size/viewport_width=2560
 window/size/viewport_height=1440
 
+[importer_defaults]
+
+texture={
+"compress/high_quality": true,
+"compress/mode": 2,
+"mipmaps/generate": true
+}
+
 [input]
 
 move_forward={

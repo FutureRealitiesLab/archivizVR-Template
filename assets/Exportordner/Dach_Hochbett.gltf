@@ -1,14 +1,11 @@
 {
 	"asset":{
-		"generator":"Khronos glTF Blender I/O v5.1.18",
+		"generator":"Khronos glTF Blender I/O v5.3.43",
 		"version":"2.0"
 	},
 	"extensionsUsed":[
 		"KHR_materials_specular",
-		"KHR_texture_transform"
-	],
-	"extensionsRequired":[
-		"KHR_texture_transform"
+		"KHR_materials_unlit"
 	],
 	"scene":0,
 	"scenes":[
@@ -29,26 +26,12 @@
 	"nodes":[
 		{
 			"mesh":0,
-			"name":"KinderTreppe.001",
-			"translation":[
-				18.59310531616211,
-				3.0199997425079346,
-				-5.2524213790893555
-			]
-		},
-		{
-			"mesh":1,
-			"name":"Curve.067",
+			"name":"Dach_Hochbett_3D_Oak_-_Unfinished_01.001",
 			"rotation":[
 				0,
 				0.7071068286895752,
 				0,
 				0.7071068286895752
-			],
-			"scale":[
-				125.0001220703125,
-				31.046428680419922,
-				157.0117950439453
 			],
 			"translation":[
 				20.381736755371094,
@@ -57,52 +40,17 @@
 			]
 		},
 		{
+			"mesh":1,
+			"name":"Dach_Hochbett_plastic_wit_01.001"
+		},
+		{
 			"mesh":2,
-			"name":"Curve.071",
-			"scale":[
-				0.6428573131561279,
-				1,
-				1
-			],
-			"translation":[
-				20.67008399963379,
-				5.659999370574951,
-				-6.114022254943848
-			]
-		},
-		{
-			"mesh":3,
-			"name":"Curve.072",
-			"rotation":[
-				0,
-				0.7071068286895752,
-				0,
-				0.7071068286895752
-			],
-			"scale":[
-				200.00621032714844,
-				31.046428680419922,
-				11.215128898620605
-			],
-			"translation":[
-				20.220083236694336,
-				5.759999752044678,
-				-9.414021492004395
-			]
-		},
-		{
-			"mesh":4,
-			"name":"Curve.073",
+			"name":"Dach_Hochbett_plastic_wit_02.001",
 			"rotation":[
 				0,
 				-1,
 				0,
 				4.371138828673793e-08
-			],
-			"scale":[
-				25.000774383544922,
-				31.046428680419922,
-				11.215128898620605
 			],
 			"translation":[
 				20.220083236694336,
@@ -111,27 +59,13 @@
 			]
 		},
 		{
-			"mesh":5,
-			"name":"Curve.074",
-			"translation":[
-				21.870084762573242,
-				5.659999847412109,
-				-5.364022254943848
-			]
-		},
-		{
-			"mesh":6,
-			"name":"Curve.075",
+			"mesh":3,
+			"name":"Dach_Hochbett_plastic_wit_03.001",
 			"rotation":[
 				0,
 				-1,
 				0,
 				4.371138828673793e-08
-			],
-			"scale":[
-				25.000774383544922,
-				31.046428680419922,
-				11.215128898620605
 			],
 			"translation":[
 				20.220083236694336,
@@ -140,8 +74,25 @@
 			]
 		},
 		{
+			"mesh":4,
+			"name":"Dach_Hochbett_wood_table_worn_01.001"
+		},
+		{
+			"mesh":5,
+			"name":"Dach_Hochbett_wood_table_worn_02.001"
+		},
+		{
+			"mesh":6,
+			"name":"KinderTreppe.001",
+			"translation":[
+				18.59310531616211,
+				3.0199997425079346,
+				-5.2524213790893555
+			]
+		},
+		{
 			"mesh":7,
-			"name":"_Curve.014",
+			"name":"_Curve.003",
 			"translation":[
 				18.882354736328125,
 				3.2330007553100586,
@@ -150,49 +101,6 @@
 		}
 	],
 	"materials":[
-		{
-			"doubleSided":true,
-			"name":"wood_table_worn",
-			"normalTexture":{
-				"extensions":{
-					"KHR_texture_transform":{
-						"offset":[
-							-0.999999999999999,
-							1.00000004371139
-						],
-						"rotation":1.5707963705062866
-					}
-				},
-				"index":0
-			},
-			"pbrMetallicRoughness":{
-				"baseColorTexture":{
-					"extensions":{
-						"KHR_texture_transform":{
-							"offset":[
-								-0.999999999999999,
-								1.00000004371139
-							],
-							"rotation":1.5707963705062866
-						}
-					},
-					"index":1
-				},
-				"metallicFactor":0,
-				"metallicRoughnessTexture":{
-					"extensions":{
-						"KHR_texture_transform":{
-							"offset":[
-								-0.999999999999999,
-								1.00000004371139
-							],
-							"rotation":1.5707963705062866
-						}
-					},
-					"index":2
-				}
-			}
-		},
 		{
 			"doubleSided":true,
 			"extensions":{
@@ -218,33 +126,22 @@
 		},
 		{
 			"doubleSided":true,
-			"name":"Fichte",
+			"extensions":{
+				"KHR_materials_unlit":{}
+			},
+			"name":"Baked_Dach_Hochbett",
 			"pbrMetallicRoughness":{
 				"baseColorTexture":{
-					"index":3
+					"index":0
 				},
 				"metallicFactor":0,
-				"roughnessFactor":0.5
-			}
-		},
-		{
-			"doubleSided":true,
-			"name":"mdf green",
-			"pbrMetallicRoughness":{
-				"baseColorFactor":[
-					0.162029430270195,
-					0.22322800755500793,
-					0.14126333594322205,
-					1
-				],
-				"metallicFactor":0,
-				"roughnessFactor":0.5
+				"roughnessFactor":0.9
 			}
 		}
 	],
 	"meshes":[
 		{
-			"name":"Curve.223",
+			"name":"Dach_Hochbett_3D_Oak_-_Unfinished_01.001",
 			"primitives":[
 				{
 					"attributes":{
@@ -258,7 +155,7 @@
 			]
 		},
 		{
-			"name":"Curve.224",
+			"name":"Dach_Hochbett_plastic_wit_01.001",
 			"primitives":[
 				{
 					"attributes":{
@@ -272,7 +169,7 @@
 			]
 		},
 		{
-			"name":"Curve.226",
+			"name":"Dach_Hochbett_plastic_wit_02.001",
 			"primitives":[
 				{
 					"attributes":{
@@ -280,69 +177,69 @@
 						"NORMAL":9,
 						"TEXCOORD_0":10
 					},
-					"indices":11,
-					"material":2
+					"indices":3,
+					"material":1
 				}
 			]
 		},
 		{
-			"name":"Curve.227",
+			"name":"Dach_Hochbett_plastic_wit_03.001",
 			"primitives":[
 				{
 					"attributes":{
-						"POSITION":12,
-						"NORMAL":13,
-						"TEXCOORD_0":14
+						"POSITION":11,
+						"NORMAL":12,
+						"TEXCOORD_0":13
+					},
+					"indices":3,
+					"material":1
+				}
+			]
+		},
+		{
+			"name":"Dach_Hochbett_wood_table_worn_01.001",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":14,
+						"NORMAL":15,
+						"TEXCOORD_0":16
 					},
 					"indices":7,
-					"material":3
+					"material":1
 				}
 			]
 		},
 		{
-			"name":"Curve.228",
+			"name":"Dach_Hochbett_wood_table_worn_02.001",
 			"primitives":[
 				{
 					"attributes":{
-						"POSITION":15,
-						"NORMAL":16,
-						"TEXCOORD_0":17
+						"POSITION":17,
+						"NORMAL":18,
+						"TEXCOORD_0":19
 					},
 					"indices":7,
-					"material":3
+					"material":1
 				}
 			]
 		},
 		{
-			"name":"Curve.229",
+			"name":"KinderTreppe.001",
 			"primitives":[
 				{
 					"attributes":{
-						"POSITION":18,
-						"NORMAL":19,
-						"TEXCOORD_0":20
+						"POSITION":20,
+						"NORMAL":21,
+						"TEXCOORD_0":22
 					},
-					"indices":11,
-					"material":2
+					"indices":23,
+					"material":1
 				}
 			]
 		},
 		{
-			"name":"Curve.230",
-			"primitives":[
-				{
-					"attributes":{
-						"POSITION":21,
-						"NORMAL":22,
-						"TEXCOORD_0":23
-					},
-					"indices":7,
-					"material":3
-				}
-			]
-		},
-		{
-			"name":"Curve.222",
+			"name":"_Curve.003",
 			"primitives":[
 				{
 					"attributes":{
@@ -351,7 +248,7 @@
 						"TEXCOORD_0":26
 					},
 					"indices":27,
-					"material":0
+					"material":1
 				}
 			]
 		}
@@ -360,75 +257,48 @@
 		{
 			"sampler":0,
 			"source":0
-		},
-		{
-			"sampler":0,
-			"source":1
-		},
-		{
-			"sampler":0,
-			"source":2
-		},
-		{
-			"sampler":1,
-			"source":3
 		}
 	],
 	"images":[
 		{
-			"mimeType":"image/png",
-			"name":"wood_table_worn_nor_gl_1k",
-			"uri":"wood_table_worn_nor_gl_1k.png"
-		},
-		{
 			"mimeType":"image/jpeg",
-			"name":"wood_table_worn_diff_1k",
-			"uri":"wood_table_worn_diff_1k.jpg"
-		},
-		{
-			"mimeType":"image/png",
-			"name":"wood_table_worn_rough_1k",
-			"uri":"wood_table_worn_rough_1k.png"
-		},
-		{
-			"mimeType":"image/jpeg",
-			"name":"spruce-knotty_random_match",
-			"uri":"spruce-knotty_random_match.jpg"
+			"name":"Dach_Hochbett",
+			"uri":"Dach_Hochbett.jpg"
 		}
 	],
 	"accessors":[
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":48,
+			"count":24,
 			"max":[
-				2.3104095458984375,
-				2.750000238418579,
-				5.800189839533232e-08
+				0,
+				0.40000003576278687,
+				1.400001049041748
 			],
 			"min":[
-				-1.335670617663709e-06,
-				0,
-				-0.9849998354911804
+				-1.9999399185180664,
+				5.782847978252903e-08,
+				1.1698290336425998e-06
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":48,
+			"count":24,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":48,
+			"count":24,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5123,
-			"count":72,
+			"count":36,
 			"type":"SCALAR"
 		},
 		{
@@ -436,14 +306,14 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				0,
-				0.012883930467069149,
-				0.00891653448343277
+				20.320083618164062,
+				6.159999847412109,
+				-6.214021682739258
 			],
 			"min":[
-				-0.015999503433704376,
-				1.862645149230957e-09,
-				7.450580596923828e-09
+				20.220083236694336,
+				5.759999752044678,
+				-9.414021492004395
 			],
 			"type":"VEC3"
 		},
@@ -470,14 +340,14 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				-5.849144031344622e-07,
-				0.10000000894069672,
-				-3.059797037963108e-08
+				0,
+				0.40000003576278687,
+				0.10000008344650269
 			],
 			"min":[
-				-0.7000004053115845,
-				1.4457119945632257e-08,
-				-3.3999998569488525
+				-0.3999999761581421,
+				5.782847978252903e-08,
+				8.355922176406239e-08
 			],
 			"type":"VEC3"
 		},
@@ -495,121 +365,121 @@
 		},
 		{
 			"bufferView":11,
-			"componentType":5123,
-			"count":36,
-			"type":"SCALAR"
+			"componentType":5126,
+			"count":24,
+			"max":[
+				0,
+				0.40000003576278687,
+				0.10000008344650269
+			],
+			"min":[
+				-0.3999999761581421,
+				5.782847978252903e-08,
+				8.355922176406239e-08
+			],
+			"type":"VEC3"
 		},
 		{
 			"bufferView":12,
 			"componentType":5126,
 			"count":24,
-			"max":[
-				0,
-				0.012883930467069149,
-				0.00891653448343277
-			],
-			"min":[
-				-0.015999503433704376,
-				1.862645149230957e-09,
-				7.450580596923828e-09
-			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":13,
 			"componentType":5126,
 			"count":24,
-			"type":"VEC3"
+			"type":"VEC2"
 		},
 		{
 			"bufferView":14,
 			"componentType":5126,
 			"count":24,
-			"type":"VEC2"
+			"max":[
+				20.67008399963379,
+				5.7599992752075195,
+				-6.114022254943848
+			],
+			"min":[
+				20.220083236694336,
+				5.659999370574951,
+				-9.514021873474121
+			],
+			"type":"VEC3"
 		},
 		{
 			"bufferView":15,
 			"componentType":5126,
 			"count":24,
-			"max":[
-				0,
-				0.012883930467069149,
-				0.00891653448343277
-			],
-			"min":[
-				-0.015999503433704376,
-				1.862645149230957e-09,
-				7.450580596923828e-09
-			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":16,
 			"componentType":5126,
 			"count":24,
-			"type":"VEC3"
+			"type":"VEC2"
 		},
 		{
 			"bufferView":17,
 			"componentType":5126,
 			"count":24,
-			"type":"VEC2"
+			"max":[
+				21.87008285522461,
+				5.759999752044678,
+				-5.364022254943848
+			],
+			"min":[
+				20.67008399963379,
+				5.659999847412109,
+				-9.514022827148438
+			],
+			"type":"VEC3"
 		},
 		{
 			"bufferView":18,
 			"componentType":5126,
 			"count":24,
-			"max":[
-				-1.0027105190602015e-06,
-				0.10000000894069672,
-				-5.2453660970286364e-08
-			],
-			"min":[
-				-1.2000007629394531,
-				1.4457119945632257e-08,
-				-4.150000095367432
-			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":19,
 			"componentType":5126,
 			"count":24,
-			"type":"VEC3"
+			"type":"VEC2"
 		},
 		{
 			"bufferView":20,
 			"componentType":5126,
-			"count":24,
-			"type":"VEC2"
+			"count":48,
+			"max":[
+				2.3104095458984375,
+				2.750000238418579,
+				5.800189839533232e-08
+			],
+			"min":[
+				-1.335670617663709e-06,
+				0,
+				-0.9849998354911804
+			],
+			"type":"VEC3"
 		},
 		{
 			"bufferView":21,
 			"componentType":5126,
-			"count":24,
-			"max":[
-				0,
-				0.012883930467069149,
-				0.00891653448343277
-			],
-			"min":[
-				-0.015999503433704376,
-				1.862645149230957e-09,
-				7.450580596923828e-09
-			],
+			"count":48,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":22,
 			"componentType":5126,
-			"count":24,
-			"type":"VEC3"
+			"count":48,
+			"type":"VEC2"
 		},
 		{
 			"bufferView":23,
-			"componentType":5126,
-			"count":24,
-			"type":"VEC2"
+			"componentType":5123,
+			"count":72,
+			"type":"SCALAR"
 		},
 		{
 			"bufferView":24,
@@ -649,26 +519,50 @@
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":576,
+			"byteLength":288,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":576,
+			"byteLength":288,
+			"byteOffset":288,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":192,
 			"byteOffset":576,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":384,
-			"byteOffset":1152,
+			"byteLength":72,
+			"byteOffset":768,
+			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":840,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":144,
-			"byteOffset":1536,
+			"byteLength":288,
+			"byteOffset":1128,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":192,
+			"byteOffset":1416,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":72,
+			"byteOffset":1608,
 			"target":34963
 		},
 		{
@@ -691,105 +585,81 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":72,
+			"byteLength":288,
 			"byteOffset":2448,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":2736,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":192,
+			"byteOffset":3024,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":3216,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":3504,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":192,
+			"byteOffset":3792,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":3984,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":4272,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":192,
+			"byteOffset":4560,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":576,
+			"byteOffset":4752,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":576,
+			"byteOffset":5328,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":384,
+			"byteOffset":5904,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":144,
+			"byteOffset":6288,
 			"target":34963
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2520,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":2808,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":192,
-			"byteOffset":3096,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":72,
-			"byteOffset":3288,
-			"target":34963
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":3360,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":3648,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":192,
-			"byteOffset":3936,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":4128,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":4416,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":192,
-			"byteOffset":4704,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":4896,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":5184,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":192,
-			"byteOffset":5472,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":5664,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":288,
-			"byteOffset":5952,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":192,
-			"byteOffset":6240,
-			"target":34962
 		},
 		{
 			"buffer":0,
@@ -820,12 +690,6 @@
 		{
 			"magFilter":9729,
 			"minFilter":9987
-		},
-		{
-			"magFilter":9729,
-			"minFilter":9987,
-			"wrapS":33648,
-			"wrapT":33648
 		}
 	],
 	"buffers":[

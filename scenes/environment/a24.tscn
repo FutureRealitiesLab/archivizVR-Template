@@ -1,50 +1,71 @@
 [gd_scene format=3 uid="uid://uotc4vvjy8nn"]
 
-[ext_resource type="PackedScene" uid="uid://b341ojpsd4su5" path="res://assets/Exportordner/Bike1.gltf" id="1_sccug"]
-[ext_resource type="PackedScene" uid="uid://b3y1efuaqkgug" path="res://assets/Exportordner/Dach_Aussen.gltf" id="2_r6nm5"]
-[ext_resource type="PackedScene" uid="uid://d0jbtf86s3t6u" path="res://assets/Exportordner/Dach_Hochbett.gltf" id="3_4pemy"]
-[ext_resource type="PackedScene" uid="uid://cos7vw6befaad" path="res://assets/Exportordner/Books.gltf" id="4_4f8ib"]
-[ext_resource type="PackedScene" uid="uid://bvnhciiejj8ow" path="res://assets/Exportordner/Dach_Innen.001.gltf" id="4_haj7g"]
-[ext_resource type="PackedScene" uid="uid://b2jhmsmdjmjvh" path="res://assets/Exportordner/Books.001.gltf" id="4_xanla"]
-[ext_resource type="PackedScene" uid="uid://v87no2ggtbsb" path="res://assets/Exportordner/Books.002.gltf" id="5_q3fe4"]
-[ext_resource type="PackedScene" uid="uid://bt60p5qnnfj3y" path="res://assets/Exportordner/Books.004.gltf" id="6_e3tbj"]
-[ext_resource type="PackedScene" uid="uid://dyjchj5qnxi4m" path="res://assets/Exportordner/Dach_PV.gltf" id="6_sxm5u"]
-[ext_resource type="PackedScene" uid="uid://cedkk0sfrtds" path="res://assets/Exportordner/EG.gltf" id="8_n0npj"]
-[ext_resource type="PackedScene" uid="uid://bvsxt3ov5v2sb" path="res://assets/Exportordner/EG_3D.gltf" id="9_mednw"]
-[ext_resource type="PackedScene" uid="uid://dbpbt4sodd2vu" path="res://assets/Exportordner/DG_Fassade.gltf" id="10_sxm5u"]
-[ext_resource type="PackedScene" uid="uid://sdeqxkha006r" path="res://assets/Exportordner/EG_Aussen.gltf" id="10_xanla"]
-[ext_resource type="PackedScene" uid="uid://c5giqpw0k634g" path="res://assets/Exportordner/EG_boden.gltf" id="11_q3fe4"]
-[ext_resource type="PackedScene" uid="uid://cwno64njilclo" path="res://assets/Exportordner/EG_Fenster.gltf" id="12_e3tbj"]
-[ext_resource type="PackedScene" uid="uid://bist3pxb4655k" path="res://assets/Exportordner/EG_Frühstücksecke.gltf" id="13_2b5t4"]
-[ext_resource type="PackedScene" uid="uid://bfegwxmobtufr" path="res://assets/Exportordner/EG_Kellereingang.gltf" id="14_6rr4d"]
-[ext_resource type="PackedScene" uid="uid://c4umb1eyg2vk4" path="res://assets/Exportordner/EG_Fassade.gltf" id="15_assgo"]
-[ext_resource type="PackedScene" uid="uid://c1jky3isd4osj" path="res://assets/Exportordner/EG_Laufschiene.gltf" id="15_kd6hp"]
-[ext_resource type="PackedScene" uid="uid://x2n3xism3daa" path="res://assets/Exportordner/EG_Licht.gltf" id="16_ecvld"]
-[ext_resource type="PackedScene" uid="uid://kscgwiglh45h" path="res://assets/Exportordner/EG_Möbel.gltf" id="17_hq1h4"]
-[ext_resource type="PackedScene" uid="uid://b1jb571k5kayg" path="res://assets/Exportordner/EG_Treppe.gltf" id="18_k52pe"]
-[ext_resource type="PackedScene" uid="uid://idnivjel7ihy" path="res://assets/Exportordner/Fassade.gltf" id="19_u76e6"]
-[ext_resource type="PackedScene" uid="uid://cxttxxpbqlh7w" path="res://assets/Exportordner/Fenster.gltf" id="20_f8pvo"]
-[ext_resource type="PackedScene" uid="uid://cbd0w0co40w3l" path="res://assets/Exportordner/Garten_Landschaft.gltf" id="21_34mrp"]
-[ext_resource type="PackedScene" uid="uid://dkpe6k3uhus02" path="res://assets/Exportordner/Garten_Stuff.gltf" id="22_3k105"]
-[ext_resource type="PackedScene" uid="uid://c0b7hnpdpvkpe" path="res://assets/Exportordner/Garten_Zaun_Rasen.gltf" id="23_m2q7u"]
-[ext_resource type="PackedScene" uid="uid://4rkfgleg8fpj" path="res://assets/Exportordner/Hecken.gltf" id="24_s6nk0"]
-[ext_resource type="PackedScene" uid="uid://c20avykyp2r18" path="res://assets/Exportordner/OG.gltf" id="25_qcl0t"]
-[ext_resource type="PackedScene" uid="uid://pqwrkuk6q7cp" path="res://assets/Exportordner/OG_3D.gltf" id="26_rh0wu"]
-[ext_resource type="PackedScene" uid="uid://6dj6225ukfw8" path="res://assets/Exportordner/OG_Fenster.gltf" id="28_23ejm"]
-[ext_resource type="PackedScene" uid="uid://da2a0lt3k3bov" path="res://assets/Exportordner/OG_Innenwände.gltf" id="29_of3n5"]
-[ext_resource type="PackedScene" uid="uid://coynbq71vudnj" path="res://assets/Exportordner/OG_Möbel.gltf" id="30_rpak2"]
-[ext_resource type="PackedScene" uid="uid://drj33qppvgm2e" path="res://assets/Exportordner/OG_Türen.gltf" id="31_5km1q"]
-[ext_resource type="PackedScene" uid="uid://dpwrx04kg5ant" path="res://assets/Exportordner/OG_Fassade.gltf" id="31_n0npj"]
-[ext_resource type="PackedScene" uid="uid://b5sjgbcam43ht" path="res://assets/Exportordner/Szene.gltf" id="32_xg34d"]
-[ext_resource type="PackedScene" uid="uid://drkcxm6rj44tq" path="res://assets/Exportordner/UG.gltf" id="33_ovydp"]
-[ext_resource type="PackedScene" uid="uid://uuhs43ivg57m" path="res://assets/Exportordner/UG_3D.002.gltf" id="34_6weah"]
-[ext_resource type="LightmapGIData" uid="uid://derw6btbl0o28" path="res://scenes/environment/a24.lmbake" id="34_u88vq"]
-[ext_resource type="PackedScene" uid="uid://dp61u80f54wfr" path="res://assets/Exportordner/Umgebung.gltf" id="35_j0i50"]
-[ext_resource type="PackedScene" uid="uid://d07vicjmrd174" path="res://assets/Exportordner/UG_Doors.gltf" id="36_r6nm5"]
 [ext_resource type="Script" uid="uid://dp2frlebl33lp" path="res://scripts/scene_changer.gd" id="36_scchg"]
-[ext_resource type="PackedScene" uid="uid://cy7i0i1mudcat" path="res://assets/Exportordner/SchlafzimmerLayout_01.gltf" id="38_2b5t4"]
-[ext_resource type="PackedScene" uid="uid://dw6s42hy8vfvf" path="res://assets/Exportordner/SchlafzimmerLayout_02.gltf" id="39_6rr4d"]
-[ext_resource type="PackedScene" uid="uid://cwqg48csrugac" path="res://assets/Exportordner/SchlafzimmerLayout_03.gltf" id="40_kd6hp"]
+
+[ext_resource type="PackedScene" uid="uid://c2h7mhpibjt3f" path="res://assets/Exportordner/BadLayout_2.gltf" id="n0"]
+[ext_resource type="PackedScene" uid="uid://d2qgbfd1lcyys" path="res://assets/Exportordner/Bath_Towel_Set.001.gltf" id="n1"]
+[ext_resource type="PackedScene" uid="uid://bccwdlf2ukr6q" path="res://assets/Exportordner/Bathroom_Faucet_Steel.gltf" id="n2"]
+[ext_resource type="PackedScene" uid="uid://j1g15qat3fcv" path="res://assets/Exportordner/Bike1.gltf" id="n3"]
+[ext_resource type="PackedScene" uid="uid://jkxwvou3ic7m" path="res://assets/Exportordner/Books.004.gltf" id="n4"]
+[ext_resource type="PackedScene" uid="uid://d0b2inx4jnlif" path="res://assets/Exportordner/DG_Fassade.gltf" id="n5"]
+[ext_resource type="PackedScene" uid="uid://cdv0qxcp8nqp6" path="res://assets/Exportordner/Dach_Aussen.gltf" id="n6"]
+[ext_resource type="PackedScene" uid="uid://b5ksfbj02mfsc" path="res://assets/Exportordner/Dach_Hochbett.gltf" id="n7"]
+[ext_resource type="PackedScene" uid="uid://blkj6tbt3er0x" path="res://assets/Exportordner/Dach_Innen.001.gltf" id="n8"]
+[ext_resource type="PackedScene" uid="uid://c8f67a55lddjy" path="res://assets/Exportordner/Dach_PV.gltf" id="n9"]
+[ext_resource type="PackedScene" uid="uid://dppdkchvhx7ds" path="res://assets/Exportordner/Dachfenster.gltf" id="n10"]
+[ext_resource type="PackedScene" uid="uid://c0mngpc3bgsgv" path="res://assets/Exportordner/Decor_Shelf.gltf" id="n11"]
+[ext_resource type="PackedScene" uid="uid://bwbto0cgo13yy" path="res://assets/Exportordner/EG_3D.gltf" id="n12"]
+[ext_resource type="PackedScene" uid="uid://cskf6tttbfcjq" path="res://assets/Exportordner/EG_Aussen.gltf" id="n13"]
+[ext_resource type="PackedScene" uid="uid://bh7cxy7qfa827" path="res://assets/Exportordner/EG_Aussenwände.gltf" id="n14"]
+[ext_resource type="PackedScene" uid="uid://bdy6vo0wnu0kv" path="res://assets/Exportordner/EG_Fassade.gltf" id="n15"]
+[ext_resource type="PackedScene" uid="uid://bgi5stxyfgdtb" path="res://assets/Exportordner/EG_Fenster.gltf" id="n16"]
+[ext_resource type="PackedScene" uid="uid://cbqycfda8vt6x" path="res://assets/Exportordner/EG_Frühstücksecke.gltf" id="n17"]
+[ext_resource type="PackedScene" uid="uid://c6t6cxof5mh2k" path="res://assets/Exportordner/EG_Laufschiene.gltf" id="n18"]
+[ext_resource type="PackedScene" uid="uid://tsjh0xa4hrn1" path="res://assets/Exportordner/EG_Licht.gltf" id="n19"]
+[ext_resource type="PackedScene" uid="uid://4582sxlcnlog" path="res://assets/Exportordner/EG_Möbel.gltf" id="n20"]
+[ext_resource type="PackedScene" uid="uid://bmkilnl0ewt83" path="res://assets/Exportordner/EG_Treppe_-_Stahl.gltf" id="n21"]
+[ext_resource type="PackedScene" uid="uid://drdawtt1rc2yp" path="res://assets/Exportordner/EG_Türen.gltf" id="n22"]
+[ext_resource type="PackedScene" uid="uid://d1ri1vvorh41e" path="res://assets/Exportordner/EG_boden.gltf" id="n23"]
+[ext_resource type="PackedScene" uid="uid://0vl3321jjanb" path="res://assets/Exportordner/Fassade.gltf" id="n24"]
+[ext_resource type="PackedScene" uid="uid://caiwcfp4yoms5" path="res://assets/Exportordner/Garten_Landschaft.gltf" id="n25"]
+[ext_resource type="PackedScene" uid="uid://brceakmp08nyj" path="res://assets/Exportordner/Garten_Rasen.gltf" id="n26"]
+[ext_resource type="PackedScene" uid="uid://chbvht2rbn227" path="res://assets/Exportordner/Garten_Stuff.gltf" id="n27"]
+[ext_resource type="PackedScene" uid="uid://b7up2udw0ywg3" path="res://assets/Exportordner/Hanging_Towel.001.gltf" id="n28"]
+[ext_resource type="PackedScene" uid="uid://dqwe73raudn62" path="res://assets/Exportordner/Hecken.gltf" id="n29"]
+[ext_resource type="PackedScene" uid="uid://drh285jnshgj5" path="res://assets/Exportordner/Magnetic_Track_LED-Spot_Light.gltf" id="n30"]
+[ext_resource type="PackedScene" uid="uid://bxa1pa71g87tb" path="res://assets/Exportordner/Nische_1.001.gltf" id="n31"]
+[ext_resource type="PackedScene" uid="uid://c4a24plc5r88m" path="res://assets/Exportordner/Nische_2.001.gltf" id="n32"]
+[ext_resource type="PackedScene" uid="uid://cvad476rvocpn" path="res://assets/Exportordner/OG_3D.gltf" id="n33"]
+[ext_resource type="PackedScene" uid="uid://bjx8as6qvagb1" path="res://assets/Exportordner/OG_Bad-Essentials.gltf" id="n34"]
+[ext_resource type="PackedScene" uid="uid://cv304dnage7cb" path="res://assets/Exportordner/OG_Fassade.gltf" id="n35"]
+[ext_resource type="PackedScene" uid="uid://bnkookifaeo6p" path="res://assets/Exportordner/OG_Fenster.gltf" id="n36"]
+[ext_resource type="PackedScene" uid="uid://cipsppkik7dn" path="res://assets/Exportordner/OG_Hausbau.gltf" id="n37"]
+[ext_resource type="PackedScene" uid="uid://cvptpr26u32vv" path="res://assets/Exportordner/OG_Innenwände.gltf" id="n38"]
+[ext_resource type="PackedScene" uid="uid://dsjaamtjdqtvp" path="res://assets/Exportordner/OG_Möbel.gltf" id="n39"]
+[ext_resource type="PackedScene" uid="uid://bhl3x433foktp" path="res://assets/Exportordner/OG_Türen.gltf" id="n40"]
+[ext_resource type="PackedScene" uid="uid://bbk6qknqadbkt" path="res://assets/Exportordner/SchlafzimmerLayout_03.gltf" id="n41"]
+[ext_resource type="PackedScene" uid="uid://2abrw3iunq5a" path="res://assets/Exportordner/Towel_rack.001.gltf" id="n42"]
+[ext_resource type="PackedScene" uid="uid://s5yq4yjdoshw" path="res://assets/Exportordner/UG.gltf" id="n43"]
+[ext_resource type="PackedScene" uid="uid://c5f36syt7b07c" path="res://assets/Exportordner/UG_3D.002.gltf" id="n44"]
+[ext_resource type="PackedScene" uid="uid://pnnddx2u07d2" path="res://assets/Exportordner/UG_Türen.gltf" id="n45"]
+[ext_resource type="PackedScene" uid="uid://dohq6rqfdtwcd" path="res://assets/Exportordner/Umgebung.gltf" id="n46"]
+[ext_resource type="PackedScene" uid="uid://bnk6xofhdh57v" path="res://assets/Exportordner/Umgebung_K_00_00.gltf" id="n47"]
+[ext_resource type="PackedScene" uid="uid://uqt0c6fhbxfv" path="res://assets/Exportordner/Umgebung_K_00_01.gltf" id="n48"]
+[ext_resource type="PackedScene" uid="uid://d0o2pnq1ynw2q" path="res://assets/Exportordner/Umgebung_K_00_02.gltf" id="n49"]
+[ext_resource type="PackedScene" uid="uid://bbkhqoeuasilf" path="res://assets/Exportordner/Umgebung_K_00_03.gltf" id="n50"]
+[ext_resource type="PackedScene" uid="uid://ddfth3k7fhe6i" path="res://assets/Exportordner/Umgebung_K_01_00.gltf" id="n51"]
+[ext_resource type="PackedScene" uid="uid://dq7cw6snp5sf7" path="res://assets/Exportordner/Umgebung_K_01_01.gltf" id="n52"]
+[ext_resource type="PackedScene" uid="uid://ctnbrqki1jmtr" path="res://assets/Exportordner/Umgebung_K_01_02.gltf" id="n53"]
+[ext_resource type="PackedScene" uid="uid://cxgglauv0x6g5" path="res://assets/Exportordner/Umgebung_K_01_03.gltf" id="n54"]
+[ext_resource type="PackedScene" uid="uid://dvkjrvhq56l7r" path="res://assets/Exportordner/Umgebung_K_02_00.gltf" id="n55"]
+[ext_resource type="PackedScene" uid="uid://54nslawmfbkn" path="res://assets/Exportordner/Umgebung_K_02_01.gltf" id="n56"]
+[ext_resource type="PackedScene" uid="uid://cdjk604bvnm14" path="res://assets/Exportordner/Umgebung_K_02_02.gltf" id="n57"]
+[ext_resource type="PackedScene" uid="uid://7sh5eg2ypivi" path="res://assets/Exportordner/Umgebung_K_02_03.gltf" id="n58"]
+[ext_resource type="PackedScene" uid="uid://dp3xojtck74pq" path="res://assets/Exportordner/Umgebung_K_03_00.gltf" id="n59"]
+[ext_resource type="PackedScene" uid="uid://dcg5ybh0ljkyu" path="res://assets/Exportordner/Umgebung_K_03_01.gltf" id="n60"]
+[ext_resource type="PackedScene" uid="uid://b6tto5j7a8mnq" path="res://assets/Exportordner/Umgebung_K_03_02.gltf" id="n61"]
+[ext_resource type="PackedScene" uid="uid://bd62p7iplkgpc" path="res://assets/Exportordner/Umgebung_K_03_03.gltf" id="n62"]
+[ext_resource type="PackedScene" uid="uid://cmqr1j6yasdvm" path="res://assets/kollision/kollider.glb" id="n63"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
 sky_top_color = Color(0.3, 0.45, 0.65, 1)
@@ -64,56 +85,6 @@ glow_normalized = true
 glow_intensity = 0.4
 glow_bloom = 0.05
 glow_blend_mode = 2
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_r6nm5"]
-size = Vector3(1, 1.5928955, 1.1118164)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_4pemy"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_haj7g"]
-size = Vector3(0.6730957, 1.3056641, 1.2710571)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_4f8ib"]
-size = Vector3(1.0157471, 1, 1.0395508)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_sxm5u"]
-size = Vector3(0.8952637, 1, 1.0335388)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_assgo"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_n0npj"]
-size = Vector3(1, 1, 1.0789795)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_mednw"]
-size = Vector3(0.41455078, 1, 1.390625)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_xanla"]
-size = Vector3(1, 1, 1.3354492)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_q3fe4"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_e3tbj"]
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_2b5t4"]
-data = PackedVector3Array(-0.015999999, 0, 0.0089, 0, 0, 0, -0.015999999, 0, 0, -0.015999999, 0, 0.0089, 0, 0, 0.0089, 0, 0, 0, -0.015999999, 0.0128999995, 0.0089, 0, 0.0128999995, 0, 0, 0.0128999995, 0.0089, -0.015999999, 0.0128999995, 0.0089, -0.015999999, 0.0128999995, 0, 0, 0.0128999995, 0, 0, 0, 0, -0.015999999, 0.0128999995, 0, -0.015999999, 0, 0, 0, 0, 0, 0, 0.0128999995, 0, -0.015999999, 0.0128999995, 0, -0.015999999, 0, 0.0089, 0, 0.0128999995, 0.0089, 0, 0, 0.0089, -0.015999999, 0, 0.0089, -0.015999999, 0.0128999995, 0.0089, 0, 0.0128999995, 0.0089, -0.015999999, 0, 0, -0.015999999, 0.0128999995, 0.0089, -0.015999999, 0, 0.0089, -0.015999999, 0, 0, -0.015999999, 0.0128999995, 0, -0.015999999, 0.0128999995, 0.0089, 0, 0, 0.0089, 0, 0.0128999995, 0, 0, 0, 0, 0, 0, 0.0089, 0, 0.0128999995, 0.0089, 0, 0.0128999995, 0)
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_6rr4d"]
-data = PackedVector3Array(-0.015999999, 0, 0.0089, 0, 0, 0, -0.015999999, 0, 0, -0.015999999, 0, 0.0089, 0, 0, 0.0089, 0, 0, 0, -0.015999999, 0.0128999995, 0.0089, 0, 0.0128999995, 0, 0, 0.0128999995, 0.0089, -0.015999999, 0.0128999995, 0.0089, -0.015999999, 0.0128999995, 0, 0, 0.0128999995, 0, 0, 0, 0, -0.015999999, 0.0128999995, 0, -0.015999999, 0, 0, 0, 0, 0, 0, 0.0128999995, 0, -0.015999999, 0.0128999995, 0, -0.015999999, 0, 0.0089, 0, 0.0128999995, 0.0089, 0, 0, 0.0089, -0.015999999, 0, 0.0089, -0.015999999, 0.0128999995, 0.0089, 0, 0.0128999995, 0.0089, -0.015999999, 0, 0, -0.015999999, 0.0128999995, 0.0089, -0.015999999, 0, 0.0089, -0.015999999, 0, 0, -0.015999999, 0.0128999995, 0, -0.015999999, 0.0128999995, 0.0089, 0, 0, 0.0089, 0, 0.0128999995, 0, 0, 0, 0, 0, 0, 0.0089, 0, 0.0128999995, 0.0089, 0, 0.0128999995, 0)
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_kd6hp"]
-data = PackedVector3Array(0, 0.0039999997, -11.267699, 9.1854, 0, -11.267699, 9.1854, 0.0039999997, -11.267699, 0, 0.0039999997, -11.267699, 0, 0, -11.267699, 9.1854, 0, -11.267699, 9.1854, 0.0039999997, -11.267699, 9.185599, 0, -8.0701, 9.185599, 0.0039999997, -8.0701, 9.1854, 0.0039999997, -11.267699, 9.1854, 0, -11.267699, 9.185599, 0, -8.0701, 9.185599, 0.0039999997, -8.0701, 8.3201, 0, -8.0701, 8.3201, 0.0039999997, -8.0701, 9.185599, 0.0039999997, -8.0701, 9.185599, 0, -8.0701, 8.3201, 0, -8.0701, 8.319099, 0.0039999997, 0, 8.3194, 0, -2.7143, 8.319099, 0, 0, 8.319099, 0.0039999997, 0, 8.3194, 0.0039999997, -2.7143, 8.3194, 0, -2.7143, 8.3199, 0, -6.6143, 8.3201, 0.0039999997, -8.0701, 8.3201, 0, -8.0701, 8.3199, 0, -6.6143, 8.3199, 0.0039999997, -6.6143, 8.3201, 0.0039999997, -8.0701, 8.319099, 0.0039999997, 0, 0, 0, 0, 0, 0.0039999997, 0, 8.319099, 0.0039999997, 0, 8.319099, 0, 0, 0, 0, 0, 0, 0.0039999997, 0, 0, 0, -11.267699, 0, 0.0039999997, -11.267699, 0, 0.0039999997, 0, 0, 0, 0, 0, 0, -11.267699, 7.276, 0.0039999997, -6.6143, 8.3201, 0.0039999997, -8.0701, 8.3199, 0.0039999997, -6.6143, 8.3201, 0.0039999997, -8.0701, 7.276, 0.0039999997, -6.6143, 0, 0.0039999997, 0, 0, 0.0039999997, 0, 7.276, 0.0039999997, -6.6143, 7.276, 0.0039999997, -2.7143, 0, 0.0039999997, 0, 7.276, 0.0039999997, -2.7143, 8.3194, 0.0039999997, -2.7143, 0, 0.0039999997, 0, 8.3194, 0.0039999997, -2.7143, 8.319099, 0.0039999997, 0, 8.3201, 0.0039999997, -8.0701, 0, 0.0039999997, 0, 9.1854, 0.0039999997, -11.267699, 9.1854, 0.0039999997, -11.267699, 0, 0.0039999997, 0, 0, 0.0039999997, -11.267699, 8.3201, 0.0039999997, -8.0701, 9.1854, 0.0039999997, -11.267699, 9.185599, 0.0039999997, -8.0701, 8.3201, 0, -8.0701, 7.276, 0, -6.6143, 8.3199, 0, -6.6143, 9.1854, 0, -11.267699, 7.276, 0, -6.6143, 8.3201, 0, -8.0701, 9.1854, 0, -11.267699, 8.3201, 0, -8.0701, 9.185599, 0, -8.0701, 7.276, 0, -6.6143, 9.1854, 0, -11.267699, 0, 0, 0, 0, 0, 0, 9.1854, 0, -11.267699, 0, 0, -11.267699, 7.276, 0, -6.6143, 0, 0, 0, 7.276, 0, -2.7143, 7.276, 0, -2.7143, 0, 0, 0, 8.319099, 0, 0, 7.276, 0, -2.7143, 8.319099, 0, 0, 8.3194, 0, -2.7143, 7.276, 0, -6.6143, 7.276, 0.0039999997, -2.7143, 7.276, 0.0039999997, -6.6143, 7.276, 0, -6.6143, 7.276, 0, -2.7143, 7.276, 0.0039999997, -2.7143, 8.3199, 0, -6.6143, 7.276, 0.0039999997, -6.6143, 8.3199, 0.0039999997, -6.6143, 8.3199, 0, -6.6143, 7.276, 0, -6.6143, 7.276, 0.0039999997, -6.6143, 8.3194, 0, -2.7143, 7.276, 0.0039999997, -2.7143, 7.276, 0, -2.7143, 8.3194, 0, -2.7143, 8.3194, 0.0039999997, -2.7143, 7.276, 0.0039999997, -2.7143)
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_hq1h4"]
-data = PackedVector3Array(0, 0.29999998, -11.2177, 9.1854, 0, -11.2177, 9.1854, 0.29999998, -11.2177, 0, 0.29999998, -11.2177, 0, 0, -11.2177, 9.1854, 0, -11.2177, 9.1854, 0.29999998, -11.2177, 9.185599, 0, -8.0199995, 9.185599, 0.29999998, -8.0199995, 9.1854, 0.29999998, -11.2177, 9.1854, 0, -11.2177, 9.185599, 0, -8.0199995, 9.185599, 0.29999998, -8.0199995, 8.3201, 0, -8.0199995, 8.3201, 0.29999998, -8.0199995, 9.185599, 0.29999998, -8.0199995, 9.185599, 0, -8.0199995, 8.3201, 0, -8.0199995, 8.3201, 0.29999998, -8.0199995, 8.319099, 0, 0, 8.319099, 0.29999998, 0, 8.3201, 0.29999998, -8.0199995, 8.3201, 0, -8.0199995, 8.319099, 0, 0, 8.319099, 0.29999998, 0, 0, 0, -0.0002, 0, 0.29999998, -0.0002, 8.319099, 0.29999998, 0, 8.319099, 0, 0, 0, 0, -0.0002, 0, 0.29999998, -0.0002, 0, 0, -11.2177, 0, 0.29999998, -11.2177, 0, 0.29999998, -0.0002, 0, 0, -0.0002, 0, 0, -11.2177, 8.3194, 0.29999998, -2.8142, 8.3201, 0.29999998, -8.0199995, 8.319099, 0.29999998, 0, 8.3194, 0.29999998, -2.8142, 8.3195, 0.29999998, -6.6141996, 8.3201, 0.29999998, -8.0199995, 7.3195996, 0.29999998, -6.6141996, 8.3201, 0.29999998, -8.0199995, 8.3195, 0.29999998, -6.6141996, 8.3201, 0.29999998, -8.0199995, 7.3195996, 0.29999998, -6.6141996, 0, 0.29999998, -0.0002, 0, 0.29999998, -0.0002, 7.3195996, 0.29999998, -6.6141996, 7.3195996, 0.29999998, -2.8142, 0, 0.29999998, -0.0002, 7.3195996, 0.29999998, -2.8142, 8.3194, 0.29999998, -2.8142, 0, 0.29999998, -0.0002, 8.3194, 0.29999998, -2.8142, 8.319099, 0.29999998, 0, 8.3201, 0.29999998, -8.0199995, 0, 0.29999998, -0.0002, 9.1854, 0.29999998, -11.2177, 9.1854, 0.29999998, -11.2177, 0, 0.29999998, -0.0002, 0, 0.29999998, -11.2177, 8.3201, 0.29999998, -8.0199995, 9.1854, 0.29999998, -11.2177, 9.185599, 0.29999998, -8.0199995, 7.3195996, 0, -2.8142, 8.319099, 0, 0, 8.3194, 0, -2.8142, 8.3201, 0, -8.0199995, 8.3194, 0, -2.8142, 8.319099, 0, 0, 8.3195, 0, -6.6141996, 8.3194, 0, -2.8142, 8.3201, 0, -8.0199995, 8.3201, 0, -8.0199995, 7.3195996, 0, -6.6141996, 8.3195, 0, -6.6141996, 7.3195996, 0, -2.8142, 0, 0, -11.2177, 8.319099, 0, 0, 0, 0, -11.2177, 7.3195996, 0, -2.8142, 7.3195996, 0, -6.6141996, 0, 0, -11.2177, 7.3195996, 0, -6.6141996, 8.3201, 0, -8.0199995, 8.319099, 0, 0, 0, 0, -11.2177, 0, 0, -0.0002, 0, 0, -11.2177, 8.3201, 0, -8.0199995, 9.185599, 0, -8.0199995, 0, 0, -11.2177, 9.185599, 0, -8.0199995, 9.1854, 0, -11.2177, 7.3195996, 0, -6.6141996, 7.3195996, 0.29999998, -2.8142, 7.3195996, 0.29999998, -6.6141996, 7.3195996, 0, -6.6141996, 7.3195996, 0, -2.8142, 7.3195996, 0.29999998, -2.8142, 8.3195, 0, -6.6141996, 7.3195996, 0.29999998, -6.6141996, 8.3195, 0.29999998, -6.6141996, 8.3195, 0, -6.6141996, 7.3195996, 0, -6.6141996, 7.3195996, 0.29999998, -6.6141996, 8.3194, 0.29999998, -2.8142, 8.3195, 0, -6.6141996, 8.3195, 0.29999998, -6.6141996, 8.3194, 0.29999998, -2.8142, 8.3194, 0, -2.8142, 8.3195, 0, -6.6141996, 7.3195996, 0.29999998, -2.8142, 8.3194, 0, -2.8142, 8.3194, 0.29999998, -2.8142, 7.3195996, 0.29999998, -2.8142, 7.3195996, 0, -2.8142, 8.3194, 0, -2.8142)
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_k52pe"]
-data = PackedVector3Array(0.15879999, 0, -0.1663, 1, 0, -1, 0.2575, 0, -0.1663, 1, 0, -1, 0.2575, 0, -0.1344, 0.2575, 0, -0.1663, 0.15879999, 0, -0.1663, -1, 0, -1, 1, 0, -1, 0.2488, 0, -0.0274, 0.2575, 0, -0.1344, 1, 0, -1, 0.2575, 0, -0.1344, 0.2488, 0, -0.0274, 0.2488, 0, -0.1344, 0.2488, 0, -0.0274, 1, 0, -1, 1, 0, 1, -1, 0, -1, 1, 0, 1, -1, 0, 1, 1, 0, 1, 0.15879999, 0, -0.0274, 0.2488, 0, -0.0274, -1, 0, -1, 0.15879999, 0, -0.1663, 0.15879999, 0, -0.0274, -1, 0, -1, 0.15879999, 0, -0.0274, 1, 0, 1)
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_u76e6"]
-points = PackedVector3Array(-0.08942604, -0.08942628, -11.357125, 9.210897, 1.1625404, -7.9587903, 8.495348, 1.1625404, 0.08942604, 8.495348, -0.08942628, 0.08942604, -0.08942604, 1.1625404, 0.08942604, 9.210897, -0.08942628, -11.357125, -0.08942604, 1.1625404, -11.357125, -0.08942604, -0.08942628, 0.08942604, 9.210897, 1.1625404, -11.357125, 9.210897, -0.08942628, -7.9587903)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_ecvld"]
-size = Vector3(1.324707, 0.26464844, 1.7141113)
 
 [node name="A24" type="Node3D" unique_id=1296296874]
 
@@ -400,90 +371,8 @@ distance_fade_shadow = 8.0
 omni_range = 10.0
 omni_attenuation = 2.0
 
-[node name="StaticBody3D - Collision2" type="StaticBody3D" parent="." unique_id=1342451299]
-visible = false
-collision_layer = 2
-collision_mask = 2
-
-[node name="_Terrasse" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=2097792664]
-transform = Transform3D(-5.054381e-07, 0, 3.964726, 0, 0.0995092, 0, -11.563077, 0, -1.7330368e-07, 14.031874, -0.04157944, -10.951004)
-shape = SubResource("BoxShape3D_r6nm5")
-
-[node name="_Terrasse-Treppe" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=1475262790]
-transform = Transform3D(0.83439445, -0.057218213, 0, 0.58642226, 0.081413284, 0, 0, 0, 3.4152186, 11.540397, -0.32535645, -11.734563)
-shape = SubResource("BoxShape3D_4pemy")
-
-[node name="_Eingang" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=1631565255]
-transform = Transform3D(-1.3287278e-07, 0, 1, 0, 0.0995092, 0, -3.0397751, 0, -4.371139e-08, 26.057634, -0.055870526, -14.408569)
-shape = SubResource("BoxShape3D_haj7g")
-
-[node name="_Eingang_Treppe" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=1366446697]
-transform = Transform3D(-0.8345071, 0.057202585, -2.9856787e-07, 0.58626205, 0.081424266, 0, 7.295493e-08, -5.000808e-09, -3.4152186, 26.98582, -0.33463123, -14.483567)
-shape = SubResource("BoxShape3D_4f8ib")
-
-[node name="_EG_Treppe" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=912683286]
-transform = Transform3D(1.8595725, 0, 0, 0, 0.0995092, 0, 0, 0, 1, 24.605154, 0.57487535, -8.537213)
-shape = SubResource("BoxShape3D_sxm5u")
-
-[node name="_EG-Treppe" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=1366930141]
-transform = Transform3D(0.77312946, -0.06489625, 0, 0.66511357, 0.07543555, 0, 0, 0, 1, 23.432312, 0.2596322, -8.53732)
-shape = SubResource("BoxShape3D_assgo")
-
-[node name="_EG_Treppe2" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=1984567699]
-transform = Transform3D(-1.5463388e-07, 2.5494888e-09, 1, 2.5592043, 0.08062388, 0, -3.5376108, 0.05832551, -4.371139e-08, 24.05607, 1.8832023, -10.437725)
-shape = SubResource("BoxShape3D_n0npj")
-
-[node name="_UG-Treppe" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=1482333752]
-transform = Transform3D(3.308193, 0, 0, 0, 0.0995092, 0, 0, 0, 1, 24.420742, -2.027469, -8.732633)
-shape = SubResource("BoxShape3D_mednw")
-
-[node name="_UG-Treppe2" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=57300804]
-transform = Transform3D(4.2522124e-06, -2.4173096e-07, 1, 2.7867398, -0.14637083, -2.336513e-08, -4.1050286, 0.25450033, -3.6942172e-08, 24.082655, -1.4019678, -10.155346)
-shape = SubResource("BoxShape3D_xanla")
-
-[node name="OliviaTreppe" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=511752611]
-transform = Transform3D(1.9137375, -0.081169024, 0, 2.6984715, 0.057564504, 0, 0, 0, 1, 19.710978, 4.403538, -5.8192315)
-shape = SubResource("BoxShape3D_q3fe4")
-
-[node name="_UG_Treppe" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=1103675643]
-transform = Transform3D(2.5078669, -0.064896375, 0, 2.1574864, 0.07543569, 0, 0, 0, 1, 22.556196, -3.080185, -8.53732)
-shape = SubResource("BoxShape3D_e3tbj")
-
-[node name="_DG_" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=1357018651]
-transform = Transform3D(0, 0, -302.80847, 0, 7.761607, 0, 166.03311, 0, 0, 24.56924, 5.6598196, -5.3640223)
-shape = SubResource("ConcavePolygonShape3D_2b5t4")
-
-[node name="_DG_2" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=1981391381]
-transform = Transform3D(0, 0, -145.79668, 0, 7.761607, 0, 259.38306, 0, 0, 21.870085, 5.6598196, -5.3640223)
-shape = SubResource("ConcavePolygonShape3D_6rr4d")
-
-[node name="_OG" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=794244090]
-transform = Transform3D(1, 0, 0, 0, 1.25, 0, 0, 0, 1, 16.2501, 3.1599998, -5.36402)
-shape = SubResource("ConcavePolygonShape3D_kd6hp")
-
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=1330812641]
-transform = Transform3D(1.0464952, 0, 0, 0, 1, 0, 0, 0, 1, 16.2501, -0.29999998, -5.36402)
-shape = SubResource("ConcavePolygonShape3D_hq1h4")
-
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=789004384]
-transform = Transform3D(100, 0, 0, 0, 1, 0, 0, 0, 100, 0, -0.52933246, 0)
-shape = SubResource("ConcavePolygonShape3D_k52pe")
-
-[node name="CollisionShape3D6" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=856386942]
-transform = Transform3D(1.2897092, 0, 0, 0, 0.29999998, 0, 0, 0, 1.3350536, 14.971806, -3.1, -4.356851)
-shape = SubResource("ConvexPolygonShape3D_u76e6")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=1334078201]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.194063, -0.121420234, -12.844685)
-shape = SubResource("BoxShape3D_ecvld")
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D - Collision2" unique_id=1508465617]
-transform = Transform3D(1, 0, 0, 0, 1.25, 0, 0, 0, 1, 25.194063, 3.0205462, -12.844685)
-shape = SubResource("BoxShape3D_ecvld")
-
 [node name="LightmapGI" type="LightmapGI" parent="." unique_id=2045963223]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.057644, -4.565833, -25.11764)
-light_data = ExtResource("34_u88vq")
 
 [node name="ReflectionProbe5" type="ReflectionProbe" parent="LightmapGI" unique_id=949083221]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.030056, 6.0292335, 17.91485)
@@ -517,94 +406,132 @@ box_projection = true
 
 [node name="______________________________________________2" type="Node" parent="." unique_id=972022452]
 
-[node name="StaticBody3D - Blender Export" type="StaticBody3D" parent="." unique_id=268364465]
+[node name="Modell" type="Node3D" parent="."]
 
-[node name="Bike1" parent="StaticBody3D - Blender Export" unique_id=1780945388 instance=ExtResource("1_sccug")]
+[node name="BadLayout_2" parent="Modell" instance=ExtResource("n0")]
 
-[node name="Books_001" parent="StaticBody3D - Blender Export" unique_id=1419345782 instance=ExtResource("4_xanla")]
-visible = false
+[node name="Bath_Towel_Set_001" parent="Modell" instance=ExtResource("n1")]
 
-[node name="Books_002" parent="StaticBody3D - Blender Export" unique_id=687026006 instance=ExtResource("5_q3fe4")]
+[node name="Bathroom_Faucet_Steel" parent="Modell" instance=ExtResource("n2")]
 
-[node name="Books_004" parent="StaticBody3D - Blender Export" unique_id=5057020 instance=ExtResource("6_e3tbj")]
-visible = false
+[node name="Bike1" parent="Modell" instance=ExtResource("n3")]
 
-[node name="Books" parent="StaticBody3D - Blender Export" unique_id=1538377576 instance=ExtResource("4_4f8ib")]
+[node name="Books_004" parent="Modell" instance=ExtResource("n4")]
 
-[node name="Dach_Aussen" parent="StaticBody3D - Blender Export" unique_id=449286222 instance=ExtResource("2_r6nm5")]
+[node name="DG_Fassade" parent="Modell" instance=ExtResource("n5")]
 
-[node name="Dach_Hochbett" parent="StaticBody3D - Blender Export" unique_id=222892527 instance=ExtResource("3_4pemy")]
+[node name="Dach_Aussen" parent="Modell" instance=ExtResource("n6")]
 
-[node name="Dach_Innen_001" parent="StaticBody3D - Blender Export" unique_id=1399097498 instance=ExtResource("4_haj7g")]
+[node name="Dach_Hochbett" parent="Modell" instance=ExtResource("n7")]
 
-[node name="Dach_PV" parent="StaticBody3D - Blender Export" unique_id=286289816 instance=ExtResource("6_sxm5u")]
+[node name="Dach_Innen_001" parent="Modell" instance=ExtResource("n8")]
 
-[node name="DG_Fassade" parent="StaticBody3D - Blender Export" unique_id=952813975 instance=ExtResource("10_sxm5u")]
+[node name="Dach_PV" parent="Modell" instance=ExtResource("n9")]
 
-[node name="EG" parent="StaticBody3D - Blender Export" unique_id=692721862 instance=ExtResource("8_n0npj")]
+[node name="Dachfenster" parent="Modell" instance=ExtResource("n10")]
 
-[node name="EG_3D" parent="StaticBody3D - Blender Export" unique_id=1206893861 instance=ExtResource("9_mednw")]
+[node name="Decor_Shelf" parent="Modell" instance=ExtResource("n11")]
 
-[node name="EG_Aussen" parent="StaticBody3D - Blender Export" unique_id=1541154544 instance=ExtResource("10_xanla")]
+[node name="EG_3D" parent="Modell" instance=ExtResource("n12")]
 
-[node name="EG_boden" parent="StaticBody3D - Blender Export" unique_id=1312701034 instance=ExtResource("11_q3fe4")]
+[node name="EG_Aussen" parent="Modell" instance=ExtResource("n13")]
 
-[node name="EG_Fassade" parent="StaticBody3D - Blender Export" unique_id=875546593 instance=ExtResource("15_assgo")]
+[node name="EG_Aussenwände" parent="Modell" instance=ExtResource("n14")]
 
-[node name="EG_Fenster" parent="StaticBody3D - Blender Export" unique_id=1199486427 instance=ExtResource("12_e3tbj")]
+[node name="EG_Fassade" parent="Modell" instance=ExtResource("n15")]
 
-[node name="EG_Frühstücksecke" parent="StaticBody3D - Blender Export" unique_id=906724298 instance=ExtResource("13_2b5t4")]
+[node name="EG_Fenster" parent="Modell" instance=ExtResource("n16")]
 
-[node name="EG_Kellereingang" parent="StaticBody3D - Blender Export" unique_id=1177639375 instance=ExtResource("14_6rr4d")]
+[node name="EG_Frühstücksecke" parent="Modell" instance=ExtResource("n17")]
 
-[node name="EG_Laufschiene" parent="StaticBody3D - Blender Export" unique_id=682535180 instance=ExtResource("15_kd6hp")]
+[node name="EG_Laufschiene" parent="Modell" instance=ExtResource("n18")]
 
-[node name="EG_Licht" parent="StaticBody3D - Blender Export" unique_id=790339342 instance=ExtResource("16_ecvld")]
+[node name="EG_Licht" parent="Modell" instance=ExtResource("n19")]
 
-[node name="EG_Möbel" parent="StaticBody3D - Blender Export" unique_id=1340404524 instance=ExtResource("17_hq1h4")]
+[node name="EG_Möbel" parent="Modell" instance=ExtResource("n20")]
 
-[node name="EG_Treppe" parent="StaticBody3D - Blender Export" unique_id=1664987663 instance=ExtResource("18_k52pe")]
+[node name="EG_Treppe_-_Stahl" parent="Modell" instance=ExtResource("n21")]
 
-[node name="Fassade" parent="StaticBody3D - Blender Export" unique_id=450242703 instance=ExtResource("19_u76e6")]
+[node name="EG_Türen" parent="Modell" instance=ExtResource("n22")]
 
-[node name="Fenster" parent="StaticBody3D - Blender Export" unique_id=1463464466 instance=ExtResource("20_f8pvo")]
+[node name="EG_boden" parent="Modell" instance=ExtResource("n23")]
 
-[node name="Garten_Landschaft" parent="StaticBody3D - Blender Export" unique_id=1570892333 instance=ExtResource("21_34mrp")]
+[node name="Fassade" parent="Modell" instance=ExtResource("n24")]
 
-[node name="Garten_Stuff" parent="StaticBody3D - Blender Export" unique_id=646252597 instance=ExtResource("22_3k105")]
+[node name="Garten_Landschaft" parent="Modell" instance=ExtResource("n25")]
 
-[node name="Garten_Zaun_Rasen" parent="StaticBody3D - Blender Export" unique_id=1874113821 instance=ExtResource("23_m2q7u")]
+[node name="Garten_Rasen" parent="Modell" instance=ExtResource("n26")]
 
-[node name="Hecken" parent="StaticBody3D - Blender Export" unique_id=961149531 instance=ExtResource("24_s6nk0")]
+[node name="Garten_Stuff" parent="Modell" instance=ExtResource("n27")]
 
-[node name="OG" parent="StaticBody3D - Blender Export" unique_id=309000315 instance=ExtResource("25_qcl0t")]
+[node name="Hanging_Towel_001" parent="Modell" instance=ExtResource("n28")]
 
-[node name="OG_3D" parent="StaticBody3D - Blender Export" unique_id=618361318 instance=ExtResource("26_rh0wu")]
+[node name="Hecken" parent="Modell" instance=ExtResource("n29")]
 
-[node name="OG_Fassade" parent="StaticBody3D - Blender Export" unique_id=1073221607 instance=ExtResource("31_n0npj")]
+[node name="Magnetic_Track_LED-Spot_Light" parent="Modell" instance=ExtResource("n30")]
 
-[node name="OG_Fenster" parent="StaticBody3D - Blender Export" unique_id=831066784 instance=ExtResource("28_23ejm")]
+[node name="Nische_1_001" parent="Modell" instance=ExtResource("n31")]
 
-[node name="OG_Innenwände" parent="StaticBody3D - Blender Export" unique_id=909977653 instance=ExtResource("29_of3n5")]
+[node name="Nische_2_001" parent="Modell" instance=ExtResource("n32")]
 
-[node name="OG_Möbel" parent="StaticBody3D - Blender Export" unique_id=1953276407 instance=ExtResource("30_rpak2")]
+[node name="OG_3D" parent="Modell" instance=ExtResource("n33")]
 
-[node name="OG_Türen" parent="StaticBody3D - Blender Export" unique_id=2045674639 instance=ExtResource("31_5km1q")]
+[node name="OG_Bad-Essentials" parent="Modell" instance=ExtResource("n34")]
 
-[node name="SchlafzimmerLayout_01" parent="StaticBody3D - Blender Export" unique_id=977662881 instance=ExtResource("38_2b5t4")]
+[node name="OG_Fassade" parent="Modell" instance=ExtResource("n35")]
 
-[node name="SchlafzimmerLayout_02" parent="StaticBody3D - Blender Export" unique_id=563346491 instance=ExtResource("39_6rr4d")]
-visible = false
+[node name="OG_Fenster" parent="Modell" instance=ExtResource("n36")]
 
-[node name="SchlafzimmerLayout_03" parent="StaticBody3D - Blender Export" unique_id=1468301222 instance=ExtResource("40_kd6hp")]
-visible = false
+[node name="OG_Hausbau" parent="Modell" instance=ExtResource("n37")]
 
-[node name="Szene" parent="StaticBody3D - Blender Export" unique_id=605807651 instance=ExtResource("32_xg34d")]
+[node name="OG_Innenwände" parent="Modell" instance=ExtResource("n38")]
 
-[node name="UG" parent="StaticBody3D - Blender Export" unique_id=276713883 instance=ExtResource("33_ovydp")]
+[node name="OG_Möbel" parent="Modell" instance=ExtResource("n39")]
 
-[node name="UG_3D_002" parent="StaticBody3D - Blender Export" unique_id=655448970 instance=ExtResource("34_6weah")]
+[node name="OG_Türen" parent="Modell" instance=ExtResource("n40")]
 
-[node name="UG_Doors" parent="StaticBody3D - Blender Export" unique_id=1224625377 instance=ExtResource("36_r6nm5")]
+[node name="SchlafzimmerLayout_03" parent="Modell" instance=ExtResource("n41")]
 
-[node name="Umgebung" parent="StaticBody3D - Blender Export" unique_id=1445347891 instance=ExtResource("35_j0i50")]
+[node name="Towel_rack_001" parent="Modell" instance=ExtResource("n42")]
+
+[node name="UG" parent="Modell" instance=ExtResource("n43")]
+
+[node name="UG_3D_002" parent="Modell" instance=ExtResource("n44")]
+
+[node name="UG_Türen" parent="Modell" instance=ExtResource("n45")]
+
+[node name="Umgebung" parent="Modell" instance=ExtResource("n46")]
+
+[node name="Umgebung_K_00_00" parent="Modell" instance=ExtResource("n47")]
+
+[node name="Umgebung_K_00_01" parent="Modell" instance=ExtResource("n48")]
+
+[node name="Umgebung_K_00_02" parent="Modell" instance=ExtResource("n49")]
+
+[node name="Umgebung_K_00_03" parent="Modell" instance=ExtResource("n50")]
+
+[node name="Umgebung_K_01_00" parent="Modell" instance=ExtResource("n51")]
+
+[node name="Umgebung_K_01_01" parent="Modell" instance=ExtResource("n52")]
+
+[node name="Umgebung_K_01_02" parent="Modell" instance=ExtResource("n53")]
+
+[node name="Umgebung_K_01_03" parent="Modell" instance=ExtResource("n54")]
+
+[node name="Umgebung_K_02_00" parent="Modell" instance=ExtResource("n55")]
+
+[node name="Umgebung_K_02_01" parent="Modell" instance=ExtResource("n56")]
+
+[node name="Umgebung_K_02_02" parent="Modell" instance=ExtResource("n57")]
+
+[node name="Umgebung_K_02_03" parent="Modell" instance=ExtResource("n58")]
+
+[node name="Umgebung_K_03_00" parent="Modell" instance=ExtResource("n59")]
+
+[node name="Umgebung_K_03_01" parent="Modell" instance=ExtResource("n60")]
+
+[node name="Umgebung_K_03_02" parent="Modell" instance=ExtResource("n61")]
+
+[node name="Umgebung_K_03_03" parent="Modell" instance=ExtResource("n62")]
+
+[node name="Kollision" parent="." instance=ExtResource("n63")]

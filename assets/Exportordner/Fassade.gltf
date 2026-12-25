@@ -1,8 +1,11 @@
 {
 	"asset":{
-		"generator":"Khronos glTF Blender I/O v5.1.18",
+		"generator":"Khronos glTF Blender I/O v5.3.43",
 		"version":"2.0"
 	},
+	"extensionsUsed":[
+		"KHR_materials_unlit"
+	],
 	"scene":0,
 	"scenes":[
 		{
@@ -18,32 +21,16 @@
 	"nodes":[
 		{
 			"mesh":0,
-			"name":"Vorbau_Balkon.001",
-			"rotation":[
-				0,
-				-1,
-				0,
-				4.371138828673793e-08
-			],
-			"scale":[
-				1,
-				1,
-				1.1200000047683716
-			],
+			"name":"Fassade_AussenMetall_01.001",
 			"translation":[
-				24.9354305267334,
-				-0.5249999761581421,
-				-4.998964309692383
+				15.858628273010254,
+				2.200000047683716,
+				-5.058527946472168
 			]
 		},
 		{
 			"mesh":1,
-			"name":"Cylinder.002",
-			"scale":[
-				0.044999998062849045,
-				3.3999998569488525,
-				0.044999998062849045
-			],
+			"name":"Fassade_AussenMetall_02.001",
 			"translation":[
 				25.753543853759766,
 				2.2867517471313477,
@@ -52,12 +39,7 @@
 		},
 		{
 			"mesh":2,
-			"name":"Cylinder.005",
-			"scale":[
-				0.05999999865889549,
-				3.3499999046325684,
-				0.05999999865889549
-			],
+			"name":"Fassade_AussenMetall_03.001",
 			"translation":[
 				15.72184944152832,
 				2.200000047683716,
@@ -66,50 +48,53 @@
 		},
 		{
 			"mesh":3,
-			"name":"Cylinder.006",
-			"scale":[
-				0.05999999865889549,
-				3.3499999046325684,
-				0.05999999865889549
+			"name":"Vorbau_Balkon.001",
+			"rotation":[
+				0,
+				-1,
+				0,
+				4.371138828673793e-08
 			],
 			"translation":[
-				15.858628273010254,
-				2.200000047683716,
-				-5.058527946472168
+				24.9354305267334,
+				-0.5249999761581421,
+				-4.998964309692383
 			]
 		}
 	],
 	"materials":[
 		{
 			"doubleSided":true,
-			"name":"Beton_Rough",
+			"name":"D29_Zinkblech",
 			"pbrMetallicRoughness":{
 				"baseColorFactor":[
-					0.3583049178123474,
-					0.3314575254917145,
-					0.36859366297721863,
+					0.36000001430511475,
+					0.38999998569488525,
+					0.4099999964237213,
 					1
 				],
-				"metallicFactor":0
+				"metallicFactor":0.800000011920929,
+				"roughnessFactor":0.44999998807907104
 			}
 		},
 		{
 			"doubleSided":true,
-			"name":"AussenMetall",
+			"extensions":{
+				"KHR_materials_unlit":{}
+			},
+			"name":"Baked_Fassade",
 			"pbrMetallicRoughness":{
-				"baseColorFactor":[
-					0.03954596072435379,
-					0.04817187413573265,
-					0.05448030307888985,
-					1
-				],
-				"roughnessFactor":0.654285728931427
+				"baseColorTexture":{
+					"index":0
+				},
+				"metallicFactor":0,
+				"roughnessFactor":0.9
 			}
 		}
 	],
 	"meshes":[
 		{
-			"name":"Cube.906",
+			"name":"Fassade_AussenMetall_01.001",
 			"primitives":[
 				{
 					"attributes":{
@@ -123,7 +108,7 @@
 			]
 		},
 		{
-			"name":"Cylinder.040",
+			"name":"Fassade_AussenMetall_02.001",
 			"primitives":[
 				{
 					"attributes":{
@@ -131,73 +116,86 @@
 						"NORMAL":5,
 						"TEXCOORD_0":6
 					},
-					"indices":7,
-					"material":1
+					"indices":3,
+					"material":0
 				}
 			]
 		},
 		{
-			"name":"Cylinder.041",
+			"name":"Fassade_AussenMetall_03.001",
 			"primitives":[
 				{
 					"attributes":{
-						"POSITION":8,
-						"NORMAL":9,
-						"TEXCOORD_0":10
+						"POSITION":7,
+						"NORMAL":8,
+						"TEXCOORD_0":9
 					},
-					"indices":7,
-					"material":1
+					"indices":3,
+					"material":0
 				}
 			]
 		},
 		{
-			"name":"Cylinder.042",
+			"name":"Vorbau_Balkon.001",
 			"primitives":[
 				{
 					"attributes":{
-						"POSITION":11,
-						"NORMAL":12,
-						"TEXCOORD_0":13
+						"POSITION":10,
+						"NORMAL":11,
+						"TEXCOORD_0":12
 					},
-					"indices":7,
+					"indices":13,
 					"material":1
 				}
 			]
+		}
+	],
+	"textures":[
+		{
+			"sampler":0,
+			"source":0
+		}
+	],
+	"images":[
+		{
+			"mimeType":"image/jpeg",
+			"name":"Fassade",
+			"uri":"Fassade.jpg"
 		}
 	],
 	"accessors":[
 		{
 			"bufferView":0,
 			"componentType":5126,
-			"count":24,
+			"count":192,
 			"max":[
-				-1.4369633163369144e-06,
-				6.375,
-				0.2500000596046448
+				0.05999999865889549,
+				3.3499999046325684,
+				0.05999999865889549
 			],
 			"min":[
-				-0.8650014400482178,
-				0,
-				5.949556580731041e-08
+				-0.05999999865889549,
+				-3.3499999046325684,
+				-0.05999999865889549
 			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":1,
 			"componentType":5126,
-			"count":24,
+			"count":192,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":2,
 			"componentType":5126,
-			"count":24,
+			"count":192,
 			"type":"VEC2"
 		},
 		{
 			"bufferView":3,
 			"componentType":5123,
-			"count":36,
+			"count":372,
 			"type":"SCALAR"
 		},
 		{
@@ -205,14 +203,14 @@
 			"componentType":5126,
 			"count":192,
 			"max":[
-				1,
-				1,
-				1
+				0.044999998062849045,
+				3.3999998569488525,
+				0.044999998062849045
 			],
 			"min":[
-				-1,
-				-1,
-				-1
+				-0.044999998062849045,
+				-3.3999998569488525,
+				-0.044999998062849045
 			],
 			"type":"VEC3"
 		},
@@ -230,151 +228,157 @@
 		},
 		{
 			"bufferView":7,
-			"componentType":5123,
-			"count":372,
-			"type":"SCALAR"
+			"componentType":5126,
+			"count":192,
+			"max":[
+				0.05999999865889549,
+				3.3499999046325684,
+				0.05999999865889549
+			],
+			"min":[
+				-0.05999999865889549,
+				-3.3499999046325684,
+				-0.05999999865889549
+			],
+			"type":"VEC3"
 		},
 		{
 			"bufferView":8,
 			"componentType":5126,
 			"count":192,
-			"max":[
-				1,
-				1,
-				1
-			],
-			"min":[
-				-1,
-				-1,
-				-1
-			],
 			"type":"VEC3"
 		},
 		{
 			"bufferView":9,
 			"componentType":5126,
 			"count":192,
-			"type":"VEC3"
+			"type":"VEC2"
 		},
 		{
 			"bufferView":10,
 			"componentType":5126,
-			"count":192,
-			"type":"VEC2"
+			"count":24,
+			"max":[
+				-1.4369633163369144e-06,
+				6.375,
+				0.28000006079673767
+			],
+			"min":[
+				-0.8650014400482178,
+				0,
+				6.6635031714668e-08
+			],
+			"type":"VEC3"
 		},
 		{
 			"bufferView":11,
 			"componentType":5126,
-			"count":192,
-			"max":[
-				1,
-				1,
-				1
-			],
-			"min":[
-				-1,
-				-1,
-				-1
-			],
+			"count":24,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":12,
 			"componentType":5126,
-			"count":192,
-			"type":"VEC3"
+			"count":24,
+			"type":"VEC2"
 		},
 		{
 			"bufferView":13,
-			"componentType":5126,
-			"count":192,
-			"type":"VEC2"
+			"componentType":5123,
+			"count":36,
+			"type":"SCALAR"
 		}
 	],
 	"bufferViews":[
 		{
 			"buffer":0,
-			"byteLength":288,
+			"byteLength":2304,
 			"byteOffset":0,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":288,
-			"byteOffset":288,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":192,
-			"byteOffset":576,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":72,
-			"byteOffset":768,
-			"target":34963
-		},
-		{
-			"buffer":0,
 			"byteLength":2304,
-			"byteOffset":840,
-			"target":34962
-		},
-		{
-			"buffer":0,
-			"byteLength":2304,
-			"byteOffset":3144,
+			"byteOffset":2304,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1536,
-			"byteOffset":5448,
+			"byteOffset":4608,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":744,
-			"byteOffset":6984,
+			"byteOffset":6144,
 			"target":34963
 		},
 		{
 			"buffer":0,
 			"byteLength":2304,
-			"byteOffset":7728,
+			"byteOffset":6888,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2304,
-			"byteOffset":10032,
+			"byteOffset":9192,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1536,
-			"byteOffset":12336,
+			"byteOffset":11496,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2304,
-			"byteOffset":13872,
+			"byteOffset":13032,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":2304,
-			"byteOffset":16176,
+			"byteOffset":15336,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":1536,
-			"byteOffset":18480,
+			"byteOffset":17640,
 			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":19176,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":19464,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":192,
+			"byteOffset":19752,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":72,
+			"byteOffset":19944,
+			"target":34963
+		}
+	],
+	"samplers":[
+		{
+			"magFilter":9729,
+			"minFilter":9987
 		}
 	],
 	"buffers":[
