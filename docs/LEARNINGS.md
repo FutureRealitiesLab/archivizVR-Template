@@ -44,8 +44,11 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 
 - Bei den Türblättern liegt die Breite nicht auf derselben lokalen Achse wie bei den Fensterflügeln.
   Die Achse immer aus der Geometrie ableiten.
-- Eine Aufschlagrichtung steht nicht im Modell. Zimmertüren gehen von der Person weg auf,
-  die Haustür nach außen (dort sitzen die Bänder).
+- Eine Aufschlagrichtung steht nicht im Modell. Zimmertüren und Haustür gehen von der Person weg auf,
+  die Haustür immer nach beiden Seiten.
+- Haustür umbauen oder mit dem Glasfeld tauschen ist unkritisch, auch gespiegelt: Die Bandseite liegt
+  gegenüber vom Griff. Bedingung: Name `_HT_..Door..`, ein Mesh mit Zarge und Blatt, Glasfeld als eigenes
+  Objekt. Tür und Glas haben keine Kollision.
 - Die Kollision (`kollider.glb`) enthält keine Türen: Durch geschlossene Türen kann man laufen.
 - Offen: die zwei Schiebetüren im EG.
 

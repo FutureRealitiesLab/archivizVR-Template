@@ -13,7 +13,8 @@
 ## aber nie in eine Wand. Bei Doppeltüren läuft der zweite Flügel mit.
 ##
 ## Haustür: "_HT_..Door.." ist ein einziges Mesh. Beim Start wird es in Zarge (größtes Teil,
-## bleibt stehen) und Blatt mit Griffen und Bändern (dreht) zerlegt. Sie öffnet nach außen.
+## bleibt stehen) und Blatt mit Griffen und Bändern (dreht) zerlegt. Sie geht nach innen und außen
+## auf. Die Bandseite liegt gegenüber vom Griff, ein gespiegelter Einbau wird also erkannt.
 extends Node
 
 const SCHALTER_LAYER: int = 8
@@ -113,23 +114,28 @@ func _erfasse_haustuer(mesh: MeshInstance3D) -> void:
 	if teile.size() < 2:
 		push_warning("Drehfenster: Haustür ist nicht in Teile zerlegbar.")
 		return
-	# Zarge = größte Ansicht, Blatt = zweitgrößte; Breite entlang Z, Tiefe entlang X
-	teile.sort_custom(func(a, b): return a.box.size.y * a.box.size.z > b.box.size.y * b.box.size.z)
+	# Zarge = größte Ansicht, Blatt = zweitgrößte
+	var ansicht := func(b: AABB) -> float: return b.size.y * maxf(b.size.x, b.size.z)
+	teile.sort_custom(func(a, b): return ansicht.call(a.box) > ansicht.call(b.box))
 	var zarge: AABB = teile[0].box
 	var blatt: AABB = teile[1].box
+	# Achsen im Mesh: quer = Türbreite, tief = durch die Wand
+	var quer := 2 if zarge.size.z >= zarge.size.x else 0
+	var tief := 2 - quer
 	# Griffe ragen deutlich über das Blatt hinaus; an ihrem Ende sitzt das Schloss
 	var griff := AABB()
 	for t in teile.slice(2):
 		var b: AABB = t.box
-		if b.end.x > blatt.end.x + 0.03 or b.position.x < blatt.position.x - 0.03:
+		if b.end[tief] > blatt.end[tief] + 0.03 or b.position[tief] < blatt.position[tief] - 0.03:
 			griff = b if griff.size == Vector3.ZERO else griff.merge(b)
 	if griff.size == Vector3.ZERO:
 		push_warning("Drehfenster: Haustür ohne erkennbaren Griff.")
 		return
-	var band_bei_min := griff.get_center().z > blatt.get_center().z
-	var aussen := 1.0 if blatt.get_center().x > zarge.get_center().x else -1.0
-	var band := Vector3(blatt.end.x if aussen > 0.0 else blatt.position.x, 0.0,
-			blatt.position.z if band_bei_min else blatt.end.z)
+	var band_bei_min := griff.get_center()[quer] > blatt.get_center()[quer]
+	# Drehachse mitten im Blatt, so schwenkt es nach beiden Seiten gleich sauber aus der Zarge
+	var band := Vector3.ZERO
+	band[tief] = blatt.get_center()[tief]
+	band[quer] = blatt.position[quer] if band_bei_min else blatt.end[quer]
 
 	var fluegelmesh := MeshInstance3D.new()
 	fluegelmesh.name = "Haustuer_Blatt"
@@ -141,15 +147,14 @@ func _erfasse_haustuer(mesh: MeshInstance3D) -> void:
 	mesh.add_child(fluegelmesh)
 	fluegelmesh.position = band
 
-	var arm := Vector3(0.0, 0.0, blatt.size.z if band_bei_min else -blatt.size.z)
+	var arm := Vector3.ZERO
+	arm[quer] = blatt.size[quer] if band_bei_min else -blatt.size[quer]
 	var grenze := deg_to_rad(oeffnung)
-	# Positiver Winkel schwenkt Richtung UP x Arm, also nach +X oder -X
-	var nach_aussen := grenze * signf(Vector3.UP.cross(arm).x) * aussen
 	_fluegel.append({
 		"mesh": fluegelmesh, "fenster": "Haustuer", "feld": 0, "links": true, "arm": arm,
 		"zu": 0.0, "stand": 0.0, "ziel": 0.0, "griff": true,
 		"griffpunkt": griff.get_center() - band, "partner": -1, "tuer": true,
-		"bereich": [minf(0.0, nach_aussen), maxf(0.0, nach_aussen)],
+		"bereich": [-grenze, grenze],
 	})
 	_bediene_per_trigger(fluegelmesh, fluegelmesh.mesh.get_aabb())
 
