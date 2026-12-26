@@ -352,9 +352,10 @@ func _on_openxr_session_begun() -> void:
 		print("XRManager: 90Hz Refresh-Rate gesetzt.")
 
 func _on_openxr_session_stopping() -> void:
-	print("XRManager: OpenXR Session gestoppt – wechsle zu FPV.")
-	# HMD wurde abgesetzt oder Verbindung getrennt → FPV als Fallback
-	call_deferred("force_fpv_mode")
+	# Kommt auf der Brille beim Standby und teils beim ersten Start. XR bleibt eingeschaltet:
+	# die Laufzeit startet die Session selbst wieder. Ein Wechsel zu FPV führt hier nicht zurück,
+	# die Brille zeigt dann nur noch den Ladebildschirm.
+	print("XRManager: OpenXR Session gestoppt – warte auf Neustart.")
 
 func _on_openxr_session_focussed() -> void:
 	print("XRManager: OpenXR Session fokussiert (Rendering aktiv).")
