@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnn5efy51jqt8"
-path.bptc="res://.godot/imported/OG_Möbel.jpg-408226d41038812361fc5cc6d360173c.bptc.ctex"
-path.astc="res://.godot/imported/OG_Möbel.jpg-408226d41038812361fc5cc6d360173c.astc.ctex"
+uid="uid://bhk2lk278qc2b"
+path.s3tc="res://.godot/imported/OG_Möbel.jpg-408226d41038812361fc5cc6d360173c.s3tc.ctex"
+path.etc2="res://.godot/imported/OG_Möbel.jpg-408226d41038812361fc5cc6d360173c.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/Exportordner/OG_Möbel.jpg"
-dest_files=["res://.godot/imported/OG_Möbel.jpg-408226d41038812361fc5cc6d360173c.bptc.ctex", "res://.godot/imported/OG_Möbel.jpg-408226d41038812361fc5cc6d360173c.astc.ctex"]
+dest_files=["res://.godot/imported/OG_Möbel.jpg-408226d41038812361fc5cc6d360173c.s3tc.ctex", "res://.godot/imported/OG_Möbel.jpg-408226d41038812361fc5cc6d360173c.etc2.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

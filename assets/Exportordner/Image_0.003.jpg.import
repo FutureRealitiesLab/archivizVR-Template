@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dwb4jfjf4knfr"
-path.bptc="res://.godot/imported/Image_0.003.jpg-a55ecde49ad8ff282d94e247cabc045c.bptc.ctex"
-path.astc="res://.godot/imported/Image_0.003.jpg-a55ecde49ad8ff282d94e247cabc045c.astc.ctex"
+uid="uid://bo6np2023xc5c"
+path.s3tc="res://.godot/imported/Image_0.003.jpg-a55ecde49ad8ff282d94e247cabc045c.s3tc.ctex"
+path.etc2="res://.godot/imported/Image_0.003.jpg-a55ecde49ad8ff282d94e247cabc045c.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/Exportordner/Image_0.003.jpg"
-dest_files=["res://.godot/imported/Image_0.003.jpg-a55ecde49ad8ff282d94e247cabc045c.bptc.ctex", "res://.godot/imported/Image_0.003.jpg-a55ecde49ad8ff282d94e247cabc045c.astc.ctex"]
+dest_files=["res://.godot/imported/Image_0.003.jpg-a55ecde49ad8ff282d94e247cabc045c.s3tc.ctex", "res://.godot/imported/Image_0.003.jpg-a55ecde49ad8ff282d94e247cabc045c.etc2.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://5dbjku5vlcdy"
-path.bptc="res://.godot/imported/Garten_Landschaft.jpg-54356d5a8ece462719217e7e1e34b2e2.bptc.ctex"
-path.astc="res://.godot/imported/Garten_Landschaft.jpg-54356d5a8ece462719217e7e1e34b2e2.astc.ctex"
+uid="uid://dvwua7pytg8kd"
+path.s3tc="res://.godot/imported/Garten_Landschaft.jpg-54356d5a8ece462719217e7e1e34b2e2.s3tc.ctex"
+path.etc2="res://.godot/imported/Garten_Landschaft.jpg-54356d5a8ece462719217e7e1e34b2e2.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/Exportordner/Garten_Landschaft.jpg"
-dest_files=["res://.godot/imported/Garten_Landschaft.jpg-54356d5a8ece462719217e7e1e34b2e2.bptc.ctex", "res://.godot/imported/Garten_Landschaft.jpg-54356d5a8ece462719217e7e1e34b2e2.astc.ctex"]
+dest_files=["res://.godot/imported/Garten_Landschaft.jpg-54356d5a8ece462719217e7e1e34b2e2.s3tc.ctex", "res://.godot/imported/Garten_Landschaft.jpg-54356d5a8ece462719217e7e1e34b2e2.etc2.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byi8byg6x1nfb"
-path.bptc="res://.godot/imported/star345_Base_color.jpg.001.jpg-d6211047f80c609d0f5ad616a5ec0029.bptc.ctex"
-path.astc="res://.godot/imported/star345_Base_color.jpg.001.jpg-d6211047f80c609d0f5ad616a5ec0029.astc.ctex"
+uid="uid://s7mevv8fpcq3"
+path.s3tc="res://.godot/imported/star345_Base_color.jpg.001.jpg-d6211047f80c609d0f5ad616a5ec0029.s3tc.ctex"
+path.etc2="res://.godot/imported/star345_Base_color.jpg.001.jpg-d6211047f80c609d0f5ad616a5ec0029.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/Exportordner/star345_Base_color.jpg.001.jpg"
-dest_files=["res://.godot/imported/star345_Base_color.jpg.001.jpg-d6211047f80c609d0f5ad616a5ec0029.bptc.ctex", "res://.godot/imported/star345_Base_color.jpg.001.jpg-d6211047f80c609d0f5ad616a5ec0029.astc.ctex"]
+dest_files=["res://.godot/imported/star345_Base_color.jpg.001.jpg-d6211047f80c609d0f5ad616a5ec0029.s3tc.ctex", "res://.godot/imported/star345_Base_color.jpg.001.jpg-d6211047f80c609d0f5ad616a5ec0029.etc2.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

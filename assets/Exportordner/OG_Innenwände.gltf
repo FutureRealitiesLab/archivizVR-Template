@@ -26,7 +26,8 @@
 				12,
 				13,
 				14,
-				15
+				15,
+				16
 			]
 		}
 	],
@@ -141,7 +142,7 @@
 			],
 			"translation":[
 				21.87008285522461,
-				5.659999847412109,
+				5.460000038146973,
 				-7.944019317626953
 			]
 		},
@@ -227,6 +228,21 @@
 				21.859811782836914,
 				3.16690993309021,
 				-9.725319862365723
+			]
+		},
+		{
+			"mesh":16,
+			"name":"T\u00fcrsturz_beg.Kleiderschrank.001",
+			"rotation":[
+				0,
+				-1,
+				0,
+				4.371138828673793e-08
+			],
+			"translation":[
+				19.366409301757812,
+				5.600000381469727,
+				-11.803391456604004
 			]
 		}
 	],
@@ -471,13 +487,27 @@
 			]
 		},
 		{
-			"name":"Kleiderschrank_202.003",
+			"name":"Kleiderschrank_202.005",
 			"primitives":[
 				{
 					"attributes":{
 						"POSITION":57,
 						"NORMAL":58,
 						"TEXCOORD_0":59
+					},
+					"indices":60,
+					"material":1
+				}
+			]
+		},
+		{
+			"name":"Kleiderschrank_202.006",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":61,
+						"NORMAL":62,
+						"TEXCOORD_0":63
 					},
 					"indices":60,
 					"material":1
@@ -969,12 +999,12 @@
 			"count":24,
 			"max":[
 				1.277397473131714e-06,
-				2.500000238418579,
+				2.3000001907348633,
 				0
 			],
 			"min":[
 				-0.11999871581792831,
-				2.11664186622329e-07,
+				1.9473104373446404e-07,
 				-2.700000047683716
 			],
 			"type":"VEC3"
@@ -1024,6 +1054,34 @@
 			"componentType":5123,
 			"count":36,
 			"type":"SCALAR"
+		},
+		{
+			"bufferView":61,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				1.0449514389038086,
+				0,
+				0.12000010162591934
+			],
+			"min":[
+				-3.8576138194912346e-07,
+				-0.29999998211860657,
+				2.2054143400396242e-08
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":62,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":63,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC2"
 		}
 	],
 	"bufferViews":[
@@ -1392,6 +1450,24 @@
 			"byteLength":72,
 			"byteOffset":17848,
 			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":17920,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":18208,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":192,
+			"byteOffset":18496,
+			"target":34962
 		}
 	],
 	"samplers":[
@@ -1402,7 +1478,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":17920,
+			"byteLength":18688,
 			"uri":"OG_Innenw%C3%A4nde.bin"
 		}
 	]

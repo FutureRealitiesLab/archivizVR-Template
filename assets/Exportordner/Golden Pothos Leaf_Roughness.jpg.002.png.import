@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cs2yu8cryjrlh"
-path.bptc="res://.godot/imported/Golden Pothos Leaf_Roughness.jpg.002.png-11dfb14b298dcb467fc889d28d30c1ef.bptc.ctex"
-path.astc="res://.godot/imported/Golden Pothos Leaf_Roughness.jpg.002.png-11dfb14b298dcb467fc889d28d30c1ef.astc.ctex"
+uid="uid://bua22mftfk6f2"
+path.s3tc="res://.godot/imported/Golden Pothos Leaf_Roughness.jpg.002.png-11dfb14b298dcb467fc889d28d30c1ef.s3tc.ctex"
+path.etc2="res://.godot/imported/Golden Pothos Leaf_Roughness.jpg.002.png-11dfb14b298dcb467fc889d28d30c1ef.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/Exportordner/Golden Pothos Leaf_Roughness.jpg.002.png"
-dest_files=["res://.godot/imported/Golden Pothos Leaf_Roughness.jpg.002.png-11dfb14b298dcb467fc889d28d30c1ef.bptc.ctex", "res://.godot/imported/Golden Pothos Leaf_Roughness.jpg.002.png-11dfb14b298dcb467fc889d28d30c1ef.astc.ctex"]
+dest_files=["res://.godot/imported/Golden Pothos Leaf_Roughness.jpg.002.png-11dfb14b298dcb467fc889d28d30c1ef.s3tc.ctex", "res://.godot/imported/Golden Pothos Leaf_Roughness.jpg.002.png-11dfb14b298dcb467fc889d28d30c1ef.etc2.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

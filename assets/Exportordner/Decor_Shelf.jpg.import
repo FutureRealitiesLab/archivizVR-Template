@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bno8uogp5gtlb"
-path.bptc="res://.godot/imported/Decor_Shelf.jpg-3d1076e50bf41404b98c225b9ea5f4a0.bptc.ctex"
-path.astc="res://.godot/imported/Decor_Shelf.jpg-3d1076e50bf41404b98c225b9ea5f4a0.astc.ctex"
+uid="uid://blmi0lbk4uly0"
+path.s3tc="res://.godot/imported/Decor_Shelf.jpg-3d1076e50bf41404b98c225b9ea5f4a0.s3tc.ctex"
+path.etc2="res://.godot/imported/Decor_Shelf.jpg-3d1076e50bf41404b98c225b9ea5f4a0.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/Exportordner/Decor_Shelf.jpg"
-dest_files=["res://.godot/imported/Decor_Shelf.jpg-3d1076e50bf41404b98c225b9ea5f4a0.bptc.ctex", "res://.godot/imported/Decor_Shelf.jpg-3d1076e50bf41404b98c225b9ea5f4a0.astc.ctex"]
+dest_files=["res://.godot/imported/Decor_Shelf.jpg-3d1076e50bf41404b98c225b9ea5f4a0.s3tc.ctex", "res://.godot/imported/Decor_Shelf.jpg-3d1076e50bf41404b98c225b9ea5f4a0.etc2.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

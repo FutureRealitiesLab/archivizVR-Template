@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/environment/a24.tscn" id="1_a24"]
+[ext_resource type="Script" path="res://scripts/unbeleuchtet.gd" id="2_unlit"]
+[ext_resource type="PackedScene" path="res://assets/Exportordner/EG_People.gltf" id="3_EG"]
+[ext_resource type="PackedScene" path="res://assets/Exportordner/OG_People.gltf" id="3_OG"]
+[ext_resource type="PackedScene" path="res://assets/Exportordner/UG_People.gltf" id="3_UG"]
+
+[node name="A24" instance=ExtResource("1_a24")]
+
+[node name="People" type="Node3D" parent="."]
+script = ExtResource("2_unlit")
+
+[node name="EG_People" parent="People" instance=ExtResource("3_EG")]
+
+[node name="OG_People" parent="People" instance=ExtResource("3_OG")]
+
+[node name="UG_People" parent="People" instance=ExtResource("3_UG")]

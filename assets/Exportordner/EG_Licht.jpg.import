@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://baq7omr5ugue5"
-path.bptc="res://.godot/imported/EG_Licht.jpg-dd842c8189f5c417e36dda48dd43c834.bptc.ctex"
-path.astc="res://.godot/imported/EG_Licht.jpg-dd842c8189f5c417e36dda48dd43c834.astc.ctex"
+uid="uid://b6dh33cegfnjd"
+path.s3tc="res://.godot/imported/EG_Licht.jpg-dd842c8189f5c417e36dda48dd43c834.s3tc.ctex"
+path.etc2="res://.godot/imported/EG_Licht.jpg-dd842c8189f5c417e36dda48dd43c834.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/Exportordner/EG_Licht.jpg"
-dest_files=["res://.godot/imported/EG_Licht.jpg-dd842c8189f5c417e36dda48dd43c834.bptc.ctex", "res://.godot/imported/EG_Licht.jpg-dd842c8189f5c417e36dda48dd43c834.astc.ctex"]
+dest_files=["res://.godot/imported/EG_Licht.jpg-dd842c8189f5c417e36dda48dd43c834.s3tc.ctex", "res://.godot/imported/EG_Licht.jpg-dd842c8189f5c417e36dda48dd43c834.etc2.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

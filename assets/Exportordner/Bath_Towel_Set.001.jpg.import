@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddj6u8j88qttr"
-path.bptc="res://.godot/imported/Bath_Towel_Set.001.jpg-ddbe02cbf82f7371f9e7b75c38cae5ae.bptc.ctex"
-path.astc="res://.godot/imported/Bath_Towel_Set.001.jpg-ddbe02cbf82f7371f9e7b75c38cae5ae.astc.ctex"
+uid="uid://b2cg201rwxuau"
+path.s3tc="res://.godot/imported/Bath_Towel_Set.001.jpg-ddbe02cbf82f7371f9e7b75c38cae5ae.s3tc.ctex"
+path.etc2="res://.godot/imported/Bath_Towel_Set.001.jpg-ddbe02cbf82f7371f9e7b75c38cae5ae.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/Exportordner/Bath_Towel_Set.001.jpg"
-dest_files=["res://.godot/imported/Bath_Towel_Set.001.jpg-ddbe02cbf82f7371f9e7b75c38cae5ae.bptc.ctex", "res://.godot/imported/Bath_Towel_Set.001.jpg-ddbe02cbf82f7371f9e7b75c38cae5ae.astc.ctex"]
+dest_files=["res://.godot/imported/Bath_Towel_Set.001.jpg-ddbe02cbf82f7371f9e7b75c38cae5ae.s3tc.ctex", "res://.godot/imported/Bath_Towel_Set.001.jpg-ddbe02cbf82f7371f9e7b75c38cae5ae.etc2.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

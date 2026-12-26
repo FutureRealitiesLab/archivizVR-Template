@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c71quaithspyy"
-path.bptc="res://.godot/imported/OG_Türen.jpg-02669a4a77913d5f22d7432dc424f915.bptc.ctex"
-path.astc="res://.godot/imported/OG_Türen.jpg-02669a4a77913d5f22d7432dc424f915.astc.ctex"
+uid="uid://bxfqfe7lxhgmk"
+path.s3tc="res://.godot/imported/OG_Türen.jpg-02669a4a77913d5f22d7432dc424f915.s3tc.ctex"
+path.etc2="res://.godot/imported/OG_Türen.jpg-02669a4a77913d5f22d7432dc424f915.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/Exportordner/OG_Türen.jpg"
-dest_files=["res://.godot/imported/OG_Türen.jpg-02669a4a77913d5f22d7432dc424f915.bptc.ctex", "res://.godot/imported/OG_Türen.jpg-02669a4a77913d5f22d7432dc424f915.astc.ctex"]
+dest_files=["res://.godot/imported/OG_Türen.jpg-02669a4a77913d5f22d7432dc424f915.s3tc.ctex", "res://.godot/imported/OG_Türen.jpg-02669a4a77913d5f22d7432dc424f915.etc2.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

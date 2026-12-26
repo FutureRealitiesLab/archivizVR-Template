@@ -209,7 +209,7 @@
 		{
 			"bufferView":8,
 			"componentType":5126,
-			"count":2031,
+			"count":2030,
 			"max":[
 				0.012636798433959484,
 				0.09493289887905121,
@@ -225,13 +225,13 @@
 		{
 			"bufferView":9,
 			"componentType":5126,
-			"count":2031,
+			"count":2030,
 			"type":"VEC3"
 		},
 		{
 			"bufferView":10,
 			"componentType":5126,
-			"count":2031,
+			"count":2030,
 			"type":"VEC2"
 		},
 		{
@@ -292,26 +292,26 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":24372,
+			"byteLength":24360,
 			"byteOffset":154696,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":24372,
-			"byteOffset":179068,
+			"byteLength":24360,
+			"byteOffset":179056,
 			"target":34962
 		},
 		{
 			"buffer":0,
-			"byteLength":16248,
-			"byteOffset":203440,
+			"byteLength":16240,
+			"byteOffset":203416,
 			"target":34962
 		},
 		{
 			"buffer":0,
 			"byteLength":12756,
-			"byteOffset":219688,
+			"byteOffset":219656,
 			"target":34963
 		}
 	],
@@ -323,7 +323,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":232444,
+			"byteLength":232412,
 			"uri":"Bath_Towel_Set.001.bin"
 		}
 	]

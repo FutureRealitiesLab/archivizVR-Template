@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2cjhnppmij5"
-path.bptc="res://.godot/imported/Dach_Innen.001.jpg-937aebb44ef2b0b25e2edeecc3ee95e7.bptc.ctex"
-path.astc="res://.godot/imported/Dach_Innen.001.jpg-937aebb44ef2b0b25e2edeecc3ee95e7.astc.ctex"
+uid="uid://c3tm8mqf2q7wf"
+path.s3tc="res://.godot/imported/Dach_Innen.001.jpg-937aebb44ef2b0b25e2edeecc3ee95e7.s3tc.ctex"
+path.etc2="res://.godot/imported/Dach_Innen.001.jpg-937aebb44ef2b0b25e2edeecc3ee95e7.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/Exportordner/Dach_Innen.001.jpg"
-dest_files=["res://.godot/imported/Dach_Innen.001.jpg-937aebb44ef2b0b25e2edeecc3ee95e7.bptc.ctex", "res://.godot/imported/Dach_Innen.001.jpg-937aebb44ef2b0b25e2edeecc3ee95e7.astc.ctex"]
+dest_files=["res://.godot/imported/Dach_Innen.001.jpg-937aebb44ef2b0b25e2edeecc3ee95e7.s3tc.ctex", "res://.godot/imported/Dach_Innen.001.jpg-937aebb44ef2b0b25e2edeecc3ee95e7.etc2.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

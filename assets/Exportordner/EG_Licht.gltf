@@ -14,7 +14,8 @@
 				0,
 				1,
 				2,
-				3
+				3,
+				4
 			]
 		}
 	],
@@ -54,6 +55,15 @@
 		},
 		{
 			"mesh":3,
+			"name":"EG_Licht_Glow_01.001",
+			"translation":[
+				23.468122482299805,
+				1.997363805770874,
+				-6.551388740539551
+			]
+		},
+		{
+			"mesh":4,
 			"name":"EG_Licht_Glow_02.001",
 			"translation":[
 				19.789073944091797,
@@ -122,13 +132,27 @@
 			]
 		},
 		{
-			"name":"EG_Licht_Glow_02.001",
+			"name":"EG_Licht_Glow_01.001",
 			"primitives":[
 				{
 					"attributes":{
 						"POSITION":10,
 						"NORMAL":11,
 						"TEXCOORD_0":12
+					},
+					"indices":13,
+					"material":0
+				}
+			]
+		},
+		{
+			"name":"EG_Licht_Glow_02.001",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":14,
+						"NORMAL":15,
+						"TEXCOORD_0":16
 					},
 					"indices":13,
 					"material":0
@@ -273,6 +297,34 @@
 			"componentType":5123,
 			"count":2880,
 			"type":"SCALAR"
+		},
+		{
+			"bufferView":14,
+			"componentType":5126,
+			"count":1984,
+			"max":[
+				0.15000003576278687,
+				0.14999999105930328,
+				0.1499999463558197
+			],
+			"min":[
+				-0.1499999314546585,
+				-0.14999999105930328,
+				-0.15000005066394806
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":15,
+			"componentType":5126,
+			"count":1984,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":16,
+			"componentType":5126,
+			"count":1984,
+			"type":"VEC2"
 		}
 	],
 	"bufferViews":[
@@ -359,6 +411,24 @@
 			"byteLength":5760,
 			"byteOffset":65864,
 			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":23808,
+			"byteOffset":71624,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":23808,
+			"byteOffset":95432,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":15872,
+			"byteOffset":119240,
+			"target":34962
 		}
 	],
 	"samplers":[
@@ -369,7 +439,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":71624,
+			"byteLength":135112,
 			"uri":"EG_Licht.bin"
 		}
 	]

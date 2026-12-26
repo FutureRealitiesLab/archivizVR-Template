@@ -2,9 +2,9 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://npfrql020kjp"
-path.bptc="res://.godot/imported/Umgebung_K_03_01.jpg-ef1e20414f4a43a09e02d4e45f1f889b.bptc.ctex"
-path.astc="res://.godot/imported/Umgebung_K_03_01.jpg-ef1e20414f4a43a09e02d4e45f1f889b.astc.ctex"
+uid="uid://ckj6nnnuu1jdu"
+path.s3tc="res://.godot/imported/Umgebung_K_03_01.jpg-ef1e20414f4a43a09e02d4e45f1f889b.s3tc.ctex"
+path.etc2="res://.godot/imported/Umgebung_K_03_01.jpg-ef1e20414f4a43a09e02d4e45f1f889b.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/Exportordner/Umgebung_K_03_01.jpg"
-dest_files=["res://.godot/imported/Umgebung_K_03_01.jpg-ef1e20414f4a43a09e02d4e45f1f889b.bptc.ctex", "res://.godot/imported/Umgebung_K_03_01.jpg-ef1e20414f4a43a09e02d4e45f1f889b.astc.ctex"]
+dest_files=["res://.godot/imported/Umgebung_K_03_01.jpg-ef1e20414f4a43a09e02d4e45f1f889b.s3tc.ctex", "res://.godot/imported/Umgebung_K_03_01.jpg-ef1e20414f4a43a09e02d4e45f1f889b.etc2.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=true
+compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
