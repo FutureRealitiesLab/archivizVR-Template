@@ -7,12 +7,13 @@
 ## Bedienung: VR: mit einem der beiden Controller auf den Schalter zielen, Trigger = fahren/stoppen,
 ## Grip = Lamellenneigung. Desktop: Blick auf den Schalter, linke / rechte Maustaste.
 ##
-## Die Bedienung gilt für jede Area3D auf SCHALTER_LAYER mit meta "trigger" (und optional "grip"),
-## also auch für die Drehflügel aus drehfenster.gd.
+## Die Bedienung gilt für jede Area3D auf SCHALTER_LAYER mit meta "trigger" (und optional "grip").
+## Die Drehflügel aus drehfenster.gd liegen auf MAUS_LAYER (meta "maus"): nur rechte Maustaste.
 ## Knoten der Gruppe "greifbar" (greife/ziehe) haben beim Grip Vorrang vor dem Zielstrahl.
 extends Node3D
 
 const SCHALTER_LAYER: int = 8        # eigener Layer, damit Schalter nie das Gehen blockieren
+const MAUS_LAYER: int = 16           # Drehflügel, nur am Desktop anklickbar
 const NEIGUNGEN: Array[float] = [30.0, 60.0, 0.0]
 
 @export_file("*.json") var daten: String = "res://assets/Exportordner/raffstores.json"
@@ -198,11 +199,11 @@ func neige(s: Dictionary) -> void:
 
 
 ## Trifft ein Strahl einen Schalter? Wände dazwischen verdecken ihn.
-func _ziel_unter(von: Vector3, richtung: Vector3) -> Dictionary:
-	var q := PhysicsRayQueryParameters3D.create(von, von + richtung * 5.0, SCHALTER_LAYER | 1)
+func _ziel_unter(von: Vector3, richtung: Vector3, layer: int = SCHALTER_LAYER) -> Dictionary:
+	var q := PhysicsRayQueryParameters3D.create(von, von + richtung * 5.0, layer | 1)
 	q.collide_with_areas = true
 	var treffer := get_world_3d().direct_space_state.intersect_ray(q)
-	if treffer and treffer.collider is Area3D and treffer.collider.has_meta("trigger"):
+	if treffer and treffer.collider is Area3D:
 		return treffer
 	return {}
 
@@ -304,12 +305,13 @@ func _desktop_klick() -> void:
 	var kamera := get_viewport().get_camera_3d()
 	if kamera == null:
 		return
-	var treffer := _ziel_unter(kamera.global_position, -kamera.global_basis.z)
+	var treffer := _ziel_unter(kamera.global_position, -kamera.global_basis.z, SCHALTER_LAYER | MAUS_LAYER)
 	if treffer.is_empty():
 		return
-	var aktion := "trigger" if taste == MOUSE_BUTTON_LEFT else "grip"
-	if treffer.collider.has_meta(aktion):
-		treffer.collider.get_meta(aktion).call()
+	var aktionen := ["trigger"] if taste == MOUSE_BUTTON_LEFT else ["grip", "maus"]
+	for aktion in aktionen:
+		if treffer.collider.has_meta(aktion):
+			treffer.collider.get_meta(aktion).call()
 
 
 func _exit_tree() -> void:
