@@ -39,7 +39,7 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 |---|---|---|
 | Fensterflügel | `<Fenster>_Flügel_<Feld>`, `<Fenster>_Rahmen` | Ursprung am Band, Griffmaterial `D29_Griff*` |
 | Zimmertür | `<Geschoss>_Tür_NN_Blatt[_A/_B]`, `..._Griff[_A/_B]` | Ursprung am Band, geschlossen exportiert |
-| Haustür | `_HT_..Door..` | ein Mesh; Zarge ist das größte Teil, Griffe ragen über das Blatt hinaus |
+| Haustür | `EG_Haustuer_Flügel_N`, `EG_Haustuer_Rahmen` | wie ein Fensterflügel, nur nach innen |
 | Raffstores | `raffstores.json` im Exportordner | wird mit den Modellen kopiert |
 
 - Bei den Türblättern liegt die Breite nicht auf derselben lokalen Achse wie bei den Fensterflügeln.
@@ -48,12 +48,10 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
   Flügel ohne Griff werden an der freien Kante gefasst, neben einem geschlossenen Nachbarn erst,
   wenn der offen ist.
 - Fensterflügel stoppen dort, wo sie im Kollisionsmodell an Laibung oder Wand stoßen (einmalig je
-  Flügel abgetastet, höchstens 180 Grad). Möbel und andere Flügel zählen nicht.
+  Flügel abgetastet, höchstens 180 Grad). Möbel, andere Flügel und die Absturzsicherung (`K_Absturz*`)
+  zählen nicht.
 - Eine Aufschlagrichtung steht nicht im Modell. Mit Grip bestimmt die Hand die Richtung, am Desktop
-  gehen Türen von der Person weg auf. Die Haustür geht immer nach beiden Seiten.
-- Haustür umbauen oder mit dem Glasfeld tauschen ist unkritisch, auch gespiegelt: Die Bandseite liegt
-  gegenüber vom Griff. Bedingung: Name `_HT_..Door..`, ein Mesh mit Zarge und Blatt, Glasfeld als eigenes
-  Objekt. Tür und Glas haben keine Kollision.
+  gehen Türen von der Person weg auf.
 - Die Kollision (`kollider.glb`) enthält keine Türen: Durch geschlossene Türen kann man laufen.
 - Offen: die zwei Schiebetüren im EG.
 
