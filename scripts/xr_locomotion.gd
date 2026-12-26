@@ -89,6 +89,8 @@ var _teleport_valid: bool = false
 ## Gravity-Modus: Floor-Snap via HMD-Raycast (Standard = true)
 var gravity_enabled: bool = true
 var fly_mode: bool = false
+## Von raffstore.gd gesetzt, solange per Grip und Thumbstick die Messkugel verstellt wird
+var gesperrt: bool = false
 var _fly_up_pressed: bool = false
 var _fly_down_pressed: bool = false
 
@@ -122,17 +124,18 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_snap_turn_cooldown_timer = maxf(0.0, _snap_turn_cooldown_timer - delta)
 
-	match locomotion_mode:
-		LocomotionMode.SMOOTH:
-			_process_smooth_locomotion(delta)
-		LocomotionMode.TELEPORT:
-			_process_teleport_aim(delta)
+	if not gesperrt:
+		match locomotion_mode:
+			LocomotionMode.SMOOTH:
+				_process_smooth_locomotion(delta)
+			LocomotionMode.TELEPORT:
+				_process_teleport_aim(delta)
 
 	# Fly-Modus: vertikale Bewegung (deaktiviert Gravity)
 	if fly_mode:
-		if _fly_up_pressed:
+		if _fly_up_pressed and not gesperrt:
 			global_position.y += fly_speed * delta
-		if _fly_down_pressed:
+		if _fly_down_pressed and not gesperrt:
 			global_position.y -= fly_speed * delta
 
 	# Gravity: Floor-Snap via HMD-Raycast (nur wenn kein Fly-Modus)

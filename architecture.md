@@ -232,7 +232,9 @@ Reihenfolge und An/Aus aller Szenen stehen zentral in `scenes/scene_list.tres`. 
 | `unbeleuchtet.gd` | `People` (`a24_people.tscn`) | Makes people unshaded |
 
 Interaction contract: any `Area3D` on layer 8 with meta `trigger` (Callable) reacts to the trigger.
-A trigger press that hits no switch drives the tape measure (`massband.gd`).
+A trigger press that hits no switch drives the tape measure (`massband.gd`). It measures at a red
+sphere on each controller; grip without a target plus thumbstick moves the sphere and sets
+`gesperrt` on the XR origin, which stops locomotion.
 Doors and windows open by grip only, each leaf on its own. Their `Area3D` sits on layer 16 with meta
 `maus` and is hit by the desktop right click only, never by the VR aim ray.
 Nodes in group `greifbar` implement `greife(hand) -> Dictionary` and `ziehe(grip, hand)` and take

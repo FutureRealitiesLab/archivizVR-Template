@@ -11,9 +11,10 @@ mit automatischem First-Person-View Fallback für Desktop.
 - **Zielgerät:** Pico 4 Ultra Enterprise, Export-Preset "Pico 4 Ultra Enterprise". Meta ist zurückgestellt.
 - **Szenen:** `a24` und `a24_people` (mit Personen, unbeleuchtet), Wechsel mit A/B.
 - **Bedienung in VR:** Trigger schaltet Raffstores. Fenster und Türen nur mit Grip am Griff,
-  stufenlos, jeder Flügel für sich, Fenster bis 180 Grad. Am Desktop: linke Maustaste Raffstores,
+  stufenlos, jeder Flügel für sich, Fenster bis zur Wand (höchstens 180 Grad). Am Desktop: linke Maustaste Raffstores,
   rechte Fenster und Türen.
 - **Maßband:** Trigger bzw. Linksklick neben einem Schalter setzt Punkt A, dann Punkt B, dann löschen.
+  In VR misst es an der roten Kugel am Controller; Grip plus Thumbstick verschiebt sie.
 - **Offen:** Schiebetüren im EG, Kollision für geschlossene Türen.
 
 Erkenntnisse, Export und Fehlersuche: [docs/LEARNINGS.md](docs/LEARNINGS.md).

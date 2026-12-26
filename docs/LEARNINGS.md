@@ -47,6 +47,8 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 - Fenster und Türen öffnen in VR nur mit Grip (Trigger gehört den Raffstores), jeder Flügel für sich.
   Flügel ohne Griff werden an der freien Kante gefasst, neben einem geschlossenen Nachbarn erst,
   wenn der offen ist.
+- Fensterflügel stoppen dort, wo sie im Kollisionsmodell an Laibung oder Wand stoßen (einmalig je
+  Flügel abgetastet, höchstens 180 Grad). Möbel und andere Flügel zählen nicht.
 - Eine Aufschlagrichtung steht nicht im Modell. Mit Grip bestimmt die Hand die Richtung, am Desktop
   gehen Türen von der Person weg auf. Die Haustür geht immer nach beiden Seiten.
 - Haustür umbauen oder mit dem Glasfeld tauschen ist unkritisch, auch gespiegelt: Die Bandseite liegt

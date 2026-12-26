@@ -7,6 +7,8 @@
 ## Bedienung: VR: mit einem der beiden Controller auf den Schalter zielen, Trigger = fahren/stoppen,
 ## Grip = Lamellenneigung. Desktop: Blick auf den Schalter, linke / rechte Maustaste.
 ## Trigger bzw. Linksklick ohne Schalter im Ziel: Maßband (massband.gd).
+## VR: Das Maßband misst an der roten Kugel an der Controllerspitze. Grip (ohne etwas zu fassen)
+## plus Thumbstick vor/zurück verschiebt sie; solange ist die Fortbewegung gesperrt.
 ##
 ## Die Bedienung gilt für jede Area3D auf SCHALTER_LAYER mit meta "trigger" (und optional "grip").
 ## Die Drehflügel aus drehfenster.gd liegen auf MAUS_LAYER (meta "maus"): nur rechte Maustaste.
@@ -17,6 +19,7 @@ const SCHALTER_LAYER: int = 8        # eigener Layer, damit Schalter nie das Geh
 const MAUS_LAYER: int = 16           # Drehflügel, nur am Desktop anklickbar
 const NEIGUNGEN: Array[float] = [30.0, 60.0, 0.0]
 const Massband := preload("res://scripts/massband.gd")
+const KUGEL_MAX := 5.0               # größter Abstand der Messkugel (m)
 
 @export_file("*.json") var daten: String = "res://assets/Exportordner/raffstores.json"
 ## Nur diese Fenster (Namen aus der JSON). Leer = alle.
@@ -25,7 +28,7 @@ const Massband := preload("res://scripts/massband.gd")
 @export var tempo: float = 20.0
 
 var _stores: Array[Dictionary] = []
-var _haende: Array[Dictionary] = []   # je Controller: aim, strahl, trigger, grip, gefasst
+var _haende: Array[Dictionary] = []   # je Controller: aim, strahl, kugel, abstand, stellt, trigger, grip, gefasst
 var _zielpunkt: CanvasLayer
 var _klick := 0                      # Mausklick, wird im Physik-Schritt ausgewertet
 var _lamellen_material: ShaderMaterial
@@ -213,15 +216,38 @@ func _ziel_unter(von: Vector3, richtung: Vector3, layer: int = SCHALTER_LAYER) -
 	return {}
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if not XRManager.is_vr_active():
 		_desktop_klick()
 		return
 	if _haende.is_empty():
 		_erzeuge_zielstrahlen()
 		return
+	var sperre := false
 	for hand in _haende:
 		_bediene(hand)
+		sperre = _stelle_kugel(hand, delta) or sperre
+	var origin: Node = _haende[0].aim.get_parent()
+	origin.set("gesperrt", sperre)
+
+
+## Grip ins Leere plus Thumbstick verschiebt die Messkugel. true = Fortbewegung sperren.
+func _stelle_kugel(hand: Dictionary, delta: float) -> bool:
+	var aim: XRController3D = hand.aim
+	var stick: float = aim.get_vector2("primary").y
+	var frei: bool = aim.is_button_pressed("grip_click") and hand.gefasst.is_empty()
+	if frei:
+		hand.stellt = true
+		if absf(stick) > 0.15:
+			# nah am Controller fein, weiter weg schneller
+			hand.abstand = clampf(hand.abstand + stick * delta * (0.05 + hand.abstand * 0.8), 0.0, KUGEL_MAX)
+	elif absf(stick) <= 0.15:
+		hand.stellt = false   # erst nach dem Loslassen des Sticks, sonst läuft man sofort los
+	var kugel: Node3D = hand.kugel
+	kugel.position = Vector3(0, 0, -hand.abstand)
+	if _massband.quelle == kugel:
+		_massband.fuehre(kugel.global_position)
+	return hand.stellt
 
 
 func _bediene(hand: Dictionary) -> void:
@@ -230,8 +256,6 @@ func _bediene(hand: Dictionary) -> void:
 	var von := aim.global_position
 	var trigger := aim.is_button_pressed("trigger_click")
 	var grip := aim.is_button_pressed("grip_click")
-	if _massband.quelle == aim:
-		_massband.fuehre(von)
 
 	# Ein gefasster Griff folgt der Hand, bis Grip losgelassen wird
 	if not hand.gefasst.is_empty() and grip:
@@ -260,7 +284,7 @@ func _bediene(hand: Dictionary) -> void:
 		if treffer and treffer.collider.has_meta("trigger"):
 			treffer.collider.get_meta("trigger").call()
 		else:
-			_massband.druecke(von, aim)
+			_massband.druecke(hand.kugel.global_position, hand.kugel)
 	if grip and not hand.grip and treffer and treffer.collider.has_meta("grip"):
 		treffer.collider.get_meta("grip").call()
 	hand.trigger = trigger
@@ -278,6 +302,15 @@ func _erzeuge_zielstrahlen() -> void:
 	var box := BoxMesh.new()
 	box.size = Vector3(0.003, 0.003, 1.0)
 	box.material = mat
+	var rot := StandardMaterial3D.new()
+	rot.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	rot.albedo_color = Color(1, 0, 0)
+	var punkt := SphereMesh.new()      # 2 cm
+	punkt.radius = 0.01
+	punkt.height = 0.02
+	punkt.radial_segments = 16
+	punkt.rings = 8
+	punkt.material = rot
 	for tracker: StringName in [&"left_hand", &"right_hand"]:
 		var aim := XRController3D.new()
 		aim.tracker = tracker
@@ -287,7 +320,11 @@ func _erzeuge_zielstrahlen() -> void:
 		strahl.mesh = box
 		strahl.visible = false
 		aim.add_child(strahl)
-		_haende.append({"aim": aim, "strahl": strahl, "trigger": false, "grip": false, "gefasst": {}})
+		var kugel := MeshInstance3D.new()
+		kugel.mesh = punkt
+		aim.add_child(kugel)
+		_haende.append({"aim": aim, "strahl": strahl, "kugel": kugel, "abstand": 0.0, "stellt": false,
+				"trigger": false, "grip": false, "gefasst": {}})
 
 
 func _unhandled_input(event: InputEvent) -> void:

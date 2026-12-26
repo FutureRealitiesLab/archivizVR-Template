@@ -7,6 +7,7 @@
 ## In VR nur mit Grip: Fenstergriff anfassen und den Flügel stufenlos ziehen. Jeder Flügel
 ## bewegt sich für sich. Ein Flügel ohne Griff (Stehflügel) wird an der freien Kante gefasst,
 ## sobald er oder sein Nachbar offen ist. Desktop: rechte Maustaste öffnet/schließt ganz.
+## Fensterflügel stoppen an der Wand (Kollisionsmodell), spätestens bei "fensteroeffnung".
 ##
 ## Türen: "<Geschoss>_Tür_<Nr>_Blatt[_A|_B]" mit Ursprung am Band, geschlossen exportiert, der
 ## Griff "..._Griff[_A|_B]" daneben (wird beim Start ans Blatt gehängt). Eine Aufschlagrichtung
@@ -248,6 +249,35 @@ func _frei(f: Dictionary, seite: float) -> bool:
 	return true
 
 
+## Größter Winkel, bei dem der Fensterflügel noch an Laibung und Wand vorbeikommt. Erst bei
+## der ersten Bedienung abgetastet, dann steht die Kollision sicher.
+func _anschlag(f: Dictionary) -> float:
+	if f.has("anschlag"):
+		return f.anschlag
+	var mesh: MeshInstance3D = f.mesh
+	var box := mesh.mesh.get_aabb()
+	var eltern := mesh.get_parent() as Node3D
+	var richtung := 1.0 if f.links else -1.0
+	var rand := 0.08     # am Band berührt der Flügel immer den Rahmen
+	var form := BoxShape3D.new()
+	form.size = Vector3(box.size.x - rand, box.size.y - 0.3, 0.05)
+	var mitte := Vector3(richtung * (rand + form.size.x * 0.5), box.get_center().y, box.get_center().z)
+	var abfrage := PhysicsShapeQueryParameters3D.new()
+	abfrage.shape = form
+	var frei := fensteroeffnung
+	for grad in range(20, int(fensteroeffnung) + 1, 2):
+		abfrage.transform = eltern.global_transform \
+				* Transform3D(Basis(Vector3.UP, f.zu + richtung * deg_to_rad(grad)), mesh.position) \
+				* Transform3D(Basis.IDENTITY, mitte)
+		if mesh.get_world_3d().direct_space_state.intersect_shape(abfrage).any(
+				func(t): return t.collider is StaticBody3D):
+			frei = grad - 2
+			break
+	# Schon am Anfang verbaut: Kollisionsmodell ungenau, dann wie früher bis 90 Grad
+	f["anschlag"] = deg_to_rad(frei if frei >= 30.0 else 90.0)
+	return f.anschlag
+
+
 ## Zielwinkel einer Tür: auf der Seite, die der Person abgewandt ist, sofern dort Platz ist.
 func _tuerwinkel(f: Dictionary) -> float:
 	var bereich := _bereich(f)
@@ -355,7 +385,7 @@ func _greifpunkt(f: Dictionary, hand: Vector3) -> Vector3:
 ## Flügel folgt der Drehung der Hand um das Band, relativ zum Zupacken (kein Sprung).
 func ziehe(griff: Dictionary, hand: Vector3) -> void:
 	var f := _fluegel[griff.index]
-	var grenze := deg_to_rad(fensteroeffnung) * (1.0 if f.links else -1.0)
+	var grenze := 0.0 if f.tuer else _anschlag(f) * (1.0 if f.links else -1.0)
 	var bereich: Array = _bereich(f) if f.tuer else [minf(0.0, grenze), maxf(0.0, grenze)]
 	# Schrittweise aufsummieren: bei 180 Grad würde der Winkel seit dem Zupacken umspringen
 	var winkel := _handwinkel(f, hand)
@@ -379,7 +409,7 @@ func _stelle(f: Dictionary, stand: float) -> void:
 
 func _setze(f: Dictionary, auf: bool) -> void:
 	var richtung := 1.0 if f.links else -1.0
-	f.ziel = richtung * deg_to_rad(fensteroeffnung) if auf else 0.0
+	f.ziel = richtung * _anschlag(f) if auf else 0.0
 
 
 func _process(delta: float) -> void:
