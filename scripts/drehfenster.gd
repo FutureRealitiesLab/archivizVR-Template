@@ -11,6 +11,9 @@
 ## Griff "..._Griff[_A|_B]" daneben (wird beim Start ans Blatt gehängt). Eine Aufschlagrichtung
 ## steht nicht im Modell: Die Tür geht von der Person weg auf (mit Grip: wohin man zieht),
 ## aber nie in eine Wand. Bei Doppeltüren läuft der zweite Flügel mit.
+##
+## Haustür: "_HT_..Door.." ist ein einziges Mesh. Beim Start wird es in Zarge (größtes Teil,
+## bleibt stehen) und Blatt mit Griffen und Bändern (dreht) zerlegt. Sie öffnet nach außen.
 extends Node
 
 const SCHALTER_LAYER: int = 8
@@ -34,6 +37,8 @@ func _ready() -> void:
 	_finde_paare()
 	for mesh: MeshInstance3D in wurzel.find_children("*_Tür_*_Blatt*", "MeshInstance3D", true, false):
 		_erfasse_tuer(mesh)
+	for mesh: MeshInstance3D in wurzel.find_children("_HT_*Door*", "MeshInstance3D", true, false):
+		_erfasse_haustuer(mesh)
 
 
 func _erfasse(mesh: MeshInstance3D) -> void:
@@ -100,6 +105,104 @@ func _erfasse_tuer(mesh: MeshInstance3D) -> void:
 		if _fluegel[i].tuer and _fluegel[i].fenster == teile[0]:
 			_fluegel[i].partner = index
 			_fluegel[index].partner = i
+
+
+func _erfasse_haustuer(mesh: MeshInstance3D) -> void:
+	var daten := mesh.mesh.surface_get_arrays(0)
+	var teile := _zusammenhaengend(daten)
+	if teile.size() < 2:
+		push_warning("Drehfenster: Haustür ist nicht in Teile zerlegbar.")
+		return
+	# Zarge = größte Ansicht, Blatt = zweitgrößte; Breite entlang Z, Tiefe entlang X
+	teile.sort_custom(func(a, b): return a.box.size.y * a.box.size.z > b.box.size.y * b.box.size.z)
+	var zarge: AABB = teile[0].box
+	var blatt: AABB = teile[1].box
+	# Griffe ragen deutlich über das Blatt hinaus; an ihrem Ende sitzt das Schloss
+	var griff := AABB()
+	for t in teile.slice(2):
+		var b: AABB = t.box
+		if b.end.x > blatt.end.x + 0.03 or b.position.x < blatt.position.x - 0.03:
+			griff = b if griff.size == Vector3.ZERO else griff.merge(b)
+	if griff.size == Vector3.ZERO:
+		push_warning("Drehfenster: Haustür ohne erkennbaren Griff.")
+		return
+	var band_bei_min := griff.get_center().z > blatt.get_center().z
+	var aussen := 1.0 if blatt.get_center().x > zarge.get_center().x else -1.0
+	var band := Vector3(blatt.end.x if aussen > 0.0 else blatt.position.x, 0.0,
+			blatt.position.z if band_bei_min else blatt.end.z)
+
+	var fluegelmesh := MeshInstance3D.new()
+	fluegelmesh.name = "Haustuer_Blatt"
+	var dreiecke := PackedInt32Array()
+	for t in teile.slice(1):
+		dreiecke.append_array(t.dreiecke)
+	fluegelmesh.mesh = _teilmesh(mesh, daten, dreiecke, band)
+	mesh.mesh = _teilmesh(mesh, daten, teile[0].dreiecke, Vector3.ZERO)
+	mesh.add_child(fluegelmesh)
+	fluegelmesh.position = band
+
+	var arm := Vector3(0.0, 0.0, blatt.size.z if band_bei_min else -blatt.size.z)
+	var grenze := deg_to_rad(oeffnung)
+	# Positiver Winkel schwenkt Richtung UP x Arm, also nach +X oder -X
+	var nach_aussen := grenze * signf(Vector3.UP.cross(arm).x) * aussen
+	_fluegel.append({
+		"mesh": fluegelmesh, "fenster": "Haustuer", "feld": 0, "links": true, "arm": arm,
+		"zu": 0.0, "stand": 0.0, "ziel": 0.0, "griff": true,
+		"griffpunkt": griff.get_center() - band, "partner": -1, "tuer": true,
+		"bereich": [minf(0.0, nach_aussen), maxf(0.0, nach_aussen)],
+	})
+	_bediene_per_trigger(fluegelmesh, fluegelmesh.mesh.get_aabb())
+
+
+## Zerlegt eine Fläche in ihre nicht verbundenen Teile: [{box, dreiecke}].
+func _zusammenhaengend(daten: Array) -> Array:
+	var punkte: PackedVector3Array = daten[Mesh.ARRAY_VERTEX]
+	var index: PackedInt32Array = daten[Mesh.ARRAY_INDEX]
+	var eltern := range(punkte.size())
+	var wurzel_von := func(i: int) -> int:
+		while eltern[i] != i:
+			eltern[i] = eltern[eltern[i]]
+			i = eltern[i]
+		return i
+	# Doppelte Ecken (Kanten, UV-Nähte) zählen als verbunden
+	var am_ort := {}
+	for i in punkte.size():
+		var ort := punkte[i].snappedf(0.0005)
+		if am_ort.has(ort):
+			eltern[wurzel_von.call(i)] = wurzel_von.call(am_ort[ort])
+		else:
+			am_ort[ort] = i
+	for t in range(0, index.size(), 3):
+		eltern[wurzel_von.call(index[t + 1])] = wurzel_von.call(index[t])
+		eltern[wurzel_von.call(index[t + 2])] = wurzel_von.call(index[t])
+	var teile := {}
+	for t in range(0, index.size(), 3):
+		var w: int = wurzel_von.call(index[t])
+		if not teile.has(w):
+			teile[w] = {"box": AABB(punkte[index[t]], Vector3.ZERO), "dreiecke": PackedInt32Array()}
+		for k in 3:
+			teile[w].box = teile[w].box.expand(punkte[index[t + k]])
+			teile[w].dreiecke.append(index[t + k])
+	return teile.values()
+
+
+## Neues Mesh aus den angegebenen Dreiecken, um "ursprung" verschoben.
+func _teilmesh(quelle: MeshInstance3D, daten: Array, dreiecke: PackedInt32Array, ursprung: Vector3) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var normalen: PackedVector3Array = daten[Mesh.ARRAY_NORMAL]
+	var uv = daten[Mesh.ARRAY_TEX_UV]
+	for i in dreiecke:
+		st.set_normal(normalen[i])
+		if uv:
+			st.set_uv(uv[i])
+		st.add_vertex((daten[Mesh.ARRAY_VERTEX][i] as Vector3) - ursprung)
+	st.index()
+	if uv:
+		st.generate_tangents()
+	var neu := st.commit()
+	neu.surface_set_material(0, quelle.mesh.surface_get_material(0))
+	return neu
 
 
 ## Freie Aufschlagseiten einer Tür als [kleinster, größter] Winkel. Erst bei der ersten

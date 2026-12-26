@@ -1,8 +1,21 @@
-# ArchViz VR – Godot 4.6
+# ArchViz VR – Godot 4.7
 
-Architekturvisualisierung in VR und FPV mit Godot 4.6.
+Architekturvisualisierung in VR und FPV mit Godot 4.7.
 Unterstützt OpenXR-kompatible Headsets (Meta Quest, Valve Index, HTC Vive, etc.)
 mit automatischem First-Person-View Fallback für Desktop.
+
+---
+
+## Aktueller Stand (26.12.2026)
+
+- **Zielgerät:** Pico 4 Ultra Enterprise, Export-Preset "Pico 4 Ultra Enterprise". Meta ist zurückgestellt.
+- **Szenen:** `a24` und `a24_people` (mit Personen, unbeleuchtet), Wechsel mit A/B.
+- **Bedienung in VR:** Trigger schaltet Raffstores und öffnet oder schließt Fenster und Türen ganz.
+  Grip am Griff zieht Fenster und Türen stufenlos. Am Desktop: linke und rechte Maustaste.
+- **Offen:** Schiebetüren im EG, Kollision für geschlossene Türen.
+
+Erkenntnisse, Export und Fehlersuche: [docs/LEARNINGS.md](docs/LEARNINGS.md).
+Die Abschnitte unten stammen teils aus der Vorlage (Godot 4.6, Meta Quest).
 
 ---
 

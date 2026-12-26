@@ -2,7 +2,7 @@
 
 ## Project Outline
 
-**ArchViz VR** is a Godot 4.6 template for Architecture Visualization (ArchViz). It supports Meta Quest 2 / PCVR headsets via OpenXR and automatically falls back to a First-Person-View (FPV) desktop controller when no HMD is detected.
+**ArchViz VR** is a Godot 4.7 template for Architecture Visualization (ArchViz). It targets the Pico 4 Ultra Enterprise (standalone) and PCVR headsets via OpenXR and automatically falls back to a First-Person-View (FPV) desktop controller when no HMD is detected.
 
 The primary goal is a clean, reusable pipeline: export Blender collections as `.gltf` files, drop them into a Godot scene, and let clients walk through the architecture in VR or on a standard monitor.
 
@@ -128,7 +128,7 @@ XRManager.set_render_scale(scale: float)  # 0.5–2.0, live tuning
 
 **OpenXR session signals handled:**
 - `session_begun` → sets 90 Hz refresh rate
-- `session_stopping` → triggers `force_fpv_mode()` (HMD removed)
+- `session_stopping` → only logs; XR stays on so the runtime can resume after standby
 
 ---
 
@@ -222,6 +222,21 @@ Reihenfolge und An/Aus aller Szenen stehen zentral in `scenes/scene_list.tres`. 
 
 ---
 
+### Interaction and movable parts
+
+| Script | Node in `a24.tscn` | Does |
+|---|---|---|
+| `raffstore.gd` | `Raffstores` | Builds slats and wall switches from `raffstores.json`; owns the aim rays and grab input of both controllers |
+| `drehfenster.gd` | `Drehfenster` | Casement windows, interior doors and the front door, found by mesh name at startup |
+| `bake_uv2.gd` | `Modell` | Samples baked atlases with UV2 |
+| `unbeleuchtet.gd` | `People` (`a24_people.tscn`) | Makes people unshaded |
+
+Interaction contract: any `Area3D` on layer 8 with meta `trigger` (Callable) reacts to the trigger.
+Nodes in group `greifbar` implement `greife(hand) -> Dictionary` and `ziehe(grip, hand)` and take
+priority on grip. Naming rules for Blender are listed in [docs/LEARNINGS.md](docs/LEARNINGS.md).
+
+---
+
 ### `fpv_controller.gd` — Desktop FPV Controller
 
 Attached to `CharacterBody3D`. Full physics-based walk with optional fly mode.
@@ -294,7 +309,7 @@ Godot imports `alphaMode: BLEND` automatically. No manual material fix needed.
 ```ini
 [application]
 run/main_scene = "res://scenes/main.tscn"
-config/features = ["4.6", "Mobile"]
+config/features = ["4.7", "Mobile"]
 
 [autoload]
 XRManager    = "*res://scripts/xr_manager.gd"
