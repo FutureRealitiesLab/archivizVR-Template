@@ -21,7 +21,8 @@ extends Node
 const MAUS_LAYER: int = 16       # nur für die Maus, der VR-Zielstrahl sieht ihn nicht
 
 @export var modell: NodePath = ^"../Modell"
-@export var oeffnung: float = 90.0     # Grad, nach innen
+@export var oeffnung: float = 90.0     # Türen, Grad
+@export var fensteroeffnung: float = 180.0   # Fensterflügel, Grad nach innen
 @export var tempo: float = 70.0        # Grad pro Sekunde
 @export var reichweite: float = 0.25   # Abstand Hand - Fenstergriff zum Zupacken (m)
 
@@ -328,7 +329,7 @@ func greife(hand: Vector3) -> Dictionary:
 	if naechster < 0:
 		return {}
 	var f := _fluegel[naechster]
-	return {"index": naechster, "winkel": _handwinkel(f, hand), "stand": f.stand}
+	return {"index": naechster, "winkel": _handwinkel(f, hand), "weg": 0.0, "stand": f.stand}
 
 
 ## Wo die Hand diesen Flügel fassen kann (Weltkoordinaten), INF = gerade nicht.
@@ -354,10 +355,13 @@ func _greifpunkt(f: Dictionary, hand: Vector3) -> Vector3:
 ## Flügel folgt der Drehung der Hand um das Band, relativ zum Zupacken (kein Sprung).
 func ziehe(griff: Dictionary, hand: Vector3) -> void:
 	var f := _fluegel[griff.index]
-	var grenze := deg_to_rad(oeffnung) * (1.0 if f.links else -1.0)
+	var grenze := deg_to_rad(fensteroeffnung) * (1.0 if f.links else -1.0)
 	var bereich: Array = _bereich(f) if f.tuer else [minf(0.0, grenze), maxf(0.0, grenze)]
-	var stand: float = clampf(griff.stand + angle_difference(griff.winkel, _handwinkel(f, hand)),
-			bereich[0], bereich[1])
+	# Schrittweise aufsummieren: bei 180 Grad würde der Winkel seit dem Zupacken umspringen
+	var winkel := _handwinkel(f, hand)
+	griff.weg += angle_difference(griff.winkel, winkel)
+	griff.winkel = winkel
+	var stand: float = clampf(griff.stand + griff.weg, bereich[0], bereich[1])
 	_stelle(f, stand)
 
 
@@ -375,7 +379,7 @@ func _stelle(f: Dictionary, stand: float) -> void:
 
 func _setze(f: Dictionary, auf: bool) -> void:
 	var richtung := 1.0 if f.links else -1.0
-	f.ziel = richtung * deg_to_rad(oeffnung) if auf else 0.0
+	f.ziel = richtung * deg_to_rad(fensteroeffnung) if auf else 0.0
 
 
 func _process(delta: float) -> void:

@@ -6,6 +6,7 @@
 ##
 ## Bedienung: VR: mit einem der beiden Controller auf den Schalter zielen, Trigger = fahren/stoppen,
 ## Grip = Lamellenneigung. Desktop: Blick auf den Schalter, linke / rechte Maustaste.
+## Trigger bzw. Linksklick ohne Schalter im Ziel: Maßband (massband.gd).
 ##
 ## Die Bedienung gilt für jede Area3D auf SCHALTER_LAYER mit meta "trigger" (und optional "grip").
 ## Die Drehflügel aus drehfenster.gd liegen auf MAUS_LAYER (meta "maus"): nur rechte Maustaste.
@@ -15,6 +16,7 @@ extends Node3D
 const SCHALTER_LAYER: int = 8        # eigener Layer, damit Schalter nie das Gehen blockieren
 const MAUS_LAYER: int = 16           # Drehflügel, nur am Desktop anklickbar
 const NEIGUNGEN: Array[float] = [30.0, 60.0, 0.0]
+const Massband := preload("res://scripts/massband.gd")
 
 @export_file("*.json") var daten: String = "res://assets/Exportordner/raffstores.json"
 ## Nur diese Fenster (Namen aus der JSON). Leer = alle.
@@ -27,9 +29,12 @@ var _haende: Array[Dictionary] = []   # je Controller: aim, strahl, trigger, gri
 var _zielpunkt: CanvasLayer
 var _klick := 0                      # Mausklick, wird im Physik-Schritt ausgewertet
 var _lamellen_material: ShaderMaterial
+var _massband: Node3D
 
 
 func _ready() -> void:
+	_massband = Massband.new()
+	add_child(_massband)
 	_lamellen_material = ShaderMaterial.new()
 	var shader := Shader.new()
 	shader.code = """shader_type spatial;
@@ -225,6 +230,8 @@ func _bediene(hand: Dictionary) -> void:
 	var von := aim.global_position
 	var trigger := aim.is_button_pressed("trigger_click")
 	var grip := aim.is_button_pressed("grip_click")
+	if _massband.quelle == aim:
+		_massband.fuehre(von)
 
 	# Ein gefasster Griff folgt der Hand, bis Grip losgelassen wird
 	if not hand.gefasst.is_empty() and grip:
@@ -249,8 +256,11 @@ func _bediene(hand: Dictionary) -> void:
 		var laenge := von.distance_to(treffer.position)
 		strahl.scale.z = laenge
 		strahl.position = Vector3(0, 0, -laenge * 0.5)
-	if trigger and not hand.trigger and treffer and treffer.collider.has_meta("trigger"):
-		treffer.collider.get_meta("trigger").call()
+	if trigger and not hand.trigger:
+		if treffer and treffer.collider.has_meta("trigger"):
+			treffer.collider.get_meta("trigger").call()
+		else:
+			_massband.druecke(von, aim)
 	if grip and not hand.grip and treffer and treffer.collider.has_meta("grip"):
 		treffer.collider.get_meta("grip").call()
 	hand.trigger = trigger
@@ -300,12 +310,24 @@ func _desktop_klick() -> void:
 		add_child(_zielpunkt)
 	var taste := _klick
 	_klick = 0
-	if taste != MOUSE_BUTTON_LEFT and taste != MOUSE_BUTTON_RIGHT:
-		return
 	var kamera := get_viewport().get_camera_3d()
 	if kamera == null:
 		return
+	# Maßband am Desktop: der anvisierte Punkt auf Wand oder Boden
+	var messpunkt := Vector3.INF
+	if _massband.misst() or taste == MOUSE_BUTTON_LEFT:
+		var strahl := PhysicsRayQueryParameters3D.create(kamera.global_position,
+				kamera.global_position - kamera.global_basis.z * 20.0, 1)
+		messpunkt = get_world_3d().direct_space_state.intersect_ray(strahl).get("position", Vector3.INF)
+		if messpunkt.is_finite():
+			_massband.fuehre(messpunkt)
+	if taste != MOUSE_BUTTON_LEFT and taste != MOUSE_BUTTON_RIGHT:
+		return
 	var treffer := _ziel_unter(kamera.global_position, -kamera.global_basis.z, SCHALTER_LAYER | MAUS_LAYER)
+	if taste == MOUSE_BUTTON_LEFT and not (treffer and treffer.collider.has_meta("trigger")):
+		if messpunkt.is_finite():
+			_massband.druecke(messpunkt)
+		return
 	if treffer.is_empty():
 		return
 	var aktionen := ["trigger"] if taste == MOUSE_BUTTON_LEFT else ["grip", "maus"]
