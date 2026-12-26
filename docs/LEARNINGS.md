@@ -28,7 +28,9 @@ Stand: 26.12.2026, Godot 4.7.2, Pico 4 Ultra Enterprise, OpenXR Vendors 5.1.0.
 - **Gebackene Textur auf UV2:** Godot liest die Textur immer mit dem ersten UV-Satz, auch wenn das glTF
   `texCoord 1` sagt. Folge war ein Flickenmuster auf Wänden, Fassade und Fensterrahmen.
   `scripts/bake_uv2.gd` setzt für Materialien `Baked_*` mit zweitem UV-Satz einen eigenen Shader.
-  Sauberer wäre, in Blender die Bake-UV als ersten Satz zu exportieren.
+  Das Skript ist `@tool`, sonst zeigt der Editor das Flickenmuster; vor dem Speichern nimmt es seine
+  Materialien wieder weg.
+  Sauberer wäre, in `bake.py` die Bake-UV auf den gebackenen Flächen in den ersten Satz zu schreiben.
 
 ## Bewegliche Teile
 
