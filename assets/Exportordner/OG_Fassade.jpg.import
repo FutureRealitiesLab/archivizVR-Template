@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://beiu57ldroil3"
-path.s3tc="res://.godot/imported/OG_Fassade.jpg-1737aa41d37b7e1b85b3ea7926acb31c.s3tc.ctex"
-path.etc2="res://.godot/imported/OG_Fassade.jpg-1737aa41d37b7e1b85b3ea7926acb31c.etc2.ctex"
+path.bptc="res://.godot/imported/OG_Fassade.jpg-1737aa41d37b7e1b85b3ea7926acb31c.bptc.ctex"
+path.astc="res://.godot/imported/OG_Fassade.jpg-1737aa41d37b7e1b85b3ea7926acb31c.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/Exportordner/OG_Fassade.jpg"
-dest_files=["res://.godot/imported/OG_Fassade.jpg-1737aa41d37b7e1b85b3ea7926acb31c.s3tc.ctex", "res://.godot/imported/OG_Fassade.jpg-1737aa41d37b7e1b85b3ea7926acb31c.etc2.ctex"]
+dest_files=["res://.godot/imported/OG_Fassade.jpg-1737aa41d37b7e1b85b3ea7926acb31c.bptc.ctex", "res://.godot/imported/OG_Fassade.jpg-1737aa41d37b7e1b85b3ea7926acb31c.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

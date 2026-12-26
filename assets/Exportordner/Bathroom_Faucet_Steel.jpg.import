@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c428c58v5htmc"
-path.s3tc="res://.godot/imported/Bathroom_Faucet_Steel.jpg-c9baf7d669c7b74cd607985959faa271.s3tc.ctex"
-path.etc2="res://.godot/imported/Bathroom_Faucet_Steel.jpg-c9baf7d669c7b74cd607985959faa271.etc2.ctex"
+path.bptc="res://.godot/imported/Bathroom_Faucet_Steel.jpg-c9baf7d669c7b74cd607985959faa271.bptc.ctex"
+path.astc="res://.godot/imported/Bathroom_Faucet_Steel.jpg-c9baf7d669c7b74cd607985959faa271.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/Exportordner/Bathroom_Faucet_Steel.jpg"
-dest_files=["res://.godot/imported/Bathroom_Faucet_Steel.jpg-c9baf7d669c7b74cd607985959faa271.s3tc.ctex", "res://.godot/imported/Bathroom_Faucet_Steel.jpg-c9baf7d669c7b74cd607985959faa271.etc2.ctex"]
+dest_files=["res://.godot/imported/Bathroom_Faucet_Steel.jpg-c9baf7d669c7b74cd607985959faa271.bptc.ctex", "res://.godot/imported/Bathroom_Faucet_Steel.jpg-c9baf7d669c7b74cd607985959faa271.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

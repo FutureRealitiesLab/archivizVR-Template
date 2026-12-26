@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d2wx4yoftda3n"
-path.s3tc="res://.godot/imported/OG_Bad-Essentials.jpg-17893be63a945b45209d60af56839298.s3tc.ctex"
-path.etc2="res://.godot/imported/OG_Bad-Essentials.jpg-17893be63a945b45209d60af56839298.etc2.ctex"
+path.bptc="res://.godot/imported/OG_Bad-Essentials.jpg-17893be63a945b45209d60af56839298.bptc.ctex"
+path.astc="res://.godot/imported/OG_Bad-Essentials.jpg-17893be63a945b45209d60af56839298.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/Exportordner/OG_Bad-Essentials.jpg"
-dest_files=["res://.godot/imported/OG_Bad-Essentials.jpg-17893be63a945b45209d60af56839298.s3tc.ctex", "res://.godot/imported/OG_Bad-Essentials.jpg-17893be63a945b45209d60af56839298.etc2.ctex"]
+dest_files=["res://.godot/imported/OG_Bad-Essentials.jpg-17893be63a945b45209d60af56839298.bptc.ctex", "res://.godot/imported/OG_Bad-Essentials.jpg-17893be63a945b45209d60af56839298.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dygbv16sluh2x"
-path.s3tc="res://.godot/imported/Giboia_planta_23562_NormalMap.jpg.002.jpg-5073e758ee5e934f5c2afcb143befd7a.s3tc.ctex"
-path.etc2="res://.godot/imported/Giboia_planta_23562_NormalMap.jpg.002.jpg-5073e758ee5e934f5c2afcb143befd7a.etc2.ctex"
+path.bptc="res://.godot/imported/Giboia_planta_23562_NormalMap.jpg.002.jpg-5073e758ee5e934f5c2afcb143befd7a.bptc.ctex"
+path.astc="res://.godot/imported/Giboia_planta_23562_NormalMap.jpg.002.jpg-5073e758ee5e934f5c2afcb143befd7a.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/Exportordner/Giboia_planta_23562_NormalMap.jpg.002.jpg"
-dest_files=["res://.godot/imported/Giboia_planta_23562_NormalMap.jpg.002.jpg-5073e758ee5e934f5c2afcb143befd7a.s3tc.ctex", "res://.godot/imported/Giboia_planta_23562_NormalMap.jpg.002.jpg-5073e758ee5e934f5c2afcb143befd7a.etc2.ctex"]
+dest_files=["res://.godot/imported/Giboia_planta_23562_NormalMap.jpg.002.jpg-5073e758ee5e934f5c2afcb143befd7a.bptc.ctex", "res://.godot/imported/Giboia_planta_23562_NormalMap.jpg.002.jpg-5073e758ee5e934f5c2afcb143befd7a.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0

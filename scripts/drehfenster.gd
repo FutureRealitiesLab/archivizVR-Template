@@ -1,4 +1,4 @@
-## Drehflügel öffnen und schließen.
+## Drehflügel und Zimmertüren öffnen und schließen.
 ##
 ## Braucht aus Blender nur den normalen Export: jeder Flügel ist ein eigenes Mesh
 ## "<Fenster>_Flügel_<Feld>" mit Ursprung am Band. Geschlossen steht er wie der
@@ -6,6 +6,11 @@
 ## Dachfenster bleiben außen vor. Bedient wird über den Knoten "Raffstores" (raffstore.gd):
 ## Trigger bzw. Linksklick öffnet/schließt ganz; in VR lässt sich der Fenstergriff mit
 ## Grip anfassen und der Flügel stufenlos ziehen. Ein Stehflügel läuft dabei spiegelbildlich mit.
+##
+## Türen: "<Geschoss>_Tür_<Nr>_Blatt[_A|_B]" mit Ursprung am Band, geschlossen exportiert, der
+## Griff "..._Griff[_A|_B]" daneben (wird beim Start ans Blatt gehängt). Eine Aufschlagrichtung
+## steht nicht im Modell: Die Tür geht von der Person weg auf (mit Grip: wohin man zieht),
+## aber nie in eine Wand. Bei Doppeltüren läuft der zweite Flügel mit.
 extends Node
 
 const SCHALTER_LAYER: int = 8
@@ -27,6 +32,8 @@ func _ready() -> void:
 	for mesh: MeshInstance3D in wurzel.find_children("*_Flügel_*", "MeshInstance3D", true, false):
 		_erfasse(mesh)
 	_finde_paare()
+	for mesh: MeshInstance3D in wurzel.find_children("*_Tür_*_Blatt*", "MeshInstance3D", true, false):
+		_erfasse_tuer(mesh)
 
 
 func _erfasse(mesh: MeshInstance3D) -> void:
@@ -46,10 +53,13 @@ func _erfasse(mesh: MeshInstance3D) -> void:
 		"mesh": mesh, "fenster": teile[0], "feld": teile[1].get_slice("_", 0).to_int(),
 		"links": box.get_center().x > 0.0, "breite": box.size.x,
 		"zu": rahmen.rotation.y, "stand": stand, "ziel": stand,
-		"griff": griffpunkt.is_finite(), "griffpunkt": griffpunkt, "partner": -1,
+		"griff": griffpunkt.is_finite(), "griffpunkt": griffpunkt, "partner": -1, "tuer": false,
 	}
 	_fluegel.append(fluegel)
+	_bediene_per_trigger(mesh, box)
 
+
+func _bediene_per_trigger(mesh: MeshInstance3D, box: AABB) -> void:
 	var area := Area3D.new()
 	area.collision_layer = SCHALTER_LAYER
 	area.collision_mask = 0
@@ -61,6 +71,92 @@ func _erfasse(mesh: MeshInstance3D) -> void:
 	quader.size = Vector3(box.size.x, box.size.y, maxf(box.size.z, 0.08))
 	form.shape = quader
 	area.add_child(form)
+
+
+func _erfasse_tuer(mesh: MeshInstance3D) -> void:
+	var teile := String(mesh.name).split("_Blatt")
+	var flagge := teile[1].left(2) if teile[1].left(2) in ["_A", "_B"] else ""
+	var griffpunkt := Vector3.INF
+	for nachbar in mesh.get_parent().get_children():
+		if nachbar is MeshInstance3D and String(nachbar.name).begins_with(teile[0] + "_Griff" + flagge):
+			nachbar.reparent(mesh)
+			griffpunkt = nachbar.transform * (nachbar as MeshInstance3D).mesh.get_aabb().get_center()
+			break
+
+	# Vom Band zur freien Kante; bei den Blättern je nach Ausrichtung entlang X oder Z
+	var box := mesh.mesh.get_aabb()
+	var mitte := box.get_center()
+	var arm := Vector3(mitte.x * 2.0, 0.0, 0.0) if box.size.x > box.size.z \
+			else Vector3(0.0, 0.0, mitte.z * 2.0)
+	var index := _fluegel.size()
+	_fluegel.append({
+		"mesh": mesh, "fenster": teile[0], "feld": 0,
+		"links": true, "arm": arm,
+		"zu": mesh.rotation.y, "stand": 0.0, "ziel": 0.0,
+		"griff": griffpunkt.is_finite(), "griffpunkt": griffpunkt, "partner": -1, "tuer": true,
+	})
+	_bediene_per_trigger(mesh, box)
+	for i in index:
+		if _fluegel[i].tuer and _fluegel[i].fenster == teile[0]:
+			_fluegel[i].partner = index
+			_fluegel[index].partner = i
+
+
+## Freie Aufschlagseiten einer Tür als [kleinster, größter] Winkel. Erst bei der ersten
+## Bedienung geprüft, dann steht die Kollision sicher.
+func _bereich(f: Dictionary) -> Array:
+	if not f.has("bereich"):
+		var grenze := deg_to_rad(oeffnung)
+		var unten := -grenze if _frei(f, -1.0) else 0.0
+		var oben := grenze if _frei(f, 1.0) else 0.0
+		if f.partner >= 0:
+			var p := _fluegel[f.partner]
+			unten = unten if _frei(p, 1.0) else 0.0
+			oben = oben if _frei(p, -1.0) else 0.0
+		# Rundum verbaut: lieber beide Seiten erlauben als gar nicht öffnen
+		f["bereich"] = [-grenze, grenze] if unten == oben else [unten, oben]
+	return f.bereich
+
+
+## Passt das Blatt auf dieser Seite an Wänden und Treppen vorbei?
+func _frei(f: Dictionary, seite: float) -> bool:
+	var mesh: MeshInstance3D = f.mesh
+	var box := mesh.mesh.get_aabb()
+	var eltern := mesh.get_parent() as Node3D
+	# Das bandnahe Stück bleibt außen vor, dort berührt das Blatt immer die Laibung
+	var rand := 0.15
+	var form := BoxShape3D.new()
+	var arm: Vector3 = f.arm
+	form.size = Vector3(arm.length() - rand, box.size.y - 0.4, 0.02)
+	var mitte := Vector3(rand + form.size.x * 0.5, box.get_center().y, 0.0)
+	var achse := atan2(-arm.z, arm.x)
+	var abfrage := PhysicsShapeQueryParameters3D.new()
+	abfrage.shape = form
+	for grad in [30.0, 50.0, 70.0, 90.0]:
+		var winkel: float = f.zu + achse + seite * deg_to_rad(minf(grad, oeffnung))
+		abfrage.transform = eltern.global_transform * Transform3D(Basis(Vector3.UP, winkel), mesh.position) \
+				* Transform3D(Basis.IDENTITY, mitte)
+		for treffer in mesh.get_world_3d().direct_space_state.intersect_shape(abfrage):
+			if treffer.collider is StaticBody3D:
+				return false
+	return true
+
+
+## Zielwinkel einer Tür: auf der Seite, die der Person abgewandt ist, sofern dort Platz ist.
+func _tuerwinkel(f: Dictionary) -> float:
+	var bereich := _bereich(f)
+	var seite := 1.0
+	var kamera := get_viewport().get_camera_3d()
+	if kamera:
+		var mesh: MeshInstance3D = f.mesh
+		# Positiver Winkel schwenkt die freie Kante Richtung UP x Arm
+		var schwenk := Vector3.UP.cross(Basis(Vector3.UP, f.zu) * (f.arm as Vector3))
+		var person: Vector3 = (mesh.get_parent() as Node3D).to_local(kamera.global_position) - mesh.position
+		seite = -1.0 if person.dot(schwenk) > 0.0 else 1.0
+	var wunsch: float = bereich[1] if seite > 0.0 else bereich[0]
+	if wunsch == 0.0:
+		wunsch = bereich[0] if seite > 0.0 else bereich[1]
+	return wunsch
 
 
 ## Mitte des Fenstergriffs im Mesh, INF = Flügel ohne Griff.
@@ -101,6 +197,11 @@ func _finde_paare() -> void:
 func schalte(index: int) -> void:
 	var f := _fluegel[index]
 	var auf: bool = absf(f.ziel) < 0.02
+	if f.tuer:
+		f.ziel = _tuerwinkel(f) if auf else 0.0
+		if f.partner >= 0:
+			_fluegel[f.partner].ziel = -f.ziel
+		return
 	_setze(f, auf)
 	# Der Stehflügel geht nur mit offenem Gangflügel auf, und vor diesem wieder zu
 	if f.partner >= 0 and auf != f.griff:
@@ -133,8 +234,9 @@ func greife(hand: Vector3) -> Dictionary:
 func ziehe(griff: Dictionary, hand: Vector3) -> void:
 	var f := _fluegel[griff.index]
 	var grenze := deg_to_rad(oeffnung) * (1.0 if f.links else -1.0)
+	var bereich: Array = _bereich(f) if f.tuer else [minf(0.0, grenze), maxf(0.0, grenze)]
 	var stand: float = clampf(griff.stand + angle_difference(griff.winkel, _handwinkel(f, hand)),
-			minf(0.0, grenze), maxf(0.0, grenze))
+			bereich[0], bereich[1])
 	_stelle(f, stand)
 	if f.partner >= 0:
 		_stelle(_fluegel[f.partner], -stand)

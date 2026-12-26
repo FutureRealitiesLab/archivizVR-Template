@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b51th3jkocqp5"
-path.s3tc="res://.godot/imported/EG_Fenster.jpg-db518c3ba66c906c2f88e54c6f69fa23.s3tc.ctex"
-path.etc2="res://.godot/imported/EG_Fenster.jpg-db518c3ba66c906c2f88e54c6f69fa23.etc2.ctex"
+path.bptc="res://.godot/imported/EG_Fenster.jpg-db518c3ba66c906c2f88e54c6f69fa23.bptc.ctex"
+path.astc="res://.godot/imported/EG_Fenster.jpg-db518c3ba66c906c2f88e54c6f69fa23.astc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -13,12 +13,12 @@ metadata={
 [deps]
 
 source_file="res://assets/Exportordner/EG_Fenster.jpg"
-dest_files=["res://.godot/imported/EG_Fenster.jpg-db518c3ba66c906c2f88e54c6f69fa23.s3tc.ctex", "res://.godot/imported/EG_Fenster.jpg-db518c3ba66c906c2f88e54c6f69fa23.etc2.ctex"]
+dest_files=["res://.godot/imported/EG_Fenster.jpg-db518c3ba66c906c2f88e54c6f69fa23.bptc.ctex", "res://.godot/imported/EG_Fenster.jpg-db518c3ba66c906c2f88e54c6f69fa23.astc.ctex"]
 
 [params]
 
 compress/mode=2
-compress/high_quality=false
+compress/high_quality=true
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
