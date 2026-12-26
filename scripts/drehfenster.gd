@@ -63,11 +63,11 @@ func _erfasse(mesh: MeshInstance3D) -> void:
 	area.add_child(form)
 
 
-## Mitte des Fenstergriffs (Edelstahl) im Mesh, INF = Flügel ohne Griff.
+## Mitte des Fenstergriffs im Mesh, INF = Flügel ohne Griff.
 func _finde_griff(mesh: MeshInstance3D) -> Vector3:
 	for i in mesh.mesh.get_surface_count():
 		var material := mesh.mesh.surface_get_material(i)
-		if material == null or not ("stainless" in material.resource_name or "Edelstahl" in material.resource_name):
+		if material == null or not _ist_griff(material.resource_name):
 			continue
 		var punkte: PackedVector3Array = mesh.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
 		var box := AABB(punkte[0], Vector3.ZERO)
@@ -75,6 +75,11 @@ func _finde_griff(mesh: MeshInstance3D) -> Vector3:
 			box = box.expand(punkt)
 		return box.get_center()
 	return Vector3.INF
+
+
+## Materialname des Griffs; Edelstahl sind die Modelle vor dem Bake vom 26.12.
+func _ist_griff(material: String) -> bool:
+	return material.begins_with("D29_Griff") or "stainless" in material or "Edelstahl" in material
 
 
 ## Stulp: zwei Flügel ohne Pfosten dazwischen, nur einer hat einen Griff.
