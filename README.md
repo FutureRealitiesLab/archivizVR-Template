@@ -18,6 +18,7 @@ mit automatischem First-Person-View Fallback für Desktop.
   **Nach jedem neuen Bake** vor dem APK-Export: `godot --headless --path . -s tools/viewer_modell.gd`
 - **Start in VR:** einfacher Modus, nur Trigger = vorwärts. **A eine Sekunde halten** schaltet auf alle
   Funktionen um und genauso zurück. Die folgenden Punkte gelten für „alle Funktionen“.
+- **Schiebetüren:** mit Grip am Blatt fassen und entlang der Längsachse schieben (noch ohne Anschlag).
 - **Controller:** Pico-Modelle mit beweglichen Tasten; Beschriftungen erscheinen beim Ansehen.
 - **Maßband:** Trigger bzw. Linksklick neben einem Schalter setzt Punkt A, dann Punkt B, dann löschen.
   In VR misst es an der roten Kugel am Controller; Grip plus Thumbstick verschiebt sie.

@@ -15,6 +15,9 @@
 ## weg), aber nie in eine Wand.
 ##
 ## Die Haustür ("EG_Haustuer_Flügel_N") ist für Godot ein Fensterflügel: nur nach innen.
+##
+## Schiebetüren: jedes Mesh "Schiebetür*". Mit Grip irgendwo am Blatt fassen und entlang seiner
+## Längsachse schieben, vorerst ohne Anschlag.
 extends Node
 
 const MAUS_LAYER: int = 16       # nur für die Maus, der VR-Zielstrahl sieht ihn nicht
@@ -26,6 +29,7 @@ const MAUS_LAYER: int = 16       # nur für die Maus, der VR-Zielstrahl sieht ih
 @export var reichweite: float = 0.25   # Abstand Hand - Fenstergriff zum Zupacken (m)
 
 var _fluegel: Array[Dictionary] = []
+var _schieber: Array[Dictionary] = []   # mesh, start, achse (im Elternraum), stand (m)
 
 
 func _ready() -> void:
@@ -39,6 +43,11 @@ func _ready() -> void:
 	_finde_paare()
 	for mesh: MeshInstance3D in wurzel.find_children("*_Tür_*_Blatt*", "MeshInstance3D", true, false):
 		_erfasse_tuer(mesh)
+	for mesh: MeshInstance3D in wurzel.find_children("Schiebet*", "MeshInstance3D", true, false):
+		var box := mesh.mesh.get_aabb()
+		var laengs := Vector3.RIGHT if box.size.x > box.size.z else Vector3.BACK
+		_schieber.append({"mesh": mesh, "start": mesh.position,
+				"achse": (mesh.basis * laengs).normalized(), "stand": 0.0})
 
 
 func _erfasse(mesh: MeshInstance3D) -> void:
@@ -251,6 +260,18 @@ func greife(hand: Vector3) -> Dictionary:
 		if d < abstand:
 			abstand = d
 			naechster = i
+	# Schiebetüren: Abstand zum Blatt selbst, nicht zu einem einzelnen Punkt
+	var schieber := -1
+	for i in _schieber.size():
+		var mesh: MeshInstance3D = _schieber[i].mesh
+		var box := mesh.mesh.get_aabb()
+		var d := hand.distance_to(mesh.to_global(mesh.to_local(hand).clamp(box.position, box.end)))
+		if d < abstand:
+			abstand = d
+			schieber = i
+	if schieber >= 0:
+		var s := _schieber[schieber]
+		return {"schieber": schieber, "weg": _schiebeweg(s, hand), "stand": s.stand}
 	if naechster < 0:
 		return {}
 	var f := _fluegel[naechster]
@@ -279,6 +300,11 @@ func _greifpunkt(f: Dictionary, hand: Vector3) -> Vector3:
 
 ## Flügel folgt der Drehung der Hand um das Band, relativ zum Zupacken (kein Sprung).
 func ziehe(griff: Dictionary, hand: Vector3) -> void:
+	if griff.has("schieber"):
+		var s := _schieber[griff.schieber]
+		s.stand = griff.stand + _schiebeweg(s, hand) - griff.weg
+		s.mesh.position = s.start + s.achse * s.stand
+		return
 	var f := _fluegel[griff.index]
 	var grenze := 0.0 if f.tuer else _anschlag(f) * (1.0 if f.links else -1.0)
 	var bereich: Array = _bereich(f) if f.tuer else [minf(0.0, grenze), maxf(0.0, grenze)]
@@ -288,6 +314,11 @@ func ziehe(griff: Dictionary, hand: Vector3) -> void:
 	griff.winkel = winkel
 	var stand: float = clampf(griff.stand + griff.weg, bereich[0], bereich[1])
 	_stelle(f, stand)
+
+
+## Lage der Hand entlang der Schieberichtung.
+func _schiebeweg(s: Dictionary, hand: Vector3) -> float:
+	return (s.mesh.get_parent() as Node3D).to_local(hand).dot(s.achse)
 
 
 func _handwinkel(f: Dictionary, hand: Vector3) -> float:
