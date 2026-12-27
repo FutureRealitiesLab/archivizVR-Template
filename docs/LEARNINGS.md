@@ -67,6 +67,15 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 - Baken über `Bake.bat`, Kollision getrennt über `Collider.bat` (bei Änderungen an der Architektur beide).
 - Übergabe zwischen Blender und Godot: `UEBERGABE.md` im Blender-Ordner.
 
+## Zweites Set (Fotorealismus) und Varianten
+
+- Set 2 liegt in Blender unter `export_foto/`. Sobald der Bake fertig ist:
+  `python tools/foto_szenen.py "<Blender-Ordner>"`, dann in Godot importieren. Die Szenen
+  `a24_foto*` werden aus `a24` erzeugt: Tonemapping linear (AgX steckt im Bake), HDR-Himmel, Sonne.
+- Noch ungetestet: Ausrichtung des Himmels (helle Seite nach Südsüdost) und die Wirkung der Sonne
+  auf die PBR-Teile.
+- `Option_Sturzsicherung` liegt ausgeblendet unter `Modell` in `a24` (ohne Kollision).
+
 ## APK exportieren
 
 ```powershell

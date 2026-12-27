@@ -12,7 +12,8 @@
 			"name":"Scene",
 			"nodes":[
 				0,
-				1
+				1,
+				2
 			]
 		}
 	],
@@ -34,6 +35,15 @@
 				-0.29999998211860657,
 				-5.364019870758057
 			]
+		},
+		{
+			"mesh":2,
+			"name":"Fussabtreter.001",
+			"translation":[
+				25.610000610351562,
+				0,
+				-14.619999885559082
+			]
 		}
 	],
 	"materials":[
@@ -49,6 +59,19 @@
 				},
 				"metallicFactor":0,
 				"roughnessFactor":0.9
+			}
+		},
+		{
+			"doubleSided":true,
+			"name":"Edelstahl_Kante",
+			"pbrMetallicRoughness":{
+				"baseColorFactor":[
+					0.550000011920929,
+					0.550000011920929,
+					0.550000011920929,
+					1
+				],
+				"roughnessFactor":0.30000001192092896
 			}
 		}
 	],
@@ -76,8 +99,31 @@
 						"NORMAL":5,
 						"TEXCOORD_0":6
 					},
-					"indices":7,
+					"indices":3,
 					"material":0
+				}
+			]
+		},
+		{
+			"name":"Fussabtreter.001",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":7,
+						"NORMAL":8,
+						"TEXCOORD_0":9
+					},
+					"indices":10,
+					"material":0
+				},
+				{
+					"attributes":{
+						"POSITION":11,
+						"NORMAL":12,
+						"TEXCOORD_0":13
+					},
+					"indices":14,
+					"material":1
 				}
 			]
 		}
@@ -160,8 +206,70 @@
 		},
 		{
 			"bufferView":7,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				-0.019999995827674866,
+				0.004000000189989805,
+				0.5300000309944153
+			],
+			"min":[
+				-0.48000001907348633,
+				0,
+				-0.5300000309944153
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":8,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":9,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":10,
 			"componentType":5123,
-			"count":120,
+			"count":36,
+			"type":"SCALAR"
+		},
+		{
+			"bufferView":11,
+			"componentType":5126,
+			"count":96,
+			"max":[
+				0,
+				0.006000000052154064,
+				0.550000011920929
+			],
+			"min":[
+				-0.5,
+				0,
+				-0.550000011920929
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":12,
+			"componentType":5126,
+			"count":96,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":13,
+			"componentType":5126,
+			"count":96,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":14,
+			"componentType":5123,
+			"count":144,
 			"type":"SCALAR"
 		}
 	],
@@ -210,8 +318,50 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":240,
+			"byteLength":288,
 			"byteOffset":3952,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":4240,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":192,
+			"byteOffset":4528,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":72,
+			"byteOffset":4720,
+			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":1152,
+			"byteOffset":4792,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":1152,
+			"byteOffset":5944,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":768,
+			"byteOffset":7096,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":7864,
 			"target":34963
 		}
 	],
@@ -223,7 +373,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":4192,
+			"byteLength":8152,
 			"uri":"EG_boden.bin"
 		}
 	]

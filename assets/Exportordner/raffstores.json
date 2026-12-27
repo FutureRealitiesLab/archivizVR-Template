@@ -4,7 +4,7 @@
   "position": [
    23.569,
    0.0,
-   -16.7671
+   -16.7471
   ],
   "yaw": -180.0,
   "width": 0.625,
@@ -18,7 +18,7 @@
  {
   "name": "EG_Fenster_Ost_01_Raffstore",
   "position": [
-   24.7544,
+   24.7344,
    0.0,
    -5.6615
   ],
@@ -36,7 +36,7 @@
   "position": [
    19.7434,
    0.95,
-   -5.179
+   -5.199
   ],
   "yaw": 0.0,
   "width": 1.2549,
@@ -52,7 +52,7 @@
   "position": [
    22.3077,
    0.0,
-   -5.179
+   -5.199
   ],
   "yaw": 0.0,
   "width": 0.95,
@@ -66,14 +66,14 @@
  {
   "name": "EG_Fenster_West_01_Raffstore",
   "position": [
-   16.0651,
+   16.1751,
    0.0,
    -13.3386
   ],
   "yaw": -90.0,
   "width": 5.0,
   "height": 2.45,
-  "depth": 0.2,
+  "depth": 0.29,
   "box_d": 0.16,
   "box_h": 0.2,
   "slat_w": 0.08,
@@ -82,14 +82,14 @@
  {
   "name": "EG_Fenster_West_02_Raffstore",
   "position": [
-   16.0651,
+   16.1751,
    0.0,
    -7.5136
   ],
   "yaw": -90.0,
   "width": 1.25,
   "height": 2.45,
-  "depth": 0.2,
+  "depth": 0.29,
   "box_d": 0.16,
   "box_h": 0.2,
   "slat_w": 0.08,
@@ -98,7 +98,7 @@
  {
   "name": "OG_Fenster_Ost_01_Raffstore",
   "position": [
-   24.7544,
+   24.7344,
    3.96,
    -5.6615
   ],
@@ -114,7 +114,7 @@
  {
   "name": "OG_Fenster_Ost_03_Raffstore",
   "position": [
-   25.6208,
+   25.6008,
    3.9593,
    -13.67
   ],
@@ -132,7 +132,7 @@
   "position": [
    16.476,
    4.01,
-   -5.179
+   -5.199
   ],
   "yaw": 0.0,
   "width": 1.25,
@@ -148,7 +148,7 @@
   "position": [
    23.2921,
    4.01,
-   -5.179
+   -5.199
   ],
   "yaw": 0.0,
   "width": 0.95,
@@ -162,14 +162,14 @@
  {
   "name": "OG_Fenster_West_01_Raffstore",
   "position": [
-   16.0651,
+   16.1751,
    3.16,
    -15.9341
   ],
   "yaw": -90.0,
   "width": 3.75,
   "height": 2.2,
-  "depth": 0.2,
+  "depth": 0.29,
   "box_d": 0.16,
   "box_h": 0.2,
   "slat_w": 0.08,
@@ -178,7 +178,7 @@
  {
   "name": "OG_Fenster_West_02_Raffstore",
   "position": [
-   16.0651,
+   16.0851,
    3.16,
    -11.5545
   ],
@@ -194,7 +194,7 @@
  {
   "name": "OG_Fenster_West_03_Raffstore",
   "position": [
-   16.0651,
+   16.0851,
    4.0093,
    -8.8886
   ],
