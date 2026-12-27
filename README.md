@@ -13,6 +13,8 @@ mit automatischem First-Person-View Fallback für Desktop.
 - **Bedienung in VR:** Trigger schaltet Raffstores. Fenster und Türen nur mit Grip am Griff,
   stufenlos, jeder Flügel für sich, Fenster bis zur Wand (höchstens 180 Grad). Am Desktop: linke Maustaste Raffstores,
   rechte Fenster und Türen.
+- **Start in VR:** einfacher Modus, nur Trigger = vorwärts. **A eine Sekunde halten** schaltet auf alle
+  Funktionen um und genauso zurück. Die folgenden Punkte gelten für „alle Funktionen“.
 - **Controller:** Pico-Modelle mit beweglichen Tasten; Beschriftungen erscheinen beim Ansehen.
 - **Maßband:** Trigger bzw. Linksklick neben einem Schalter setzt Punkt A, dann Punkt B, dann löschen.
   In VR misst es an der roten Kugel am Controller; Grip plus Thumbstick verschiebt sie.

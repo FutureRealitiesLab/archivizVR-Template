@@ -54,6 +54,10 @@ const PHYSICS_FPS_FPV: int = 60
 # Private Variablen
 # ---------------------------------------------------------------------------
 
+## VR startet mit der einfachen Belegung (nur Trigger = vorwärts); A halten schaltet um.
+## Liegt hier, damit es einen Szenenwechsel übersteht.
+var einfach: bool = true
+
 var _current_mode: Mode = Mode.NONE
 var _openxr_interface: OpenXRInterface = null
 var _player_instance: Node3D = null

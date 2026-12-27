@@ -59,6 +59,8 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 
 ## Controller
 
+- VR startet im einfachen Modus (`XRManager.einfach`): nur Trigger = vorwärts. A rechts 1 s halten
+  schaltet um; A kurz (nächste Szene) löst deshalb erst beim Loslassen aus.
 - `assets/controller/`: `pico-4u` aus den WebXR Input Profiles (MIT, Lizenz liegt daneben), Ursprung
   passt zur OpenXR-Pose `grip`. Tasten sind Knoten `<name>_value` mit Endlagen `_min`/`_max`.
 - Beschriftungen stehen in `scripts/controller_modell.gd`; bei neuer Tastenbelegung dort anpassen.

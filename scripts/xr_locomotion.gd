@@ -19,6 +19,9 @@
 ##   Große Höhensprünge (floor_max_sprung) werden ignoriert, damit man sich aus dem Fenster
 ##   lehnen oder über eine Brüstung schauen kann, ohne abzustürzen.
 ##
+##   Start im einfachen Modus (XRManager.einfach): nur Trigger = vorwärts in Blickrichtung.
+##   A (rechts) eine Sekunde halten schaltet zwischen einfach und allen Funktionen um.
+##
 ##   Fly-Modus: Y-Taste = hoch, X-Taste = runter. Gravity dabei deaktiviert.
 ##   B-Taste → Gravity wieder aktivieren.
 
@@ -36,6 +39,8 @@ enum LocomotionMode {
 # ---------------------------------------------------------------------------
 # Export-Variablen
 # ---------------------------------------------------------------------------
+
+const HALTEN := 1.0      ## Sekunden A halten zum Umschalten
 
 @export_group("Locomotion")
 @export var locomotion_mode: LocomotionMode = LocomotionMode.TELEPORT
@@ -97,6 +102,7 @@ var fly_mode: bool = false
 var gesperrt: bool = false
 var _fly_up_pressed: bool = false
 var _fly_down_pressed: bool = false
+var _a_zeit: float = -1.0     # so lange wird A schon gehalten, -1 = nicht gedrückt
 var _boden_y: float = NAN     # zuletzt betretener Boden, NAN = den nächsten ungeprüft nehmen
 
 # ---------------------------------------------------------------------------
@@ -129,7 +135,10 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	_snap_turn_cooldown_timer = maxf(0.0, _snap_turn_cooldown_timer - delta)
 
-	if not gesperrt:
+	_pruefe_a(delta)
+	if XRManager.einfach:
+		_process_einfach(delta)
+	elif not gesperrt:
 		match locomotion_mode:
 			LocomotionMode.SMOOTH:
 				_process_smooth_locomotion(delta)
@@ -148,6 +157,53 @@ func _physics_process(delta: float) -> void:
 		_process_floor_snap(delta)
 	if fly_mode or not gravity_enabled:
 		_boden_y = NAN     # nach dem Fliegen auf den Boden darunter, egal wie tief
+
+
+## A kurz = nächste Szene (beim Loslassen), A lang = Belegung umschalten.
+func _pruefe_a(delta: float) -> void:
+	if right_controller and right_controller.is_button_pressed("ax_button"):
+		if _a_zeit >= 0.0 and _a_zeit < HALTEN:
+			_a_zeit += delta
+			if _a_zeit >= HALTEN:
+				_schalte_modus()
+		elif _a_zeit < 0.0:
+			_a_zeit = 0.0
+		return
+	if _a_zeit >= 0.0 and _a_zeit < HALTEN and not XRManager.einfach:
+		var sc := get_tree().get_first_node_in_group("scene_changer")
+		if sc:
+			sc.go_next()
+	_a_zeit = -1.0
+
+
+func _schalte_modus() -> void:
+	XRManager.einfach = not XRManager.einfach
+	# aus dem Flug zurück auf den Boden, sonst hängt man im einfachen Modus in der Luft
+	_enable_gravity()
+	_fly_up_pressed = false
+	_fly_down_pressed = false
+	right_controller.trigger_haptic_pulse("haptic", 0.0, 0.8, 0.15, 0.0)
+	var text := Label3D.new()
+	text.text = "Einfacher Modus" if XRManager.einfach else "Alle Funktionen"
+	text.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	text.no_depth_test = true
+	text.font_size = 48
+	text.outline_size = 14
+	text.pixel_size = 0.001
+	text.position = Vector3(0, -0.12, -1.2)
+	xr_camera.add_child(text)
+	get_tree().create_timer(2.0).timeout.connect(text.queue_free)
+
+
+## Nur vorwärts in Blickrichtung, so schnell wie der Trigger gedrückt wird.
+func _process_einfach(delta: float) -> void:
+	var druck := 0.0
+	for controller: XRController3D in [left_controller, right_controller]:
+		if controller and controller.get_is_active():
+			druck = maxf(druck, controller.get_float("trigger"))
+	if druck > 0.15:
+		var yaw: float = xr_camera.global_rotation.y
+		global_position -= Vector3(sin(yaw), 0.0, cos(yaw)) * smooth_speed * druck * delta
 
 
 func _process_smooth_locomotion(delta: float) -> void:
@@ -256,13 +312,11 @@ func _on_right_button_pressed(button_name: String) -> void:
 		# "trigger_click":
 		# 	if locomotion_mode == LocomotionMode.TELEPORT:
 		# 		_start_teleport_aim()
-		"ax_button":
-			# A-Taste: nächste Szene
-			var sc := get_tree().get_first_node_in_group("scene_changer")
-			if sc:
-				sc.go_next()
+		# A-Taste: siehe _pruefe_a (kurz und lang)
 		"by_button":
 			# B-Taste: vorherige Szene
+			if XRManager.einfach:
+				return
 			var sc := get_tree().get_first_node_in_group("scene_changer")
 			if sc:
 				sc.go_previous()
@@ -278,6 +332,8 @@ func _on_right_button_released(_button_name: String) -> void:
 
 
 func _on_left_button_pressed(button_name: String) -> void:
+	if XRManager.einfach:
+		return
 	match button_name:
 		"by_button":
 			# Y-Taste (oben): Hoch fliegen

@@ -20,20 +20,20 @@ const TASTEN := {
 	"b_button_pressed": "by_button",
 }
 
-## Beschriftungen von oben nach unten: [Teil, Text]
+## Beschriftungen von oben nach unten: [Teil, alle Funktionen, einfacher Modus]; "" = keine
 const TEXTE_LINKS := [
-	["y_button_pressed", "Y: höher fliegen"],
-	["x_button_pressed", "X: tiefer fliegen"],
-	["xr_standard_thumbstick_pressed", "Stick: laufen\nKlick: Schwerkraft"],
-	["xr_standard_trigger_pressed", "Trigger: Maßband / Raffstore"],
-	["xr_standard_squeeze_pressed", "Grip: greifen\nmit Stick: Messpunkt"],
+	["y_button_pressed", "Y: höher fliegen", ""],
+	["x_button_pressed", "X: tiefer fliegen", ""],
+	["xr_standard_thumbstick_pressed", "Stick: laufen\nKlick: Schwerkraft", ""],
+	["xr_standard_trigger_pressed", "Trigger: Maßband / Raffstore", "Trigger: vorwärts"],
+	["xr_standard_squeeze_pressed", "Grip: greifen\nmit Stick: Messpunkt", ""],
 ]
 const TEXTE_RECHTS := [
-	["b_button_pressed", "B: vorige Szene"],
-	["a_button_pressed", "A: nächste Szene"],
-	["xr_standard_thumbstick_pressed", "Stick: drehen"],
-	["xr_standard_trigger_pressed", "Trigger: Maßband / Raffstore"],
-	["xr_standard_squeeze_pressed", "Grip: greifen\nmit Stick: Messpunkt"],
+	["b_button_pressed", "B: vorige Szene", ""],
+	["a_button_pressed", "A: nächste Szene\nhalten: einfacher Modus", "A halten: alle Funktionen"],
+	["xr_standard_thumbstick_pressed", "Stick: drehen", ""],
+	["xr_standard_trigger_pressed", "Trigger: Maßband / Raffstore", "Trigger: vorwärts"],
+	["xr_standard_squeeze_pressed", "Grip: greifen\nmit Stick: Messpunkt", ""],
 ]
 
 @export var modell: PackedScene
@@ -104,7 +104,6 @@ func _baue_tipps(wurzel: Node) -> void:
 			push_warning("Controller: Taste %s nicht gefunden." % eintrag[0])
 			continue
 		var text := Label3D.new()
-		text.text = eintrag[1]
 		text.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		text.no_depth_test = true
 		text.top_level = true
@@ -113,7 +112,7 @@ func _baue_tipps(wurzel: Node) -> void:
 		text.pixel_size = 0.0003
 		text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if rechts else HORIZONTAL_ALIGNMENT_RIGHT
 		add_child(text)
-		_tipps.append({"taste": meshes[0], "text": text})
+		_tipps.append({"taste": meshes[0], "text": text, "alle": eintrag[1], "einfach": eintrag[2]})
 
 
 func _process(_delta: float) -> void:
@@ -142,18 +141,22 @@ func _zeige_tipps() -> void:
 	var kamera := get_viewport().get_camera_3d()
 	var sichtbar := kamera != null and visible and _angesehen(kamera)
 	_linien.clear_surfaces()
+	var gezeigt: Array[Dictionary] = []
 	for tipp in _tipps:
-		tipp.text.visible = sichtbar
-	if not sichtbar or _tipps.is_empty():
+		tipp.text.text = tipp.einfach if XRManager.einfach else tipp.alle
+		tipp.text.visible = sichtbar and tipp.text.text != ""
+		if tipp.text.visible:
+			gezeigt.append(tipp)
+	if gezeigt.is_empty():
 		return
 	var seite := kamera.global_basis.x * (1.0 if rechts else -1.0)
 	var oben := kamera.global_basis.y
 	_linien.surface_begin(Mesh.PRIMITIVE_LINES)
-	for i in _tipps.size():
-		var taste: MeshInstance3D = _tipps[i].taste
+	for i in gezeigt.size():
+		var taste: MeshInstance3D = gezeigt[i].taste
 		var von := taste.to_global(taste.mesh.get_aabb().get_center())
 		var ende := global_position + seite * 0.085 + oben * (0.06 - i * 0.03)
-		_tipps[i].text.global_position = ende + seite * 0.004
+		gezeigt[i].text.global_position = ende + seite * 0.004
 		_linien.surface_add_vertex(von)
 		_linien.surface_add_vertex(ende)
 	_linien.surface_end()

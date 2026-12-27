@@ -58,6 +58,11 @@ func _process(_delta: float) -> void:
 		_text.pixel_size = 0.0012 * maxf(1.0, kamera.global_position.distance_to(_text.global_position) / 1.5)
 
 
+func loesche() -> void:
+	_phase = 0
+	visible = false
+
+
 func misst() -> bool:
 	return _phase == 1
 

@@ -223,12 +223,29 @@ func _physics_process(delta: float) -> void:
 	if _haende.is_empty():
 		_erzeuge_zielstrahlen()
 		return
+	if XRManager.einfach:
+		_ruhe()
+		return
 	var sperre := false
 	for hand in _haende:
 		_bediene(hand)
 		sperre = _stelle_kugel(hand, delta) or sperre
 	var origin: Node = _haende[0].aim.get_parent()
 	origin.set("gesperrt", sperre)
+
+
+## Einfacher Modus: nichts bedienen, keine Strahlen, keine Messkugel.
+func _ruhe() -> void:
+	for hand in _haende:
+		hand.strahl.visible = false
+		hand.kugel.visible = false
+		hand.gefasst = {}
+		hand.stellt = false
+		# gedrückte Tasten merken, damit beim Umschalten nichts ausgelöst wird
+		hand.trigger = hand.aim.is_button_pressed("trigger_click")
+		hand.grip = hand.aim.is_button_pressed("grip_click")
+	_massband.loesche()
+	_haende[0].aim.get_parent().set("gesperrt", false)
 
 
 ## Grip ins Leere plus Thumbstick verschiebt die Messkugel. true = Fortbewegung sperren.
@@ -244,6 +261,7 @@ func _stelle_kugel(hand: Dictionary, delta: float) -> bool:
 	elif absf(stick) <= 0.15:
 		hand.stellt = false   # erst nach dem Loslassen des Sticks, sonst läuft man sofort los
 	var kugel: Node3D = hand.kugel
+	kugel.visible = true
 	kugel.position = Vector3(0, 0, -hand.abstand)
 	if _massband.quelle == kugel:
 		_massband.fuehre(kugel.global_position)
