@@ -58,6 +58,27 @@ func _ready() -> void:
 				"max": (wurzel.find_child(teil + "_max", true, false) as Node3D).transform,
 			})
 	_baue_tipps(wurzel)
+	if rechts:
+		_klebe_adresse()
+
+
+## Adresse des Handy-Viewers wie ein Aufkleber außen am Griff, immer sichtbar.
+## Lage am Modell ausgemessen (die Griffflanke läuft leicht schräg).
+func _klebe_adresse() -> void:
+	var viewer := get_node_or_null("/root/ViewerServer")
+	if viewer == null or viewer.adresse == "":
+		return
+	var schild := Label3D.new()
+	schild.name = "Adresse"
+	schild.text = viewer.adresse.trim_prefix("http://")
+	schild.font_size = 32
+	schild.outline_size = 0
+	schild.pixel_size = 0.0002
+	schild.modulate = Color(0.05, 0.05, 0.05)
+	schild.double_sided = false
+	schild.position = Vector3(0.0328, 0.003, 0.042)
+	schild.rotation_degrees = Vector3(10.0, 82.6, 0.0)
+	add_child(schild)
 
 
 ## In der Szene gibt es kein Licht: eigene einfache Schattierung aus der Blickrichtung.
@@ -112,7 +133,7 @@ func _baue_tipps(wurzel: Node) -> void:
 		text.pixel_size = 0.0003
 		text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if rechts else HORIZONTAL_ALIGNMENT_RIGHT
 		add_child(text)
-		_tipps.append({"teil": eintrag[0], "taste": meshes[0], "text": text, "alle": eintrag[1], "einfach": eintrag[2]})
+		_tipps.append({"taste": meshes[0], "text": text, "alle": eintrag[1], "einfach": eintrag[2]})
 
 
 func _process(_delta: float) -> void:
@@ -144,10 +165,6 @@ func _zeige_tipps() -> void:
 	var gezeigt: Array[Dictionary] = []
 	for tipp in _tipps:
 		tipp.text.text = tipp.einfach if XRManager.einfach else tipp.alle
-		# Adresse des Handy-Viewers an der A-Taste
-		var viewer := get_node_or_null("/root/ViewerServer")
-		if viewer and viewer.adresse and tipp.teil == "a_button_pressed":
-			tipp.text.text += "\nHandy: " + viewer.adresse
 		tipp.text.visible = sichtbar and tipp.text.text != ""
 		if tipp.text.visible:
 			gezeigt.append(tipp)

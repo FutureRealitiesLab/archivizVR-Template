@@ -13,8 +13,8 @@ mit automatischem First-Person-View Fallback für Desktop.
 - **Bedienung in VR:** Trigger schaltet Raffstores. Fenster und Türen nur mit Grip am Griff,
   stufenlos, jeder Flügel für sich, Fenster bis zur Wand (höchstens 180 Grad). Am Desktop: linke Maustaste Raffstores,
   rechte Fenster und Türen.
-- **Handy-Viewer:** Handy im selben WLAN, im Browser die Adresse öffnen (steht in der Brille am rechten
-  Controller bei der A-Taste, Port 8080). Ich-Ansicht wie in der Brille und Übersicht von oben.
+- **Handy-Viewer:** Handy im selben WLAN, im Browser die Adresse öffnen (klebt in der Brille außen am Griff
+  des rechten Controllers, Port 8080). Ich-Ansicht wie in der Brille und Übersicht von oben.
   **Nach jedem neuen Bake** vor dem APK-Export: `godot --headless --path . -s tools/viewer_modell.gd`
 - **Start in VR:** einfacher Modus, nur Trigger = vorwärts. **A eine Sekunde halten** schaltet auf alle
   Funktionen um und genauso zurück. Die folgenden Punkte gelten für „alle Funktionen“.
