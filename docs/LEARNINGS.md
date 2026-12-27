@@ -107,6 +107,8 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 - **Nicht mit `--headless` exportieren:** Dann werden keine Shader vorgebacken.
 - **Editor vorher schließen.** Er hält die DLL des Vendor-Plugins fest, das Plugin lädt beim zweiten
   Prozess nicht. Alternative: aus einer Kopie des Projekts exportieren.
+- Set 2 (Foto) wird in Blender mit `bake_foto2.py` gebacken (`bake.py` allein lässt die EG-Decke schwarz),
+  Import mit `tools/foto_szenen.py`.
 - Die Fehler zu `demo_room.tscn` sind bekannt: Die Szene ist kaputt und in der Szenenliste abgeschaltet.
 
 ## Installieren und Log lesen
