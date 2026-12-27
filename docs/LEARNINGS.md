@@ -57,6 +57,13 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 - Die Kollision (`kollider.glb`) enthält keine Türen: Durch geschlossene Türen kann man laufen.
 - Offen: die zwei Schiebetüren im EG.
 
+## Controller
+
+- `assets/controller/`: `pico-4u` aus den WebXR Input Profiles (MIT, Lizenz liegt daneben), Ursprung
+  passt zur OpenXR-Pose `grip`. Tasten sind Knoten `<name>_value` mit Endlagen `_min`/`_max`.
+- Beschriftungen stehen in `scripts/controller_modell.gd`; bei neuer Tastenbelegung dort anpassen.
+- Ungeprüft: OpenXR Render Models (Modelle direkt von der Brille).
+
 ## Physik
 
 - VR hat Schwerkraft per Strahl unter der Brille. Höhensprünge über 80 cm (`floor_max_sprung`)

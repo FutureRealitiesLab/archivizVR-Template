@@ -1,0 +1,159 @@
+## Pico-Controller in der Hand: Modell aus den WebXR Input Profiles (pico-4u, MIT), Tasten und
+## Stick bewegen sich mit, Beschriftungen erscheinen, sobald man den Controller ansieht.
+## Sitzt als Kind des XRController3D (Pose "grip").
+extends Node3D
+
+const SICHT_WINKEL := 25.0   # Grad neben der Blickmitte
+const SICHT_ABSTAND := 0.9   # m
+const FARBE := Color(0.95, 0.55, 0.1)
+
+## Teil im Modell -> Eingabe. Jedes Teil hat <name>_value, _min und _max.
+const TASTEN := {
+	"xr_standard_trigger_pressed": "trigger",
+	"xr_standard_squeeze_pressed": "grip",
+	"xr_standard_thumbstick_pressed": "primary_click",
+	"xr_standard_thumbstick_xaxis_pressed": "x",
+	"xr_standard_thumbstick_yaxis_pressed": "y",
+	"x_button_pressed": "ax_button",
+	"y_button_pressed": "by_button",
+	"a_button_pressed": "ax_button",
+	"b_button_pressed": "by_button",
+}
+
+## Beschriftungen von oben nach unten: [Teil, Text]
+const TEXTE_LINKS := [
+	["y_button_pressed", "Y: höher fliegen"],
+	["x_button_pressed", "X: tiefer fliegen"],
+	["xr_standard_thumbstick_pressed", "Stick: laufen\nKlick: Schwerkraft"],
+	["xr_standard_trigger_pressed", "Trigger: Maßband / Raffstore"],
+	["xr_standard_squeeze_pressed", "Grip: greifen\nmit Stick: Messpunkt"],
+]
+const TEXTE_RECHTS := [
+	["b_button_pressed", "B: vorige Szene"],
+	["a_button_pressed", "A: nächste Szene"],
+	["xr_standard_thumbstick_pressed", "Stick: drehen"],
+	["xr_standard_trigger_pressed", "Trigger: Maßband / Raffstore"],
+	["xr_standard_squeeze_pressed", "Grip: greifen\nmit Stick: Messpunkt"],
+]
+
+@export var modell: PackedScene
+@export var rechts := false
+
+var _teile: Array[Dictionary] = []      # knoten, min, max, eingabe
+var _tipps: Array[Dictionary] = []      # taste, text
+var _linien := ImmediateMesh.new()
+var _linien_knoten := MeshInstance3D.new()
+
+
+func _ready() -> void:
+	var wurzel := modell.instantiate() as Node3D
+	add_child(wurzel)
+	_unbeleuchtet(wurzel)
+	for teil: String in TASTEN:
+		var knoten := wurzel.find_child(teil + "_value", true, false) as Node3D
+		if knoten:
+			_teile.append({
+				"knoten": knoten, "eingabe": TASTEN[teil],
+				"min": (wurzel.find_child(teil + "_min", true, false) as Node3D).transform,
+				"max": (wurzel.find_child(teil + "_max", true, false) as Node3D).transform,
+			})
+	_baue_tipps(wurzel)
+
+
+## In der Szene gibt es kein Licht: eigene einfache Schattierung aus der Blickrichtung.
+func _unbeleuchtet(wurzel: Node) -> void:
+	var shader := Shader.new()
+	shader.code = """shader_type spatial;
+render_mode unshaded;
+uniform sampler2D bild : source_color, filter_linear_mipmap;
+void fragment() {
+	float n = clamp(dot(NORMAL, VIEW), 0.0, 1.0);
+	ALBEDO = texture(bild, UV).rgb * (0.45 + 0.75 * n) + vec3(0.12 * pow(1.0 - n, 3.0));
+}
+"""
+	for mesh: MeshInstance3D in wurzel.find_children("*", "MeshInstance3D", true, false):
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		for i in mesh.mesh.get_surface_count():
+			var alt := mesh.mesh.surface_get_material(i) as BaseMaterial3D
+			if alt == null or alt.albedo_texture == null:
+				continue
+			var neu := ShaderMaterial.new()
+			neu.shader = shader
+			neu.set_shader_parameter("bild", alt.albedo_texture)
+			mesh.set_surface_override_material(i, neu)
+
+
+func _baue_tipps(wurzel: Node) -> void:
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = FARBE
+	mat.no_depth_test = true
+	_linien_knoten.mesh = _linien
+	_linien_knoten.material_override = mat
+	_linien_knoten.top_level = true      # Linien direkt in Weltkoordinaten
+	add_child(_linien_knoten)
+	for eintrag: Array in (TEXTE_RECHTS if rechts else TEXTE_LINKS):
+		# das Mesh der Taste hängt unter dem _value-Knoten
+		var taste := wurzel.find_child(eintrag[0] + "_value", true, false) as Node3D
+		if eintrag[0] == "xr_standard_thumbstick_pressed":
+			taste = wurzel.find_child("*_joystick", true, false) as Node3D
+		var meshes := taste.find_children("*", "MeshInstance3D", true, false) if taste else []
+		if taste is MeshInstance3D:
+			meshes = [taste]
+		if meshes.is_empty():
+			push_warning("Controller: Taste %s nicht gefunden." % eintrag[0])
+			continue
+		var text := Label3D.new()
+		text.text = eintrag[1]
+		text.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		text.no_depth_test = true
+		text.top_level = true
+		text.font_size = 40
+		text.outline_size = 12
+		text.pixel_size = 0.0003
+		text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if rechts else HORIZONTAL_ALIGNMENT_RIGHT
+		add_child(text)
+		_tipps.append({"taste": meshes[0], "text": text})
+
+
+func _process(_delta: float) -> void:
+	var controller := get_parent() as XRController3D
+	if controller == null:
+		return
+	for t in _teile:
+		var wert := 0.0
+		match t.eingabe:
+			"trigger", "grip": wert = controller.get_float(t.eingabe)
+			"x": wert = (controller.get_vector2("primary").x + 1.0) * 0.5
+			"y": wert = (1.0 - controller.get_vector2("primary").y) * 0.5
+			_: wert = 1.0 if controller.is_button_pressed(t.eingabe) else 0.0
+		t.knoten.transform = (t.min as Transform3D).interpolate_with(t.max, clampf(wert, 0.0, 1.0))
+	_zeige_tipps()
+
+
+func _angesehen(kamera: Camera3D) -> bool:
+	var hin := global_position - kamera.global_position
+	return hin.length() < SICHT_ABSTAND \
+			and (-kamera.global_basis.z).angle_to(hin) < deg_to_rad(SICHT_WINKEL)
+
+
+## Die Texte stehen seitlich untereinander, aus Sicht der Kamera, und überlappen so nie.
+func _zeige_tipps() -> void:
+	var kamera := get_viewport().get_camera_3d()
+	var sichtbar := kamera != null and visible and _angesehen(kamera)
+	_linien.clear_surfaces()
+	for tipp in _tipps:
+		tipp.text.visible = sichtbar
+	if not sichtbar or _tipps.is_empty():
+		return
+	var seite := kamera.global_basis.x * (1.0 if rechts else -1.0)
+	var oben := kamera.global_basis.y
+	_linien.surface_begin(Mesh.PRIMITIVE_LINES)
+	for i in _tipps.size():
+		var taste: MeshInstance3D = _tipps[i].taste
+		var von := taste.to_global(taste.mesh.get_aabb().get_center())
+		var ende := global_position + seite * 0.085 + oben * (0.06 - i * 0.03)
+		_tipps[i].text.global_position = ende + seite * 0.004
+		_linien.surface_add_vertex(von)
+		_linien.surface_add_vertex(ende)
+	_linien.surface_end()
