@@ -59,6 +59,10 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 
 ## Physik
 
+- VR hat Schwerkraft per Strahl unter der Brille. Höhensprünge über 80 cm (`floor_max_sprung`)
+  werden ignoriert, damit Hinauslehnen nicht zum Absturz führt. Hinunter geht es über Treppen,
+  Rampen oder mit den Flugtasten.
+
 - `physics/3d/run_on_separate_thread=true`: Abfragen wie `direct_space_state` gehen nur in
   `_physics_process`. Außerhalb kommt `null` zurück, auch in Testskripten.
 
@@ -74,7 +78,7 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
   `a24_foto*` werden aus `a24` erzeugt: Tonemapping linear (AgX steckt im Bake), HDR-Himmel, Sonne.
 - Noch ungetestet: Ausrichtung des Himmels (helle Seite nach Südsüdost) und die Wirkung der Sonne
   auf die PBR-Teile.
-- `Option_Sturzsicherung` liegt ausgeblendet unter `Modell` in `a24` (ohne Kollision).
+- `Option_Sturzsicherung` liegt sichtbar unter `Modell` in `a24` (ohne Kollision).
 
 ## APK exportieren
 

@@ -16,6 +16,8 @@
 ##   Funktioniert für Continuous Move und LBE, da der Raycast die echte
 ##   HMD-Horizontalposition nutzt – nicht den XROrigin-Mittelpunkt.
 ##   Collider für Nav-Ebenen/Rampen → Collision Layer 2 (floor_collision_mask).
+##   Große Höhensprünge (floor_max_sprung) werden ignoriert, damit man sich aus dem Fenster
+##   lehnen oder über eine Brüstung schauen kann, ohne abzustürzen.
 ##
 ##   Fly-Modus: Y-Taste = hoch, X-Taste = runter. Gravity dabei deaktiviert.
 ##   B-Taste → Gravity wieder aktivieren.
@@ -53,6 +55,8 @@ enum LocomotionMode {
 @export var floor_snap_speed: float = 8.0
 ## Mindesthöhe über dem Boden ab der der Snap greift (vermeidet Zittern)
 @export var floor_snap_threshold: float = 0.02
+## Weicht der Boden unter der Brille stärker vom bisherigen ab, bleibt die Höhe (m)
+@export var floor_max_sprung: float = 0.8
 
 @export_group("Teleport")
 @export var teleport_color_valid: Color = Color(0.2, 0.8, 0.2, 0.8)
@@ -93,6 +97,7 @@ var fly_mode: bool = false
 var gesperrt: bool = false
 var _fly_up_pressed: bool = false
 var _fly_down_pressed: bool = false
+var _boden_y: float = NAN     # zuletzt betretener Boden, NAN = den nächsten ungeprüft nehmen
 
 # ---------------------------------------------------------------------------
 # Lifecycle
@@ -141,6 +146,8 @@ func _physics_process(delta: float) -> void:
 	# Gravity: Floor-Snap via HMD-Raycast (nur wenn kein Fly-Modus)
 	elif gravity_enabled:
 		_process_floor_snap(delta)
+	if fly_mode or not gravity_enabled:
+		_boden_y = NAN     # nach dem Fliegen auf den Boden darunter, egal wie tief
 
 
 func _process_smooth_locomotion(delta: float) -> void:
@@ -227,6 +234,12 @@ func _process_floor_snap(delta: float) -> void:
 		return
 
 	var floor_y: float = result.position.y
+	# Weit weg vom gemerkten Boden steht der Ursprung nur, wenn er versetzt wurde (Spawn, Teleport)
+	if not is_nan(_boden_y) and absf(global_position.y - _boden_y) < 1.5 \
+			and absf(floor_y - _boden_y) > floor_max_sprung:
+		floor_y = _boden_y     # hinausgelehnt: auf der bisherigen Höhe bleiben
+	else:
+		_boden_y = floor_y
 	var diff: float = floor_y - global_position.y
 
 	# Nur anpassen wenn Abweichung über Threshold (verhindert Zittern)
