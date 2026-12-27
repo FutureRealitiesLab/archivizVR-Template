@@ -112,7 +112,7 @@ func _baue_tipps(wurzel: Node) -> void:
 		text.pixel_size = 0.0003
 		text.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if rechts else HORIZONTAL_ALIGNMENT_RIGHT
 		add_child(text)
-		_tipps.append({"taste": meshes[0], "text": text, "alle": eintrag[1], "einfach": eintrag[2]})
+		_tipps.append({"teil": eintrag[0], "taste": meshes[0], "text": text, "alle": eintrag[1], "einfach": eintrag[2]})
 
 
 func _process(_delta: float) -> void:
@@ -144,6 +144,10 @@ func _zeige_tipps() -> void:
 	var gezeigt: Array[Dictionary] = []
 	for tipp in _tipps:
 		tipp.text.text = tipp.einfach if XRManager.einfach else tipp.alle
+		# Adresse des Handy-Viewers an der A-Taste
+		var viewer := get_node_or_null("/root/ViewerServer")
+		if viewer and viewer.adresse and tipp.teil == "a_button_pressed":
+			tipp.text.text += "\nHandy: " + viewer.adresse
 		tipp.text.visible = sichtbar and tipp.text.text != ""
 		if tipp.text.visible:
 			gezeigt.append(tipp)

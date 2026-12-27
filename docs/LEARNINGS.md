@@ -57,6 +57,15 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 - Die Kollision (`kollider.glb`) enthält keine Türen: Durch geschlossene Türen kann man laufen.
 - Offen: die zwei Schiebetüren im EG.
 
+## Handy-Viewer
+
+- Stream (Casting) geht bei Pico nicht aufs iPhone. Deshalb schickt die App nur die Kameralage
+  (`scripts/viewer_server.gd`, HTTP + Server-Sent Events), das Handy rendert selbst (`viewer/index.html`, WebGL2 ohne Bibliotheken).
+- `viewer/haus.dat` erzeugt `tools/viewer_modell.gd` aus `a24.tscn` (Texturen 512 px, ca. 20 MB). Liegt nicht in git;
+  nach neuem Bake neu erzeugen. Ins APK kommt `viewer/` über `include_filter` im Pico-Preset.
+- Braucht `permissions/internet=true`. Jeder im selben WLAN kann zusehen. Gäste-WLANs sperren oft Gerät zu Gerät.
+- Türen, Fenster, Raffstores und Szenenwechsel werden nicht übertragen.
+
 ## Controller
 
 - VR startet im einfachen Modus (`XRManager.einfach`): nur Trigger = vorwärts. A rechts 1 s halten
