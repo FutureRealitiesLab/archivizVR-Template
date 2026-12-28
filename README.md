@@ -17,7 +17,8 @@ mit automatischem First-Person-View Fallback für Desktop.
 - **Handy-Viewer:** Handy im selben WLAN, im Browser die Adresse öffnen (klebt in der Brille außen am Griff
   des rechten Controllers, Port 8080). Ich-Ansicht wie in der Brille und Übersicht von oben.
   **Nach jedem neuen Bake** vor dem APK-Export: `godot --headless --path . -s tools/viewer_modell.gd`
-- **Start in VR:** einfacher Modus, nur Trigger = vorwärts. **A eine Sekunde halten** schaltet auf alle
+- **Start in VR:** einfacher Modus, nur Trigger = vorwärts. Die Richtung gibt ein Bogen vom
+  Controller zum Boden vor, der 70 cm vor der Spitze aufsetzt (Controller des zuletzt gedrückten Triggers). **A eine Sekunde halten** schaltet auf alle
   Funktionen um und genauso zurück. Im einfachen Modus gehen Zimmertüren und Haustür beim
   Darauf-zu-Gehen 1 m vorher von selbst auf. Die folgenden Punkte gelten für „alle Funktionen“.
 - **Schiebetüren:** mit Grip am Blatt fassen und entlang der Längsachse schieben (noch ohne Anschlag).

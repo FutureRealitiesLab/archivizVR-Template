@@ -19,8 +19,8 @@
 ##   Große Höhensprünge (floor_max_sprung) werden ignoriert, damit man sich aus dem Fenster
 ##   lehnen oder über eine Brüstung schauen kann, ohne abzustürzen.
 ##
-##   Start im einfachen Modus (XRManager.einfach): nur Trigger = vorwärts in Blickrichtung,
-##   Türen gehen dabei von selbst auf.
+##   Start im einfachen Modus (XRManager.einfach): nur Trigger = vorwärts, Richtung gibt der
+##   Bogen vom Controller zum Boden vor (laufbogen.gd). Türen gehen dabei von selbst auf.
 ##   A (rechts) eine Sekunde halten schaltet zwischen einfach und allen Funktionen um.
 ##
 ##   Fly-Modus: Y-Taste = hoch, X-Taste = runter. Gravity dabei deaktiviert.
@@ -42,6 +42,7 @@ enum LocomotionMode {
 # ---------------------------------------------------------------------------
 
 const HALTEN := 1.0      ## Sekunden A halten zum Umschalten
+const Laufbogen := preload("res://scripts/laufbogen.gd")
 
 @export_group("Locomotion")
 @export var locomotion_mode: LocomotionMode = LocomotionMode.TELEPORT
@@ -105,12 +106,16 @@ var _fly_up_pressed: bool = false
 var _fly_down_pressed: bool = false
 var _a_zeit: float = -1.0     # so lange wird A schon gehalten, -1 = nicht gedrückt
 var _boden_y: float = NAN     # zuletzt betretener Boden, NAN = den nächsten ungeprüft nehmen
+var _bogen: MeshInstance3D    # zeigt im einfachen Modus die Laufrichtung
 
 # ---------------------------------------------------------------------------
 # Lifecycle
 # ---------------------------------------------------------------------------
 
 func _ready() -> void:
+	_bogen = Laufbogen.new()
+	add_child(_bogen)
+
 	# Controller Signals verbinden
 	if left_controller:
 		left_controller.button_pressed.connect(_on_left_button_pressed)
@@ -196,20 +201,37 @@ func _schalte_modus() -> void:
 	get_tree().create_timer(2.0).timeout.connect(text.queue_free)
 
 
-## Nur vorwärts in Blickrichtung, so schnell wie der Trigger gedrückt wird.
+## Nur vorwärts entlang des Bogens, so schnell wie der Trigger gedrückt wird.
 func _process_einfach(delta: float) -> void:
 	var druck := 0.0
-	for controller: XRController3D in [left_controller, right_controller]:
+	var hand := -1
+	var haende := [left_controller, right_controller]
+	for i in 2:
+		var controller: XRController3D = haende[i]
 		if controller and controller.get_is_active():
-			druck = maxf(druck, controller.get_float("trigger"))
-	if druck > 0.15:
-		var yaw: float = xr_camera.global_rotation.y
-		var vorwaerts := -Vector3(sin(yaw), 0.0, cos(yaw))
+			var wert: float = controller.get_float("trigger")
+			if wert > maxf(druck, 0.15):
+				druck = wert
+				hand = i
+	if hand >= 0:
+		_bogen.waehle(hand)
+		var vorwaerts: Vector3 = _bogen.richtung
 		global_position += vorwaerts * smooth_speed * druck * delta
 		# Türen voraus aufschieben, damit man sie nicht greifen muss
 		for knoten in get_tree().get_nodes_in_group("greifbar"):
 			if knoten.has_method("schiebe_auf"):
 				knoten.schiebe_auf(xr_camera.global_position, global_position.y, vorwaerts)
+	_setze_bogen_boden()
+
+
+## Aufsetzpunkt auf Stufen und Rampen mitnehmen; über einem Absatz auf Standhöhe bleiben.
+func _setze_bogen_boden() -> void:
+	var ziel: Vector3 = _bogen.ziel()
+	var von := Vector3(ziel.x, global_position.y + floor_max_sprung, ziel.z)
+	var query := PhysicsRayQueryParameters3D.create(
+			von, von + Vector3.DOWN * floor_max_sprung * 2.0, floor_collision_mask)
+	var treffer := get_world_3d().direct_space_state.intersect_ray(query)
+	_bogen.boden_y = treffer.position.y if treffer else global_position.y
 
 
 func _process_smooth_locomotion(delta: float) -> void:

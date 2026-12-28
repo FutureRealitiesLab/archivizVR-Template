@@ -37,6 +37,7 @@ archviz_vr/
 │   ├── main.gd                     # Startup orchestration
 │   ├── xr_manager.gd               # Autoload: OpenXR lifecycle + rendering config
 │   ├── scene_manager.gd            # Autoload: async scene loading/swapping
+│   ├── laufbogen.gd                # Walking arc (controller to floor) for the simple mode
 │   ├── xr_locomotion.gd            # VR locomotion (teleport / smooth / fly / gravity)
 │   └── fpv_controller.gd           # Desktop locomotion (walk / fly / crouch)
 ├── build_quest.bat                 # Force-clean build helper (taskkill + cache clear)
