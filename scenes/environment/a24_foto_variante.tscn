@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/raffstore.gd" id="37_raff"]
 [ext_resource type="Script" path="res://scripts/drehfenster.gd" id="38_dreh"]
 [ext_resource type="Script" path="res://scripts/bake_uv2.gd" id="40_uv2"]
+[ext_resource type="Script" path="res://scripts/ersatzmaterial.gd" id="41_ersatz"]
 [ext_resource type="PackedScene" path="res://assets/Exportfoto_variante/EG.gltf" id="39_egnr"]
 [ext_resource type="PackedScene" path="res://assets/Exportfoto_variante/BadLayout_2.gltf" id="n0"]
 [ext_resource type="PackedScene" path="res://assets/Exportfoto_variante/Bath_Towel_Set.001.gltf" id="n1"]
@@ -90,6 +91,9 @@ glow_bloom = 0.05
 glow_blend_mode = 2
 
 [node name="A24" type="Node3D" unique_id=1296296874]
+
+[node name="Ersatzmaterial" type="Node" parent="."]
+script = ExtResource("41_ersatz")
 
 [node name="Raffstores" type="Node3D" parent="."]
 script = ExtResource("37_raff")
