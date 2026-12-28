@@ -43,6 +43,7 @@ var _teile: Array[Dictionary] = []      # knoten, min, max, eingabe
 var _tipps: Array[Dictionary] = []      # taste, text
 var _linien := ImmediateMesh.new()
 var _linien_knoten := MeshInstance3D.new()
+var _folge: Array = []          # welcher Tipp steht an welcher Stelle
 
 
 func _ready() -> void:
@@ -157,7 +158,8 @@ func _angesehen(kamera: Camera3D) -> bool:
 			and (-kamera.global_basis.z).angle_to(hin) < deg_to_rad(SICHT_WINKEL)
 
 
-## Die Texte stehen seitlich untereinander, aus Sicht der Kamera, und überlappen so nie.
+## Die Texte stehen seitlich untereinander, aus Sicht der Kamera. Welcher Text wo steht,
+## richtet sich danach, wo die Tasten gerade erscheinen: so kreuzen sich die Linien nicht.
 func _zeige_tipps() -> void:
 	var kamera := get_viewport().get_camera_3d()
 	var sichtbar := kamera != null and visible and _angesehen(kamera)
@@ -172,12 +174,57 @@ func _zeige_tipps() -> void:
 		return
 	var seite := kamera.global_basis.x * (1.0 if rechts else -1.0)
 	var oben := kamera.global_basis.y
-	_linien.surface_begin(Mesh.PRIMITIVE_LINES)
+	var tasten: Array[Vector3] = []
+	var stellen: Array[Vector3] = []
 	for i in gezeigt.size():
 		var taste: MeshInstance3D = gezeigt[i].taste
-		var von := taste.to_global(taste.mesh.get_aabb().get_center())
-		var ende := global_position + seite * 0.085 + oben * (0.06 - i * 0.03)
-		gezeigt[i].text.global_position = ende + seite * 0.004
-		_linien.surface_add_vertex(von)
-		_linien.surface_add_vertex(ende)
+		tasten.append(taste.to_global(taste.mesh.get_aabb().get_center()))
+		stellen.append(global_position + seite * 0.085 + oben * (0.06 - i * 0.03))
+	_ordne(kamera, tasten, stellen)
+	_linien.surface_begin(Mesh.PRIMITIVE_LINES)
+	for i in _folge.size():
+		var nr: int = _folge[i]
+		gezeigt[nr].text.global_position = stellen[i] + seite * 0.004
+		_linien.surface_add_vertex(tasten[nr])
+		_linien.surface_add_vertex(stellen[i])
 	_linien.surface_end()
+
+
+## Die Zuordnung mit der kleinsten Summe der Linienlängen im Bild ist immer kreuzungsfrei.
+func _ordne(kamera: Camera3D, tasten: Array[Vector3], stellen: Array[Vector3]) -> void:
+	var von := tasten.map(_im_bild.bind(kamera))
+	var nach := stellen.map(_im_bild.bind(kamera))
+	var beste := [INF, []]
+	_probiere(von, nach, [], 0.0, beste)
+	# nur wechseln, wenn es deutlich besser ist, sonst springen die Texte beim Wackeln
+	if _folge.size() == von.size() and _laenge(von, nach, _folge) <= beste[0] * 1.03:
+		return
+	_folge = beste[1]
+
+
+func _probiere(von: Array, nach: Array, folge: Array, summe: float, beste: Array) -> void:
+	if summe >= beste[0]:
+		return
+	if folge.size() == von.size():
+		beste[0] = summe
+		beste[1] = folge.duplicate()
+		return
+	for i in von.size():
+		if i in folge:
+			continue
+		var laenge: float = (von[i] as Vector2).distance_to(nach[folge.size()])
+		folge.append(i)
+		_probiere(von, nach, folge, summe + laenge, beste)
+		folge.pop_back()
+
+
+func _laenge(von: Array, nach: Array, folge: Array) -> float:
+	var summe := 0.0
+	for i in folge.size():
+		summe += (von[folge[i]] as Vector2).distance_to(nach[i])
+	return summe
+
+
+func _im_bild(punkt: Vector3, kamera: Camera3D) -> Vector2:
+	var p := kamera.to_local(punkt)
+	return Vector2(p.x, p.y) / maxf(-p.z, 0.05)

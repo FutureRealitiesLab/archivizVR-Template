@@ -55,6 +55,9 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 - Eine Aufschlagrichtung steht nicht im Modell. Mit Grip bestimmt die Hand die Richtung, am Desktop
   gehen Türen von der Person weg auf.
 - Die Kollision (`kollider.glb`) enthält keine Türen: Durch geschlossene Türen kann man laufen.
+- Einfacher Modus: Türen und Haustür gehen beim Gehen 1 m voraus auf (`drehfenster.gd`, `schiebe_auf`)
+  und bleiben offen. Schiebetüren nicht.
+- Griffe von Fenstern und Haustür sind über ihre ganze Ausdehnung greifbar, je Blattseite ein Kasten.
 - Offen: die zwei Schiebetüren im EG.
 
 ## Handy-Viewer

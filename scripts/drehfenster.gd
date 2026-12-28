@@ -15,6 +15,9 @@
 ## weg), aber nie in eine Wand.
 ##
 ## Die Haustür ("EG_Haustuer_Flügel_N") ist für Godot ein Fensterflügel: nur nach innen.
+## Griffe lassen sich überall anfassen, auf beiden Seiten des Blatts (innen wie außen).
+##
+## Im einfachen Modus gehen Türen beim Darauf-zu-Gehen auf (schiebe_auf, aus xr_locomotion.gd).
 ##
 ## Schiebetüren: jedes Mesh "Schiebetür*". Mit Grip irgendwo am Blatt fassen und entlang seiner
 ## Längsachse schieben, vorerst ohne Anschlag.
@@ -27,6 +30,8 @@ const MAUS_LAYER: int = 16       # nur für die Maus, der VR-Zielstrahl sieht ih
 @export var fensteroeffnung: float = 180.0   # Fensterflügel, Grad nach innen
 @export var tempo: float = 70.0        # Grad pro Sekunde
 @export var reichweite: float = 0.25   # Abstand Hand - Fenstergriff zum Zupacken (m)
+@export var vorlauf: float = 1.0       # einfacher Modus: Türen gehen so weit vor einem auf (m)
+@export var schiebe_tempo: float = 180.0   # Grad pro Sekunde, sonst läuft man ins Blatt
 
 var _fluegel: Array[Dictionary] = []
 var _schieber: Array[Dictionary] = []   # mesh, start, achse (im Elternraum), stand (m)
@@ -68,6 +73,7 @@ func _erfasse(mesh: MeshInstance3D) -> void:
 		"links": box.get_center().x > 0.0, "breite": box.size.x,
 		"zu": rahmen.rotation.y, "stand": stand, "ziel": stand,
 		"griff": griffpunkt.is_finite(), "griffpunkt": griffpunkt, "partner": -1, "tuer": false,
+		"griffe": _griffkaesten(mesh),
 	}
 	_fluegel.append(fluegel)
 	_bediene_per_maus(mesh, box)
@@ -218,6 +224,36 @@ func _ist_griff(material: String) -> bool:
 	return material.begins_with("D29_Griff") or "stainless" in material or "Edelstahl" in material
 
 
+## Je Seite des Blatts ein Kasten um die Griffteile (im Mesh), damit man Stangengriff und
+## Drücker dort fassen kann, wo sie sind.
+func _griffkaesten(mesh: MeshInstance3D) -> Array[AABB]:
+	var seiten := {}
+	var mitte := mesh.mesh.get_aabb().get_center()
+	for i in mesh.mesh.get_surface_count():
+		var material := mesh.mesh.surface_get_material(i)
+		if material and _ist_griff(material.resource_name):
+			mitte = _blattmitte(mesh, i)
+			for punkt: Vector3 in mesh.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]:
+				var seite := punkt.z > mitte.z
+				seiten[seite] = (seiten[seite] as AABB).expand(punkt) if seiten.has(seite) \
+						else AABB(punkt, Vector3.ZERO)
+	var kaesten: Array[AABB] = []
+	kaesten.assign(seiten.values())
+	return kaesten
+
+
+## Mitte des Blatts ohne die Griffe.
+func _blattmitte(mesh: MeshInstance3D, griff_flaeche: int) -> Vector3:
+	for i in mesh.mesh.get_surface_count():
+		if i != griff_flaeche:
+			var punkte: PackedVector3Array = mesh.mesh.surface_get_arrays(i)[Mesh.ARRAY_VERTEX]
+			var box := AABB(punkte[0], Vector3.ZERO)
+			for punkt in punkte:
+				box = box.expand(punkt)
+			return box.get_center()
+	return mesh.mesh.get_aabb().get_center()
+
+
 ## Stulp: zwei Flügel ohne Pfosten dazwischen, nur einer hat einen Griff.
 func _finde_paare() -> void:
 	for i in _fluegel.size():
@@ -236,11 +272,49 @@ func _finde_paare() -> void:
 
 func schalte(index: int) -> void:
 	var f := _fluegel[index]
+	f.erase("tempo")
 	var auf: bool = absf(f.ziel) < 0.02
 	if f.tuer:
 		f.ziel = _tuerwinkel(f) if auf else 0.0
 	else:
 		_setze(f, auf)
+
+
+# ---------------------------------------------------------------------------
+# Aufschieben (einfacher Modus)
+# ---------------------------------------------------------------------------
+
+## Öffnet geschlossene Zimmertüren und die Haustür, die beim Gehen im Weg sind.
+## person = Kopfposition, boden = Höhe der Füße, richtung = Gehrichtung.
+func schiebe_auf(person: Vector3, boden: float, richtung: Vector3) -> void:
+	var vor := Vector2(richtung.x, richtung.z).normalized() * vorlauf
+	var quer := vor.orthogonal().normalized() * 0.2     # Schulterbreite
+	var hier := Vector2(person.x, person.z)
+	for i in _fluegel.size():
+		var f := _fluegel[i]
+		if not (f.tuer or f.fenster == "EG_Haustuer") or absf(f.ziel) > 0.02:
+			continue
+		var mesh: MeshInstance3D = f.mesh
+		if absf(mesh.global_position.y - boden) > 1.0:
+			continue
+		# das geschlossene Blatt als Strecke vom Band zur freien Kante
+		var arm: Vector3 = f.arm if f.tuer else Vector3(mesh.mesh.get_aabb().get_center().x * 2.0, 0.0, 0.0)
+		var ende: Vector3 = mesh.global_position \
+				+ (mesh.get_parent() as Node3D).global_basis * (Basis(Vector3.UP, f.zu) * arm)
+		var band := Vector2(mesh.global_position.x, mesh.global_position.z)
+		for versatz: Vector2 in [Vector2.ZERO, quer, -quer]:
+			if Geometry2D.segment_intersects_segment(hier + versatz, hier + versatz + vor,
+					band, Vector2(ende.x, ende.z)) != null:
+				_schiebe(i)
+				if f.partner >= 0:
+					_schiebe(f.partner)
+				break
+
+
+func _schiebe(index: int) -> void:
+	if absf(_fluegel[index].ziel) < 0.02:
+		schalte(index)
+		_fluegel[index]["tempo"] = schiebe_tempo
 
 
 # ---------------------------------------------------------------------------
@@ -282,7 +356,14 @@ func greife(hand: Vector3) -> Dictionary:
 func _greifpunkt(f: Dictionary, hand: Vector3) -> Vector3:
 	var mesh: MeshInstance3D = f.mesh
 	if f.griff:
-		return mesh.to_global(f.griffpunkt)
+		# Fenster und Haustür: nächste Stelle am Griff; Zimmertüren: der Griffpunkt
+		var bester: Vector3 = mesh.to_global(f.griffpunkt)
+		var lokal := mesh.to_local(hand)
+		for kasten: AABB in f.get("griffe", []):
+			var punkt := mesh.to_global(lokal.clamp(kasten.position, kasten.end))
+			if hand.distance_to(punkt) < hand.distance_to(bester):
+				bester = punkt
+		return bester
 	# Ohne Griff: freie Kante über die ganze Höhe. Geschlossen neben einem geschlossenen
 	# Nachbarn nicht, sonst käme sie dessen Griff in die Quere.
 	if f.partner >= 0 and absf(f.stand) < 0.02 and absf(_fluegel[f.partner].stand) < 0.02:
@@ -328,6 +409,7 @@ func _handwinkel(f: Dictionary, hand: Vector3) -> float:
 
 
 func _stelle(f: Dictionary, stand: float) -> void:
+	f.erase("tempo")
 	f.stand = stand
 	f.ziel = stand
 	f.mesh.rotation.y = f.zu + stand
@@ -342,5 +424,5 @@ func _process(delta: float) -> void:
 	for f in _fluegel:
 		if f.stand == f.ziel:
 			continue
-		f.stand = move_toward(f.stand, f.ziel, deg_to_rad(tempo) * delta)
+		f.stand = move_toward(f.stand, f.ziel, deg_to_rad(f.get("tempo", tempo)) * delta)
 		f.mesh.rotation.y = f.zu + f.stand

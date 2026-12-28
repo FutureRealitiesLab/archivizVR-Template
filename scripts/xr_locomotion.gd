@@ -19,7 +19,8 @@
 ##   Große Höhensprünge (floor_max_sprung) werden ignoriert, damit man sich aus dem Fenster
 ##   lehnen oder über eine Brüstung schauen kann, ohne abzustürzen.
 ##
-##   Start im einfachen Modus (XRManager.einfach): nur Trigger = vorwärts in Blickrichtung.
+##   Start im einfachen Modus (XRManager.einfach): nur Trigger = vorwärts in Blickrichtung,
+##   Türen gehen dabei von selbst auf.
 ##   A (rechts) eine Sekunde halten schaltet zwischen einfach und allen Funktionen um.
 ##
 ##   Fly-Modus: Y-Taste = hoch, X-Taste = runter. Gravity dabei deaktiviert.
@@ -203,7 +204,12 @@ func _process_einfach(delta: float) -> void:
 			druck = maxf(druck, controller.get_float("trigger"))
 	if druck > 0.15:
 		var yaw: float = xr_camera.global_rotation.y
-		global_position -= Vector3(sin(yaw), 0.0, cos(yaw)) * smooth_speed * druck * delta
+		var vorwaerts := -Vector3(sin(yaw), 0.0, cos(yaw))
+		global_position += vorwaerts * smooth_speed * druck * delta
+		# Türen voraus aufschieben, damit man sie nicht greifen muss
+		for knoten in get_tree().get_nodes_in_group("greifbar"):
+			if knoten.has_method("schiebe_auf"):
+				knoten.schiebe_auf(xr_camera.global_position, global_position.y, vorwaerts)
 
 
 func _process_smooth_locomotion(delta: float) -> void:
