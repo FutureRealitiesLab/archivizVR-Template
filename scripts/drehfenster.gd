@@ -12,7 +12,7 @@
 ## Türen: "<Geschoss>_Tür_<Nr>_Blatt[_A|_B]" mit Ursprung am Band, geschlossen exportiert, der
 ## Griff "..._Griff[_A|_B]" daneben (wird beim Start ans Blatt gehängt). Eine Aufschlagrichtung
 ## steht nicht im Modell: Die Tür geht dorthin auf, wohin man zieht (Desktop: von der Person
-## weg), aber nie in eine Wand.
+## weg), aber nie in eine Wand. Ausnahmen mit fester Seite stehen in "nur_nach".
 ##
 ## Die Haustür ("EG_Haustuer_Flügel_N") ist für Godot ein Fensterflügel: nur nach innen.
 ## Griffe lassen sich überall anfassen, auf beiden Seiten des Blatts (innen wie außen).
@@ -27,6 +27,9 @@ const MAUS_LAYER: int = 16       # nur für die Maus, der VR-Zielstrahl sieht ih
 
 @export var modell: NodePath = ^"../Modell"
 @export var oeffnung: float = 90.0     # Türen, Grad
+## Türen mit fester Aufschlagrichtung: Name -> Richtung im Modell, in die das Blatt aufgeht.
+## EG_Tür_01 (WC) geht aus dem Raum heraus in den Flur.
+@export var nur_nach := {"EG_Tür_01": Vector3(0, 0, 1)}
 @export var fensteroeffnung: float = 180.0   # Fensterflügel, Grad nach innen
 @export var tempo: float = 70.0        # Grad pro Sekunde
 @export var reichweite: float = 0.25   # Abstand Hand - Fenstergriff zum Zupacken (m)
@@ -127,6 +130,11 @@ func _erfasse_tuer(mesh: MeshInstance3D) -> void:
 func _bereich(f: Dictionary) -> Array:
 	if not f.has("bereich"):
 		var grenze := deg_to_rad(oeffnung)
+		if nur_nach.has(f.fenster):
+			var eltern := (f.mesh as Node3D).get_parent() as Node3D
+			var offen: Vector3 = eltern.basis * (Basis(Vector3.UP, f.zu + PI * 0.5) * f.arm)
+			f["bereich"] = [0.0, grenze] if offen.dot(nur_nach[f.fenster]) > 0.0 else [-grenze, 0.0]
+			return f.bereich
 		var unten := -grenze if _frei(f, -1.0) else 0.0
 		var oben := grenze if _frei(f, 1.0) else 0.0
 		# Rundum verbaut: lieber beide Seiten erlauben als gar nicht öffnen

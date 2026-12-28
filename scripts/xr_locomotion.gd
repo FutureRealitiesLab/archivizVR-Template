@@ -19,8 +19,8 @@
 ##   Große Höhensprünge (floor_max_sprung) werden ignoriert, damit man sich aus dem Fenster
 ##   lehnen oder über eine Brüstung schauen kann, ohne abzustürzen.
 ##
-##   Start im einfachen Modus (XRManager.einfach): nur Trigger = vorwärts, Richtung gibt der
-##   Bogen vom Controller zum Boden vor (laufbogen.gd). Türen gehen dabei von selbst auf.
+##   Start im einfachen Modus (XRManager.einfach): nur Trigger = gehen. Richtung und Tempo gibt
+##   der Bogen vom Controller zum Boden vor (laufbogen.gd). Türen gehen dabei von selbst auf.
 ##   A (rechts) eine Sekunde halten schaltet zwischen einfach und allen Funktionen um.
 ##
 ##   Fly-Modus: Y-Taste = hoch, X-Taste = runter. Gravity dabei deaktiviert.
@@ -201,7 +201,8 @@ func _schalte_modus() -> void:
 	get_tree().create_timer(2.0).timeout.connect(text.queue_free)
 
 
-## Nur vorwärts entlang des Bogens, so schnell wie der Trigger gedrückt wird.
+## Nur vorwärts entlang des Bogens. Der Trigger ist nur an oder aus, das Tempo kommt aus der
+## Neigung des Controllers.
 func _process_einfach(delta: float) -> void:
 	var druck := 0.0
 	var hand := -1
@@ -210,16 +211,16 @@ func _process_einfach(delta: float) -> void:
 		var controller: XRController3D = haende[i]
 		if controller and controller.get_is_active():
 			var wert: float = controller.get_float("trigger")
-			if wert > maxf(druck, 0.15):
+			if wert > maxf(druck, 0.3):
 				druck = wert
 				hand = i
 	if hand >= 0:
 		_bogen.waehle(hand)
 		var vorwaerts: Vector3 = _bogen.richtung
-		global_position += vorwaerts * smooth_speed * druck * delta
+		global_position += vorwaerts * _bogen.weite * delta
 		# Türen voraus aufschieben, damit man sie nicht greifen muss
 		for knoten in get_tree().get_nodes_in_group("greifbar"):
-			if knoten.has_method("schiebe_auf"):
+			if _bogen.weite > 0.0 and knoten.has_method("schiebe_auf"):
 				knoten.schiebe_auf(xr_camera.global_position, global_position.y, vorwaerts)
 	_setze_bogen_boden()
 

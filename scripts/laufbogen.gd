@@ -1,9 +1,11 @@
 ## Laufrichtung im einfachen Modus: runder Bogen von der Controllerspitze zum Boden.
-## Die Richtung folgt dem Controller, der Aufsetzpunkt liegt immer WEITE Meter davor.
+## Die Richtung folgt dem Controller, die Neigung bestimmt Weite und damit Tempo: waagrecht
+## MAX_WEITE, je weiter nach unten desto kürzer, ab NEIGUNG_NULL steht man.
 ## Wird von xr_locomotion.gd erzeugt; gezeigt am Controller, dessen Trigger zuletzt gedrückt wurde.
 extends MeshInstance3D
 
-const WEITE := 0.7          ## m waagrecht von der Spitze bis zum Aufsetzpunkt
+const MAX_WEITE := 1.5      ## m waagrecht von der Spitze bis zum Aufsetzpunkt; zugleich m/s
+const NEIGUNG_NULL := -75.0 ## Grad; steiler nach unten gezielt = stehen bleiben
 const DICKE := 0.003        ## Radius am Controller (m)
 const RING := 0.04          ## Radius der Marke am Boden (m)
 const TEILE := 24
@@ -11,6 +13,8 @@ const FARBE := Color(0.95, 0.55, 0.1)
 
 ## Waagrechte Laufrichtung, zuletzt aus der Controllerhaltung bestimmt
 var richtung := Vector3.FORWARD
+## Waagrechte Weite bis zum Aufsetzpunkt (m), zugleich das Gehtempo in m/s
+var weite := 0.0
 ## Bodenhöhe unter dem Aufsetzpunkt, von xr_locomotion.gd im Physikschritt gesetzt
 var boden_y := 0.0
 
@@ -49,7 +53,7 @@ func spitze() -> Vector3:
 
 ## Aufsetzpunkt am Boden
 func ziel() -> Vector3:
-	var p := spitze() + richtung * WEITE
+	var p := spitze() + richtung * weite
 	p.y = boden_y
 	return p
 
@@ -59,6 +63,8 @@ func _bestimme_richtung() -> void:
 		return
 	var vorn := -_hand.global_basis.z
 	var oben := _hand.global_basis.y
+	var neigung := rad_to_deg(asin(clampf(vorn.y, -1.0, 1.0)))
+	weite = MAX_WEITE * clampf(1.0 - neigung / NEIGUNG_NULL, 0.0, 1.0)
 	# steil nach unten oder oben gehalten zeigt die Oberseite nach vorn
 	var v := Vector3(vorn.x, 0.0, vorn.z) - Vector3(oben.x, 0.0, oben.z) * vorn.y
 	if v.length() > 0.05:
