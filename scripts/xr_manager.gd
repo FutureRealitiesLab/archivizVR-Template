@@ -54,7 +54,7 @@ const PHYSICS_FPS_FPV: int = 60
 # Private Variablen
 # ---------------------------------------------------------------------------
 
-## VR startet mit der einfachen Belegung (nur Trigger = vorwärts); A halten schaltet um.
+## VR startet mit der einfachen Belegung (Trigger = gehen, Grip = greifen); A halten schaltet um.
 ## Liegt hier, damit es einen Szenenwechsel übersteht.
 var einfach: bool = true
 

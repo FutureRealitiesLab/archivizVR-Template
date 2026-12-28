@@ -17,7 +17,8 @@ mit automatischem First-Person-View Fallback für Desktop.
 - **Handy-Viewer:** Handy im selben WLAN, im Browser die Adresse öffnen (klebt in der Brille außen am Griff
   des rechten Controllers, Port 8080). Ich-Ansicht wie in der Brille und Übersicht von oben.
   **Nach jedem neuen Bake** vor dem APK-Export: `godot --headless --path . -s tools/viewer_modell.gd`
-- **Start in VR:** einfacher Modus, nur Trigger = gehen. Richtung und Tempo gibt ein Bogen vom
+- **Start in VR:** einfacher Modus, nur Trigger = gehen und Grip = Fenster, Türen und
+  Schiebetüren fassen. Richtung und Tempo gibt ein Bogen vom
   Controller zum Boden vor, der waagrecht gehalten
   1,5 m weit reicht (1,5 m/s) und nach unten geneigt kürzer und langsamer wird, ab 75 Grad steht man.
   Geführt wird er vom Controller des zuletzt gedrückten Triggers. **A eine Sekunde halten** schaltet auf alle

@@ -26,14 +26,14 @@ const TEXTE_LINKS := [
 	["x_button_pressed", "X: tiefer fliegen", ""],
 	["xr_standard_thumbstick_pressed", "Stick: laufen\nKlick: Schwerkraft", ""],
 	["xr_standard_trigger_pressed", "Trigger: Maßband / Raffstore", "Trigger: gehen\nneigen: Tempo"],
-	["xr_standard_squeeze_pressed", "Grip: greifen\nmit Stick: Messpunkt", ""],
+	["xr_standard_squeeze_pressed", "Grip: greifen\nmit Stick: Messpunkt", "Grip: Fenster, Türen"],
 ]
 const TEXTE_RECHTS := [
 	["b_button_pressed", "B: vorige Szene", ""],
 	["a_button_pressed", "A: nächste Szene\nhalten: einfacher Modus", "A halten: alle Funktionen"],
 	["xr_standard_thumbstick_pressed", "Stick: drehen", ""],
 	["xr_standard_trigger_pressed", "Trigger: Maßband / Raffstore", "Trigger: gehen\nneigen: Tempo"],
-	["xr_standard_squeeze_pressed", "Grip: greifen\nmit Stick: Messpunkt", ""],
+	["xr_standard_squeeze_pressed", "Grip: greifen\nmit Stick: Messpunkt", "Grip: Fenster, Türen"],
 ]
 
 @export var modell: PackedScene

@@ -234,16 +234,18 @@ func _physics_process(delta: float) -> void:
 	origin.set("gesperrt", sperre)
 
 
-## Einfacher Modus: nichts bedienen, keine Strahlen, keine Messkugel.
+## Einfacher Modus: nur mit Grip fassen und ziehen; keine Schalter, Strahlen oder Messkugel.
 func _ruhe() -> void:
 	for hand in _haende:
 		hand.strahl.visible = false
 		hand.kugel.visible = false
-		hand.gefasst = {}
 		hand.stellt = false
+		var grip: bool = hand.aim.is_button_pressed("grip_click")
+		if not _halte(hand, grip) and grip and not hand.grip:
+			_fasse(hand)
 		# gedrückte Tasten merken, damit beim Umschalten nichts ausgelöst wird
 		hand.trigger = hand.aim.is_button_pressed("trigger_click")
-		hand.grip = hand.aim.is_button_pressed("grip_click")
+		hand.grip = grip
 	_massband.loesche()
 	_haende[0].aim.get_parent().set("gesperrt", false)
 
@@ -275,22 +277,12 @@ func _bediene(hand: Dictionary) -> void:
 	var trigger := aim.is_button_pressed("trigger_click")
 	var grip := aim.is_button_pressed("grip_click")
 
-	# Ein gefasster Griff folgt der Hand, bis Grip losgelassen wird
-	if not hand.gefasst.is_empty() and grip:
+	if _halte(hand, grip):
 		strahl.visible = false
-		hand.gefasst.knoten.ziehe(hand.gefasst, von)
 		hand.trigger = trigger
 		return
-	hand.gefasst = {}
-	if grip and not hand.grip:
-		for knoten in get_tree().get_nodes_in_group("greifbar"):
-			var gefasst: Dictionary = knoten.greife(von)
-			if not gefasst.is_empty():
-				gefasst.knoten = knoten
-				hand.gefasst = gefasst
-				hand.grip = true
-				aim.trigger_haptic_pulse("haptic", 0.0, 0.6, 0.05, 0.0)
-				return
+	if grip and not hand.grip and _fasse(hand):
+		return
 
 	var treffer := _ziel_unter(von, -aim.global_basis.z)
 	strahl.visible = not treffer.is_empty()
@@ -307,6 +299,28 @@ func _bediene(hand: Dictionary) -> void:
 		treffer.collider.get_meta("grip").call()
 	hand.trigger = trigger
 	hand.grip = grip
+
+
+## Ein gefasster Griff folgt der Hand, bis Grip losgelassen wird. true = hält noch.
+func _halte(hand: Dictionary, grip: bool) -> bool:
+	if hand.gefasst.is_empty() or not grip:
+		hand.gefasst = {}
+		return false
+	hand.gefasst.knoten.ziehe(hand.gefasst, hand.aim.global_position)
+	return true
+
+
+## Fenster, Tür oder Schiebetür in Reichweite der Hand fassen.
+func _fasse(hand: Dictionary) -> bool:
+	for knoten in get_tree().get_nodes_in_group("greifbar"):
+		var gefasst: Dictionary = knoten.greife(hand.aim.global_position)
+		if not gefasst.is_empty():
+			gefasst.knoten = knoten
+			hand.gefasst = gefasst
+			hand.grip = true
+			hand.aim.trigger_haptic_pulse("haptic", 0.0, 0.6, 0.05, 0.0)
+			return true
+	return false
 
 
 ## Je Hand ein zweiter Knoten mit "aim"-Pose (zeigt nach vorn, anders als "grip").

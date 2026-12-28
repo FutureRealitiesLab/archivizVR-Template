@@ -19,7 +19,7 @@
 ##   Große Höhensprünge (floor_max_sprung) werden ignoriert, damit man sich aus dem Fenster
 ##   lehnen oder über eine Brüstung schauen kann, ohne abzustürzen.
 ##
-##   Start im einfachen Modus (XRManager.einfach): nur Trigger = gehen. Richtung und Tempo gibt
+##   Start im einfachen Modus (XRManager.einfach): Trigger = gehen, Grip = Fenster/Türen fassen. Richtung und Tempo gibt
 ##   der Bogen vom Controller zum Boden vor (laufbogen.gd). Türen gehen dabei von selbst auf.
 ##   A (rechts) eine Sekunde halten schaltet zwischen einfach und allen Funktionen um.
 ##
