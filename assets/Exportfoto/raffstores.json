@@ -178,14 +178,14 @@
  {
   "name": "OG_Fenster_West_02_Raffstore",
   "position": [
-   16.0851,
+   16.1751,
    3.16,
    -11.5545
   ],
   "yaw": -90.0,
   "width": 0.625,
   "height": 2.2,
-  "depth": 0.2,
+  "depth": 0.29,
   "box_d": 0.16,
   "box_h": 0.2,
   "slat_w": 0.08,

@@ -21,7 +21,7 @@ const NEIGUNGEN: Array[float] = [30.0, 60.0, 0.0]
 const Massband := preload("res://scripts/massband.gd")
 const KUGEL_MAX := 5.0               # größter Abstand der Messkugel (m)
 
-@export_file("*.json") var daten: String = "res://assets/Exportordner/raffstores.json"
+@export_file("*.json") var daten: String = "res://assets/Exportfoto/raffstores.json"
 ## Nur diese Fenster (Namen aus der JSON). Leer = alle.
 @export var nur: PackedStringArray = []
 ## Prozent pro Sekunde

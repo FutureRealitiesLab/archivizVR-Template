@@ -93,6 +93,7 @@ glow_blend_mode = 2
 
 [node name="Raffstores" type="Node3D" parent="."]
 script = ExtResource("37_raff")
+daten = "res://assets/Exportfoto/raffstores.json"
 
 [node name="Drehfenster" type="Node" parent="."]
 script = ExtResource("38_dreh")

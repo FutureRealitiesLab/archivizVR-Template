@@ -1,23 +1,24 @@
-"""Set 2 (Fotorealismus) übernehmen und die Szenen a24_foto und a24_foto_people erzeugen.
+"""Beide Haus-Varianten aus dem Blender-Ordner übernehmen.
 
-Aufruf im Projektordner, sobald der Foto-Bake fertig ist:
+Aufruf im Projektordner, sobald die Bakes fertig sind:
     python tools/foto_szenen.py "<Blender-Ordner>"
-Kopiert export_foto nach assets/Exportfoto, leitet die Szenen aus a24 ab (also nach Änderungen
-an a24 erneut laufen lassen) und trägt sie in die Szenenliste ein. Danach in Godot importieren.
-
-Zum Prüfen ohne fertigen Bake: --probe schreibt die Szenen mit den jetzigen Modellen
-als _probe_*.tscn und ändert sonst nichts.
+Kopiert export_foto und export_foto_variante samt Kollidern (ohne People) und schreibt
+a24_foto_variante.tscn neu aus a24_foto.tscn. a24_foto.tscn ist die Hauptszene: dort
+ändern, danach dieses Skript erneut laufen lassen. Danach in Godot importieren.
 """
-import math
 import pathlib
 import re
 import shutil
 import sys
 
 PROJEKT = pathlib.Path(__file__).resolve().parent.parent
+ASSETS = PROJEKT / "assets"
 SZENEN = PROJEKT / "scenes" / "environment"
-SONNE = (0.372, 0.669, 0.644)     # Richtung zur Sonne, aus UEBERGABE_27-12.md
-HIMMEL = "res://assets/foto/d29_himmel_2k.hdr"
+# (Modellordner im Blender-Ordner, Ziel unter assets, Kolliderordner, Kollider im Projekt)
+VARIANTEN = [
+    ("export_foto", "Exportfoto", "export_collider", "kollider.glb"),
+    ("export_foto_variante", "Exportfoto_variante", "export_collider_variante", "kollider_variante.glb"),
+]
 
 
 def lese(pfad):
@@ -28,92 +29,60 @@ def schreibe(pfad, text):
     pfad.write_text(text, encoding="utf-8", newline="\n")
 
 
-def ersetze(text, muster, neu):
-    text, anzahl = re.subn(muster, lambda _: neu, text, count=1, flags=re.S)
-    if anzahl != 1:
-        sys.exit("Stelle in a24.tscn nicht gefunden: " + muster)
-    return text
+def import_vorlage(vorlage, ziel, quelle_res):
+    """.import mit den Einstellungen der Vorlage; uid und Cache-Pfade vergibt Godot neu."""
+    if ziel.exists() or not vorlage.exists():
+        return
+    text = re.sub(r"^(uid|path|dest_files)=.*\n", "", lese(vorlage), flags=re.M)
+    text = re.sub(r"^source_file=.*$", f'source_file="{quelle_res}"', text, flags=re.M)
+    schreibe(ziel, text)
 
 
-def sonnenlicht():
-    """Transform3D-Zeile eines Lichts, dessen -Z von der Sonne weg zeigt."""
-    def norm(v):
-        laenge = math.sqrt(sum(a * a for a in v))
-        return [a / laenge for a in v]
+def kopiere_modelle(quelle, ordner):
+    ziel = ASSETS / ordner
+    ziel.mkdir(exist_ok=True)
+    # ohne People; ohne .import, Blender setzt dort die niedrige Kompressionsqualität
+    dateien = [d for d in quelle.iterdir()
+               if d.is_file() and d.name != "desktop.ini" and d.suffix != ".import" and "_People" not in d.name]
+    namen = {d.name for d in dateien}
+    for datei in dateien:
+        shutil.copy2(datei, ziel / datei.name)
+    for alt in ziel.iterdir():
+        if alt.name.removesuffix(".import") not in namen:
+            alt.unlink()
+    for datei in dateien:
+        if datei.suffix == ".gltf":
+            name = datei.name + ".import"
+            vorlage = ASSETS / "Exportfoto" / name
+            if not vorlage.exists():
+                vorlage = ASSETS / "Exportfoto" / "EG.gltf.import"
+            import_vorlage(vorlage, ziel / name, f"res://assets/{ordner}/{datei.name}")
 
-    def kreuz(a, b):
-        return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 
-    z = norm(SONNE)
-    x = norm(kreuz([0, 1, 0], z))
-    y = kreuz(z, x)
-    zeilen = [f"{achse[i]:.6f}" for i in range(3) for achse in (x, y, z)]
-    return "transform = Transform3D(%s, 0, 8, 0)" % ", ".join(zeilen)
-
-
-def foto_a24(text, ordner):
+def variante(text):
+    """Szene der Variante aus der Hauptszene: andere Modelle und anderer Kollider."""
     text = re.sub(r'^(\[gd_scene format=3) uid="[^"]*"', r"\1", text)
-    if ordner != "Exportordner":
-        text = re.sub(r'uid="[^"]*" (path="res://assets/)Exportordner/', r"\1Exportordner/", text)
-        text = text.replace("res://assets/Exportordner/", f"res://assets/{ordner}/")
-    text = ersetze(text, r'\[sub_resource type="ProceduralSkyMaterial".*?\n\n',
-                   '[sub_resource type="PanoramaSkyMaterial" id="ProceduralSkyMaterial_1"]\n'
-                   'panorama = ExtResource("foto_himmel")\n\n')
-    text = ersetze(text, r"\[ext_resource ",
-                   f'[ext_resource type="Texture2D" path="{HIMMEL}" id="foto_himmel"]\n[ext_resource ')
-    # AgX und Belichtung stecken schon im Bake, sonst wirkt es doppelt
-    text = ersetze(text, r"tonemap_mode = 2\ntonemap_white = 6\.0\n", "tonemap_mode = 0\n")
-    text = ersetze(text, r'(?<=type="DirectionalLight3D" parent="\." unique_id=1080872424\]\n)'
-                         r"transform = [^\n]*\nvisible = false\n",
-                   sonnenlicht() + "\n")
-    return text
-
-
-def foto_people(text, ordner, haus):
-    text = re.sub(r'^(\[gd_scene format=3) uid="[^"]*"', r"\1", text)
-    text = text.replace("res://scenes/environment/a24.tscn", haus)
-    return text.replace("res://assets/Exportordner/", f"res://assets/{ordner}/")
-
-
-def fehlende(text, ordner):
-    pfade = re.findall(r'path="res://assets/%s/([^"]+)"' % ordner, text)
-    return [p for p in pfade if not (PROJEKT / "assets" / ordner / p).exists()]
+    text = re.sub(r'uid="[^"]*" (path="res://assets/(?:Exportfoto/|kollision/kollider\.glb))', r"\1", text)
+    text = text.replace("res://assets/Exportfoto/", "res://assets/Exportfoto_variante/")
+    return text.replace("res://assets/kollision/kollider.glb", "res://assets/kollision/kollider_variante.glb")
 
 
 def main():
-    probe = "--probe" in sys.argv
-    ordner = "Exportordner" if probe else "Exportfoto"
-    vor = "_probe_" if probe else ""
-    haus = f"res://scenes/environment/{vor}a24_foto.tscn"
+    if len(sys.argv) < 2:
+        sys.exit(__doc__)
+    blender = pathlib.Path(sys.argv[1])
+    for modelle, ordner, kollider, kollider_name in VARIANTEN:
+        kopiere_modelle(blender / modelle, ordner)
+        shutil.copy2(blender / kollider / "kollider.glb", ASSETS / "kollision" / kollider_name)
+    import_vorlage(ASSETS / "kollision" / "kollider.glb.import", ASSETS / "kollision" / "kollider_variante.glb.import",
+                   "res://assets/kollision/kollider_variante.glb")
 
-    if not probe:
-        if len(sys.argv) < 2:
-            sys.exit(__doc__)
-        quelle = pathlib.Path(sys.argv[1]) / "export_foto"
-        ziel = PROJEKT / "assets" / ordner
-        ziel.mkdir(exist_ok=True)
-        for datei in quelle.iterdir():
-            # Texturen ohne .import: Blender setzt dort die niedrige Kompressionsqualität
-            neu_import = datei.name.endswith(".gltf.import") and not (ziel / datei.name).exists()
-            if datei.is_file() and datei.name != "desktop.ini" and (datei.suffix != ".import" or neu_import):
-                shutil.copy2(datei, ziel / datei.name)
-
-    haus_text = foto_a24(lese(SZENEN / "a24.tscn"), ordner)
-    people_text = foto_people(lese(SZENEN / "a24_people.tscn"), ordner, haus)
-    fehlt = fehlende(haus_text, ordner) + fehlende(people_text, ordner)
+    text = variante(lese(SZENEN / "a24_foto.tscn"))
+    fehlt = [p for p in re.findall(r'path="res://(assets/[^"]+)"', text) if not (PROJEKT / p).exists()]
     if fehlt:
-        sys.exit("Fehlt in export_foto (Bake fertig?): " + ", ".join(fehlt))
-    schreibe(SZENEN / f"{vor}a24_foto.tscn", haus_text)
-    schreibe(SZENEN / f"{vor}a24_foto_people.tscn", people_text)
-
-    if not probe:
-        liste = PROJEKT / "scenes" / "scene_list.tres"
-        text = lese(liste)
-        if "a24_foto.tscn" not in text:
-            nach = '"res://scenes/environment/a24_people.tscn", '
-            text = text.replace(nach, nach + f'"{haus}", "res://scenes/environment/a24_foto_people.tscn", ', 1)
-            schreibe(liste, text)
-    print("Szenen geschrieben:", vor + "a24_foto, " + vor + "a24_foto_people")
+        sys.exit("Fehlt (Bake fertig?): " + ", ".join(fehlt))
+    schreibe(SZENEN / "a24_foto_variante.tscn", text)
+    print("Modelle kopiert, a24_foto_variante.tscn geschrieben")
 
 
 if __name__ == "__main__":

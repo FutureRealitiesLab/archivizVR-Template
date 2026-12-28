@@ -6,10 +6,11 @@ mit automatischem First-Person-View Fallback für Desktop.
 
 ---
 
-## Aktueller Stand (26.12.2026)
+## Aktueller Stand (28.12.2026)
 
 - **Zielgerät:** Pico 4 Ultra Enterprise, Export-Preset "Pico 4 Ultra Enterprise". Meta ist zurückgestellt.
-- **Szenen:** `a24` und `a24_people` (mit Personen, unbeleuchtet), Wechsel mit A/B.
+- **Szenen:** `a24_foto` (Haustür mit Seitenfenster) und `a24_foto_variante` (ohne), beide ohne People,
+  Wechsel mit A/B. Die früheren Szenen (Set 1 und People) stehen in der Git-Historie bis `777dd6b`.
 - **Bedienung in VR:** Trigger schaltet Raffstores. Fenster und Türen nur mit Grip am Griff,
   stufenlos, jeder Flügel für sich, Fenster bis zur Wand (höchstens 180 Grad). Am Desktop: linke Maustaste Raffstores,
   rechte Fenster und Türen.

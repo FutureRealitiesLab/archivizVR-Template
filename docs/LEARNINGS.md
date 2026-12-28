@@ -42,7 +42,7 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 | Fensterflügel | `<Fenster>_Flügel_<Feld>`, `<Fenster>_Rahmen` | Ursprung am Band, Griffmaterial `D29_Griff*` |
 | Zimmertür | `<Geschoss>_Tür_NN_Blatt[_A/_B]`, `..._Griff[_A/_B]` | Ursprung am Band, geschlossen exportiert |
 | Haustür | `EG_Haustuer_Flügel_N`, `EG_Haustuer_Rahmen` | wie ein Fensterflügel, nur nach innen |
-| Raffstores | `raffstores.json` im Exportordner | wird mit den Modellen kopiert |
+| Raffstores | `raffstores.json` im Modellordner | wird mit den Modellen kopiert |
 
 - Bei den Türblättern liegt die Breite nicht auf derselben lokalen Achse wie bei den Fensterflügeln.
   Die Achse immer aus der Geometrie ableiten.
@@ -61,7 +61,7 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 
 - Stream (Casting) geht bei Pico nicht aufs iPhone. Deshalb schickt die App nur die Kameralage
   (`scripts/viewer_server.gd`, HTTP + Server-Sent Events), das Handy rendert selbst (`viewer/index.html`, WebGL2 ohne Bibliotheken).
-- `viewer/haus.dat` erzeugt `tools/viewer_modell.gd` aus `a24.tscn` (Texturen 512 px, ca. 20 MB). Liegt nicht in git;
+- `viewer/haus.dat` erzeugt `tools/viewer_modell.gd` aus `a24_foto.tscn`, also nur aus der Hauptvariante (Texturen 512 px, ca. 20 MB). Liegt nicht in git;
   nach neuem Bake neu erzeugen. Ins APK kommt `viewer/` über `include_filter` im Pico-Preset.
 - Braucht `permissions/internet=true`. Jeder im selben WLAN kann zusehen. Gäste-WLANs sperren oft Gerät zu Gerät.
 - Türen, Fenster, Raffstores und Szenenwechsel werden nicht übertragen.
@@ -89,14 +89,18 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 - Baken über `Bake.bat`, Kollision getrennt über `Collider.bat` (bei Änderungen an der Architektur beide).
 - Übergabe zwischen Blender und Godot: `UEBERGABE.md` im Blender-Ordner.
 
-## Zweites Set (Fotorealismus) und Varianten
+## Zwei Varianten (Foto-Bakes)
 
-- Set 2 liegt in Blender unter `export_foto/`. Sobald der Bake fertig ist:
-  `python tools/foto_szenen.py "<Blender-Ordner>"`, dann in Godot importieren. Die Szenen
-  `a24_foto*` werden aus `a24` erzeugt: Tonemapping linear (AgX steckt im Bake), HDR-Himmel, Sonne.
+- Blender liefert `export_foto` (Haustür mit Seitenfenster) und `export_foto_variante` (ohne, Badfenster
+  und Haustür 110 cm) mit eigenen Kollidern und eigenen Atlanten. Nicht mischen.
+- Sobald die Bakes fertig sind: `python tools/foto_szenen.py "<Blender-Ordner>"`, dann in Godot importieren.
+- `a24_foto.tscn` ist die Hauptszene (Sonden, Himmel, Sonne). `a24_foto_variante.tscn` wird daraus
+  erzeugt und nicht von Hand geändert.
+- `.import`-Dateien nie aus Blender kopieren. Neue Ordner bekommen die Einstellungen der Hauptvariante.
+- Ein in Blender offen exportierter Flügel steht auch in Godot offen (erster Griff oder Klick schließt).
 - Noch ungetestet: Ausrichtung des Himmels (helle Seite nach Südsüdost) und die Wirkung der Sonne
   auf die PBR-Teile.
-- `Option_Sturzsicherung` liegt sichtbar unter `Modell` in `a24` (ohne Kollision).
+- `Option_Sturzsicherung` liegt sichtbar unter `Modell` (ohne Kollision).
 
 ## APK exportieren
 
@@ -107,7 +111,7 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 - **Nicht mit `--headless` exportieren:** Dann werden keine Shader vorgebacken.
 - **Editor vorher schließen.** Er hält die DLL des Vendor-Plugins fest, das Plugin lädt beim zweiten
   Prozess nicht. Alternative: aus einer Kopie des Projekts exportieren.
-- Set 2 (Foto) wird in Blender mit `bake_foto2.py` gebacken (`bake.py` allein lässt die EG-Decke schwarz),
+- Die Modelle werden in Blender mit `bake_foto2.py` gebacken (`bake.py` allein lässt die EG-Decke schwarz),
   Import mit `tools/foto_szenen.py`.
 - Die Fehler zu `demo_room.tscn` sind bekannt: Die Szene ist kaputt und in der Szenenliste abgeschaltet.
 

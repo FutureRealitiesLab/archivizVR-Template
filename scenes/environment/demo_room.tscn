@@ -89,4 +89,4 @@ surface_material_override/0 = SubResource("StandardMaterial3D_qbgbb")
 
 [node name="SceneChanger" type="Node" parent="." unique_id=591824632]
 script = ExtResource("1_scchg")
-previous_scene = "res://scenes/environment/a24.tscn"
+previous_scene = "res://scenes/environment/a24_foto.tscn"

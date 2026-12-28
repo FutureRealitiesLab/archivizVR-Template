@@ -17,7 +17,8 @@
 				3,
 				4,
 				5,
-				6
+				6,
+				7
 			]
 		}
 	],
@@ -55,7 +56,22 @@
 		},
 		{
 			"mesh":4,
-			"name":"OG_3D_Platzhalter_Weiss_01.001",
+			"name":"OG_3D_Platzhalter_Weiss_01.002",
+			"rotation":[
+				0,
+				0.7071067094802856,
+				0,
+				0.7071068286895752
+			],
+			"translation":[
+				24.570297241210938,
+				3.1600000858306885,
+				-12.234036445617676
+			]
+		},
+		{
+			"mesh":5,
+			"name":"OG_3D_Platzhalter_Weiss_01.003",
 			"rotation":[
 				0,
 				0.7071067094802856,
@@ -69,7 +85,7 @@
 			]
 		},
 		{
-			"mesh":5,
+			"mesh":6,
 			"name":"OG_3D_Platzhalter_Weiss_02.001",
 			"rotation":[
 				0,
@@ -84,7 +100,7 @@
 			]
 		},
 		{
-			"mesh":6,
+			"mesh":7,
 			"name":"Schiebet\u00fcr.005",
 			"translation":[
 				18.117557525634766,
@@ -180,7 +196,7 @@
 			]
 		},
 		{
-			"name":"OG_3D_Platzhalter_Weiss_01.001",
+			"name":"OG_3D_Platzhalter_Weiss_01.002",
 			"primitives":[
 				{
 					"attributes":{
@@ -194,7 +210,7 @@
 			]
 		},
 		{
-			"name":"OG_3D_Platzhalter_Weiss_02.001",
+			"name":"OG_3D_Platzhalter_Weiss_01.003",
 			"primitives":[
 				{
 					"attributes":{
@@ -208,7 +224,7 @@
 			]
 		},
 		{
-			"name":"OG_3D_Spiegel_01.001",
+			"name":"OG_3D_Platzhalter_Weiss_02.001",
 			"primitives":[
 				{
 					"attributes":{
@@ -216,7 +232,21 @@
 						"NORMAL":23,
 						"TEXCOORD_0":24
 					},
-					"indices":25,
+					"indices":18,
+					"material":0
+				}
+			]
+		},
+		{
+			"name":"OG_3D_Spiegel_01.001",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":25,
+						"NORMAL":26,
+						"TEXCOORD_0":27
+					},
+					"indices":28,
 					"material":1
 				}
 			]
@@ -371,12 +401,12 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				0,
+				0.11999988555908203,
 				2.1499993801116943,
 				0.08000042289495468
 			],
 			"min":[
-				-0.11999999731779099,
+				-1.1175870895385742e-07,
 				-3.12866092144759e-07,
 				4.2588530391185486e-07
 			],
@@ -405,14 +435,14 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				0.019999956712126732,
-				1.4300003051757812,
-				0.2000010460615158
+				0,
+				2.1499993801116943,
+				0.08000042289495468
 			],
 			"min":[
-				-4.304796874521344e-08,
-				3.468205704848515e-07,
-				1.0647131603036541e-06
+				-0.11999999731779099,
+				-3.12866092144759e-07,
+				4.2588530391185486e-07
 			],
 			"type":"VEC3"
 		},
@@ -433,14 +463,14 @@
 			"componentType":5126,
 			"count":24,
 			"max":[
-				1.4002041816711426,
-				2.1967225074768066,
-				0.05255545675754547
+				0.019999956712126732,
+				1.4300003051757812,
+				0.2000010460615158
 			],
 			"min":[
-				0,
-				0,
-				9.313224609286408e-07
+				-4.304796874521344e-08,
+				3.468205704848515e-07,
+				1.0647131603036541e-06
 			],
 			"type":"VEC3"
 		},
@@ -458,6 +488,34 @@
 		},
 		{
 			"bufferView":25,
+			"componentType":5126,
+			"count":24,
+			"max":[
+				1.4002041816711426,
+				2.1967225074768066,
+				0.05255545675754547
+			],
+			"min":[
+				0,
+				0,
+				9.313224609286408e-07
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":26,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC3"
+		},
+		{
+			"bufferView":27,
+			"componentType":5126,
+			"count":24,
+			"type":"VEC2"
+		},
+		{
+			"bufferView":28,
 			"componentType":5123,
 			"count":36,
 			"type":"SCALAR"
@@ -616,8 +674,26 @@
 		},
 		{
 			"buffer":0,
-			"byteLength":72,
+			"byteLength":288,
 			"byteOffset":5664,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":288,
+			"byteOffset":5952,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":192,
+			"byteOffset":6240,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":72,
+			"byteOffset":6432,
 			"target":34963
 		}
 	],
@@ -629,7 +705,7 @@
 	],
 	"buffers":[
 		{
-			"byteLength":5736,
+			"byteLength":6504,
 			"uri":"OG_3D.bin"
 		}
 	]

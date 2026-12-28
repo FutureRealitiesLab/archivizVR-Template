@@ -18,13 +18,15 @@ archviz_vr/
 │   ├── materials/                  # Shared PBR materials (.tres)
 │   ├── textures/                   # albedo, normal, roughness maps
 │   ├── meshes/                     # Imported .gltf / .glb assets
-│   └── Exportordner/               # Blender batch export target (GLTF + textures)
+│   ├── Exportfoto/                 # Baked house, main variant (see tools/foto_szenen.py)
+│   └── Exportfoto_variante/        # Baked house, second variant
 ├── docs/
 │   ├── blender-export-guide.md     # Blender export guide (glass, transparency, tips)
 │   └── blender_batch_export.py     # Blender Python batch export script
 ├── scenes/
 │   ├── environment/
-│   │   ├── a24.tscn                # Current architecture scene
+│   │   ├── a24_foto.tscn           # Architecture scene, main variant
+│   │   ├── a24_foto_variante.tscn  # Generated from a24_foto.tscn
 │   │   ├── demo_room.tscn          # Demo placeholder scene
 │   │   └── [your scenes]           # Architecture scenes go here
 │   ├── player/
@@ -75,7 +77,7 @@ Entry point. Responsibilities:
 - Handles global keyboard shortcuts: `F1` = force FPV, `F2` = performance stats
 
 ```gdscript
-@export var startup_scene: String = "res://scenes/environment/a24.tscn"
+@export var startup_scene: String = "res://scenes/environment/a24_foto.tscn"
 XRManager.player_spawn_parent_path = NodePath("/root/Main")
 XRManager.spawn_position = Vector3(0.0, 0.1, 5.0)
 ```
@@ -224,12 +226,12 @@ Reihenfolge und An/Aus aller Szenen stehen zentral in `scenes/scene_list.tres`. 
 
 ### Interaction and movable parts
 
-| Script | Node in `a24.tscn` | Does |
+| Script | Node in `a24_foto.tscn` | Does |
 |---|---|---|
 | `raffstore.gd` | `Raffstores` | Builds slats and wall switches from `raffstores.json`; owns the aim rays and grab input of both controllers |
 | `drehfenster.gd` | `Drehfenster` | Casement windows, interior doors and the front door, found by mesh name at startup |
 | `bake_uv2.gd` | `Modell` | Samples baked atlases with UV2 |
-| `unbeleuchtet.gd` | `People` (`a24_people.tscn`) | Makes people unshaded |
+| `unbeleuchtet.gd` | `People` (currently in no scene) | Makes people unshaded |
 
 Interaction contract: any `Area3D` on layer 8 with meta `trigger` (Callable) reacts to the trigger.
 A trigger press that hits no switch drives the tape measure (`massband.gd`). It measures at a red

@@ -14,7 +14,7 @@ var _bild_nr := {}
 
 
 func _init() -> void:
-	var szene: Node3D = load("res://scenes/environment/a24.tscn").instantiate()
+	var szene: Node3D = load("res://scenes/environment/a24_foto.tscn").instantiate()
 	var gruppen := {}
 	for mesh: MeshInstance3D in szene.get_node("Modell").find_children("*", "MeshInstance3D", true, false):
 		# nicht in den Baum gehängt (sonst laufen die Skripte), Lage selbst aufmultiplizieren
