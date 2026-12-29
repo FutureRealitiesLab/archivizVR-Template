@@ -209,6 +209,10 @@ func _process_einfach(delta: float) -> void:
 	var haende := [left_controller, right_controller]
 	for i in 2:
 		var controller: XRController3D = haende[i]
+		if controller and controller.has_meta("waffe"):    # Zombie-Modus: schießt statt zu gehen
+			if hand < 0:
+				_bogen.waehle(1 - i)
+			continue
 		if controller and controller.get_is_active():
 			var wert: float = controller.get_float("trigger")
 			if wert > maxf(druck, 0.3):

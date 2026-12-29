@@ -22,6 +22,14 @@ Stand: 26.12.2026, Godot 4.7.2, Pico 4 Ultra Enterprise, OpenXR Vendors 5.1.0.
   UV2). `material_override` geht den Flächenmaterialien vor, Lamellen sind ein `MultiMesh`.
 - Physikabfragen (`direct_space_state`) nur aus `_physics_process` heraus, sonst `null`.
 
+## Wege durchs Haus (Zombie-Modus, `zombie/`)
+
+- Ein Navigationsnetz lässt sich zur Laufzeit aus `assets/kollision/kollider.glb` berechnen
+  (etwa 25 ms am PC, 400 Polygone). Es verbindet UG, EG und OG, die Hochbett-Galerie nicht.
+- Türen und Möbel fehlen in der Kollision: Wege führen durch Türöffnungen und durch Möbel.
+- Figuren auf Wegpunkten nur waagrecht messen und die Höhe per Strahl vom Boden holen, sonst
+  bleiben sie an Treppen und Wegpunkten hängen.
+
 ## Standby und Ladebildschirm
 
 - **Symptom:** Nach Standby oder beim ersten Start nur der Ladebildschirm, nach Neustart der App geht es.

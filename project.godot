@@ -23,6 +23,7 @@ XRManager="*res://scripts/xr_manager.gd"
 SceneManager="*res://scripts/scene_manager.gd"
 ViewerServer="*res://scripts/viewer_server.gd"
 Grusel="*res://grusel/grusel.gd"
+Zombies="*res://zombie/zombies.gd"
 
 [debug]
 

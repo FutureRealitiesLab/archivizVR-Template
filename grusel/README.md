@@ -14,6 +14,8 @@ Ein Grusel-Durchlauf durchs Haus, etwa 2 bis 3½ Minuten, sich steigernd.
 Wer frei herumläuft, sollte nicht allein sein: Bei Schreckmomenten schlagen Leute um sich oder
 springen zurück. Vorher fragen, ob die Person das will.
 
+Der zweite Modus (Zombies) steht in `zombie/README.md`; es läuft immer nur einer.
+
 ## Ablauf
 
 | Stufe | Was passiert | Weiter, wenn |

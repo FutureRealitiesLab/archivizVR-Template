@@ -47,7 +47,17 @@ var _schleifen := {}             # Name -> Player
 
 
 func _ready() -> void:
+	add_to_group("spielmodus")
 	SceneManager.scene_loaded.connect(_neue_welt)
+
+
+func laeuft() -> bool:
+	return akt != Akt.AUS
+
+
+## Läuft gerade der Zombie-Modus?
+func _anderer_laeuft() -> bool:
+	return get_tree().get_nodes_in_group("spielmodus").any(func(m): return m != self and m.laeuft())
 
 
 func _neue_welt(_pfad: String) -> void:
@@ -87,7 +97,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if is_instance_valid(_schalter):
-		_schalter.visible = XRManager.einfach
+		_schalter.visible = XRManager.einfach and not _anderer_laeuft()
 	_zeige_blende(delta)
 	if akt == Akt.AUS:
 		return
