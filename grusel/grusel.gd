@@ -470,6 +470,7 @@ func _aufraeumen() -> void:
 	_weg.clear()
 	_lampe_am_kopf = false
 	_lampe = 0.0
+	_lampe_ziel = 0.0             # sonst holt _licht() sie nach dem Finale wieder hervor
 	if is_instance_valid(_lampen_modell):
 		_lampen_modell.visible = false
 	if is_instance_valid(_welt):
