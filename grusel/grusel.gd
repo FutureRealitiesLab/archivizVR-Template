@@ -192,6 +192,7 @@ func _starte() -> void:
 		_schleife("drohne", null, -50.0)    # schleicht sich mit ein
 		var drohne: Node = _schleifen["drohne"]
 		drohne.create_tween().tween_property(drohne, "volume_db", -14.0, UEBERGANG))
+	_plane(10.0, func(): _ton("klopfen", _unter_mir(), 0.0))    # leise, noch in der Dämmerung
 	_plane(UEBERGANG, func(): _wechsle(Akt.UNRUHE))
 
 

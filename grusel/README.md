@@ -27,7 +27,7 @@ Der zweite Modus (Zombies) steht in `zombie/README.md`; es läuft immer nur eine
 
 | Stufe | Was passiert | Weiter, wenn |
 |---|---|---|
-| Dämmerung | Es wird langsam dunkel, leises Brummen | nach 30 s (`UEBERGANG`) |
+| Dämmerung | Es wird langsam dunkel, leises Brummen, nach 10 s das erste Klopfen | nach 30 s (`UEBERGANG`) |
 | 1 Unruhe | Klopfen von unten, Schritte oben, eine Tür geht von selbst auf | im Haus nach 38 s, sonst nach 75 s |
 | 2 Haus lebt | Raffstores fahren zu, Türen knallen, fast dunkel, Taschenlampe in der rechten Hand, Flüstern | nach 25 s |
 | 3 Begegnung | Atmen hinter einer Tür; wer näher als 2,3 m kommt, dem geht sie auf | nach der Begegnung; kommt 30 s niemand, erscheint er anderswo |
