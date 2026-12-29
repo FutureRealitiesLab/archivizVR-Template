@@ -1,6 +1,7 @@
 ## Grusel-Edition (Easter Egg). Autoload "Grusel", Ablauf und Bedienung: grusel/README.md
 ##
 ## Start: nur im einfachen Modus, Knopf auf der Wärmepumpe mit Grip drücken.
+## Nach dem Knopf bleibt alles normal. Erst nach VORLAUF Sekunden im Haus geht es los.
 ## Ende: nach dem Finale von selbst. Vorher: A eine Sekunde halten (Moduswechsel), den Knopf
 ## noch einmal drücken oder am Desktop die Rücktaste. Danach ist alles wie vorher.
 ##
@@ -12,8 +13,9 @@ const Vermesser := preload("res://grusel/vermesser.gd")
 const Schalter := preload("res://grusel/schalter.gd")
 const TOENE := "res://grusel/sounds/%s.wav"
 const SICHTWINKEL := 50.0        # Grad zur Blickrichtung, innerhalb gilt die Figur als gesehen
+const VORLAUF := 15.0            # Sekunden im Haus, bevor nach dem Knopf etwas passiert
 
-enum Akt { AUS, STROM, UNRUHE, HAUS, BEGEGNUNG, JAGD, FINALE }
+enum Akt { AUS, WARTEN, STROM, UNRUHE, HAUS, BEGEGNUNG, JAGD, FINALE }
 
 var akt := Akt.AUS
 
@@ -23,6 +25,7 @@ var _nacht := Nacht.new()
 var _figur: Node3D
 var _uhr := 0.0                  # seit dem Start
 var _seit := 0.0                 # seit Beginn des Akts
+var _im_haus := 0.0              # beim Warten: Sekunden im Haus
 var _termine: Array = []         # [Zeitpunkt in _uhr, Callable]
 var _daten := {}                 # Zustand des laufenden Akts
 var _tueren_vorher: Array = []
@@ -51,8 +54,10 @@ func _ready() -> void:
 	SceneManager.scene_loaded.connect(_neue_welt)
 
 
+## Beim Warten gilt der Modus als nicht laufend: Es soll noch nichts anders aussehen (die
+## Pistole bleibt liegen). Startet dann der Zombie-Modus, verfällt das Warten.
 func laeuft() -> bool:
-	return akt != Akt.AUS
+	return akt > Akt.WARTEN
 
 
 ## Läuft gerade der Zombie-Modus?
@@ -85,7 +90,7 @@ func _neue_welt(_pfad: String) -> void:
 
 func _auf_schalter() -> void:
 	if akt == Akt.AUS:
-		_starte()
+		_scharf()
 	elif _uhr > 3.0:             # beide Hände zugleich sollen nicht sofort wieder ausschalten
 		abbrechen()
 
@@ -100,6 +105,9 @@ func _physics_process(delta: float) -> void:
 		_schalter.visible = XRManager.einfach and not _anderer_laeuft()
 	_zeige_blende(delta)
 	if akt == Akt.AUS:
+		return
+	if akt == Akt.WARTEN:
+		_warte(delta)
 		return
 	if not XRManager.einfach or _kamera() == null:
 		abbrechen()
@@ -123,6 +131,25 @@ func _physics_process(delta: float) -> void:
 # Ablauf
 # ---------------------------------------------------------------------------
 
+## Knopf gedrückt: nur merken, sichtbar ändert sich nichts.
+func _scharf() -> void:
+	akt = Akt.WARTEN
+	_uhr = 0.0
+	_im_haus = 0.0
+	_ton("schalter", _schalter.global_position)
+
+
+func _warte(delta: float) -> void:
+	if not XRManager.einfach or _anderer_laeuft() or _kamera() == null:
+		akt = Akt.AUS
+		return
+	_uhr += delta
+	if _drinnen():
+		_im_haus += delta
+		if _im_haus >= VORLAUF:
+			_starte()
+
+
 func _starte() -> void:
 	akt = Akt.STROM
 	_uhr = 0.0
@@ -139,7 +166,6 @@ func _starte() -> void:
 	_lampe_am_kopf = false
 	_flackern_bis = 0.0
 
-	_ton("schalter", _schalter.global_position)
 	_plane(0.6, func():
 		_ton("strom_aus")
 		_blende_auf(1.0, 5.0))
@@ -402,6 +428,9 @@ func _vor_mich(weite: float) -> void:
 
 ## Sofort beenden und alles zurücksetzen.
 func abbrechen() -> void:
+	if akt == Akt.WARTEN:        # noch nichts verändert, also nichts zurückzusetzen
+		akt = Akt.AUS
+		return
 	_termine.clear()
 	_aufraeumen()
 	_deckung = 0.0
