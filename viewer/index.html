@@ -11,12 +11,19 @@
 	#status { position: fixed; left: 12px; top: calc(10px + env(safe-area-inset-top)); color: #fff; text-shadow: 0 0 4px #000; }
 	#knopf { position: fixed; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); padding: 12px 18px;
 		border: 0; border-radius: 22px; background: #222c; color: #fff; font: inherit; }
+	#modi { position: fixed; left: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; gap: 8px; }
+	#modi button { min-width: 52px; padding: 12px 14px; border: 2px solid transparent; border-radius: 22px;
+		background: #222c; color: #fff; font: inherit; }
+	#modi button[data-stand="1"] { border-color: #f60; }
+	#modi button[data-stand="2"] { background: #e50; }
+	#modi button:disabled { opacity: 0.35; }
 </style>
 </head>
 <body>
 <canvas id="bild"></canvas>
 <div id="status">Lade Haus …</div>
 <button id="knopf">Übersicht</button>
+<div id="modi"><button data-modus="sc" disabled>sc</button><button data-modus="zo" disabled>zo</button></div>
 <script>
 "use strict";
 const canvas = document.getElementById("bild");
@@ -121,7 +128,22 @@ async function lade() {
 let ziel = null, pos = [28.5, 1.6, -14.2], dreh = [0, 0.7071, 0, 0.7071];
 let zuletzt = 0;
 const quelle = new EventSource("pose");
-quelle.onmessage = e => { ziel = JSON.parse(e.data); zuletzt = performance.now(); };
+quelle.onmessage = e => { ziel = JSON.parse(e.data); zuletzt = performance.now(); zeigeModi(); };
+
+// ---- Schalter für die Modi (nur im einfachen Modus der Brille) ----
+const modi = [...document.querySelectorAll("#modi button")];
+function zeigeModi() {
+	for (const b of modi) {
+		const stand = (ziel.modi || {})[b.dataset.modus];
+		const anderer = Object.entries(ziel.modi || {}).some(([k, v]) => k !== b.dataset.modus && v === 2);
+		b.hidden = stand === undefined;
+		b.dataset.stand = stand || 0;
+		b.disabled = !stand && (!ziel.einfach || anderer);
+	}
+}
+for (const b of modi)
+	b.onclick = () => fetch(`modus/${b.dataset.modus}/${b.dataset.stand === "0" ? 1 : 0}`,
+		{ method: "POST", headers: { "X-ArchViz": "1" } }).catch(() => {});
 
 // ---- Ansicht ----
 let uebersicht = false, hoehe = 22;

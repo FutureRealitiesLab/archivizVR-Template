@@ -7,6 +7,8 @@ Treppen.
 
 - **Start:** nur im einfachen Modus. Im Büro (OG) liegt auf dem Schreibtisch eine Pistole.
   Hand hin, **Grip** drücken.
+- **Vom Handy:** im Handy-Viewer der Schalter **zo**; die Pistole liegt dann sofort in der rechten
+  Hand. Noch einmal drücken beendet.
 - **Ende:** **A eine Sekunde halten** (voller Modus), oder dreimal erwischt werden. Danach ist
   alles wie vorher und die Pistole liegt wieder auf dem Tisch.
 - **Desktop zum Testen:** Pistole anschauen, rechte Maustaste; linke Taste schießt, Rücktaste

@@ -17,6 +17,7 @@ const Anzeige := preload("res://zombie/anzeige.gd")
 const TOENE := "res://zombie/sounds/%s.wav"
 const KNARREN := "res://grusel/sounds/knarren.wav"
 const HAENDE := ["LeftController", "RightController"]
+const KUERZEL := "zo"             ## Schalter im Handy-Viewer
 
 const SCHUSS_START := 6
 const SCHUSS_MAX := 12
@@ -77,6 +78,23 @@ func laeuft() -> bool:
 
 func _anderer_laeuft() -> bool:
 	return get_tree().get_nodes_in_group("spielmodus").any(func(m): return m != self and m.laeuft())
+
+
+## Für den Handy-Viewer: 0 aus, 2 läuft.
+func fern_stand() -> int:
+	return 2 if laeuft() else 0
+
+
+## Schalter im Handy-Viewer: Die Pistole landet direkt in der (rechten) Hand.
+func fern(an: bool) -> void:
+	if not an:
+		if laeuft():
+			beende()
+		return
+	if not is_instance_valid(_waffe) or _kamera() == null:
+		return
+	var rechts := XRManager.get_player().get_node_or_null(HAENDE[1]) as Node3D
+	_starte(rechts.global_position if rechts else _kamera().global_position)
 
 
 func _neue_welt(_pfad: String) -> void:

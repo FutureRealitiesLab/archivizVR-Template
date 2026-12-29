@@ -14,6 +14,7 @@ const Schalter := preload("res://grusel/schalter.gd")
 const TOENE := "res://grusel/sounds/%s.wav"
 const SICHTWINKEL := 50.0        # Grad zur Blickrichtung, innerhalb gilt die Figur als gesehen
 const VORLAUF := 15.0            # Sekunden im Haus, bevor nach dem Knopf etwas passiert
+const KUERZEL := "sc"            # Schalter im Handy-Viewer
 
 enum Akt { AUS, WARTEN, STROM, UNRUHE, HAUS, BEGEGNUNG, JAGD, FINALE }
 
@@ -58,6 +59,20 @@ func _ready() -> void:
 ## Pistole bleibt liegen). Startet dann der Zombie-Modus, verfällt das Warten.
 func laeuft() -> bool:
 	return akt > Akt.WARTEN
+
+
+## Für den Handy-Viewer: 0 aus, 1 wartet, 2 läuft.
+func fern_stand() -> int:
+	return 0 if akt == Akt.AUS else 1 if akt == Akt.WARTEN else 2
+
+
+## Schalter im Handy-Viewer. Wirkt wie der Knopf, nur ohne Klick.
+func fern(an: bool) -> void:
+	if not an:
+		if akt != Akt.AUS:
+			abbrechen()
+	elif akt == Akt.AUS and XRManager.einfach and not _anderer_laeuft() and is_instance_valid(_schalter):
+		_scharf(false)
 
 
 ## Läuft gerade der Zombie-Modus?
@@ -132,11 +147,12 @@ func _physics_process(delta: float) -> void:
 # ---------------------------------------------------------------------------
 
 ## Knopf gedrückt: nur merken, sichtbar ändert sich nichts.
-func _scharf() -> void:
+func _scharf(klick := true) -> void:
 	akt = Akt.WARTEN
 	_uhr = 0.0
 	_im_haus = 0.0
-	_ton("schalter", _schalter.global_position)
+	if klick:
+		_ton("schalter", _schalter.global_position)
 
 
 func _warte(delta: float) -> void:

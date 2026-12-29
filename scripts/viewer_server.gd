@@ -2,8 +2,9 @@
 ##
 ## Liefert über HTTP die Seite (viewer/index.html) und das Modell (viewer/haus.dat) aus und
 ## schickt auf /pose laufend Ort und Blickrichtung der Kamera (Server-Sent Events, der Browser
-## verbindet sich nach Abbrüchen selbst neu). Es wird nichts entgegengenommen.
-## Jeder im selben Netz kann zusehen.
+## verbindet sich nach Abbrüchen selbst neu). Entgegengenommen wird nur POST /modus/<kürzel>/<0|1>,
+## die Schalter für die Modi der Gruppe "spielmodus" (Grusel "sc", Zombies "zo").
+## Jeder im selben Netz kann zusehen und schalten.
 extends Node
 
 const PORT := 8080
@@ -59,8 +60,23 @@ func _pose() -> PackedByteArray:
 		return PackedByteArray()
 	var p := kamera.global_position
 	var q := kamera.global_basis.get_rotation_quaternion()
-	return ("data: {\"p\":[%.3f,%.3f,%.3f],\"q\":[%.4f,%.4f,%.4f,%.4f]}\n\n"
-			% [p.x, p.y, p.z, q.x, q.y, q.z, q.w]).to_utf8_buffer()
+	var modi := {}
+	for modus in get_tree().get_nodes_in_group("spielmodus"):
+		modi[modus.KUERZEL] = modus.fern_stand()
+	return ("data: {\"p\":[%.3f,%.3f,%.3f],\"q\":[%.4f,%.4f,%.4f,%.4f],\"einfach\":%s,\"modi\":%s}\n\n"
+			% [p.x, p.y, p.z, q.x, q.y, q.z, q.w, XRManager.einfach, JSON.stringify(modi)]).to_utf8_buffer()
+
+
+## Der eigene Kopf "X-ArchViz" hält fremde Webseiten fern: Ein Browser schickt ihn nur von der
+## Viewer-Seite selbst ohne Rückfrage.
+func _schalte(anfrage: String, pfad: String) -> bool:
+	if anfrage.findn("\r\nX-ArchViz:") < 0:
+		return false
+	for modus in get_tree().get_nodes_in_group("spielmodus"):
+		if pfad in ["/modus/%s/0" % modus.KUERZEL, "/modus/%s/1" % modus.KUERZEL]:
+			modus.fern(pfad.ends_with("1"))
+			return true
+	return false
 
 
 ## false = Verbindung schließen.
@@ -101,6 +117,9 @@ func _antworte(g: Dictionary) -> void:
 		g.pose = true
 		g.ausgabe = ("HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-store\r\n"
 				+ "Connection: keep-alive\r\n\r\nretry: 1000\n\n").to_utf8_buffer()
+		return
+	if zeile.begins_with("POST ") and _schalte(g.anfrage, pfad):
+		g.ausgabe = "HTTP/1.1 204 No Content\r\nConnection: close\r\n\r\n".to_utf8_buffer()
 		return
 	var inhalt := PackedByteArray()
 	var status := "404 Not Found"

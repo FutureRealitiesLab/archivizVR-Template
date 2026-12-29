@@ -6,6 +6,8 @@ Ein Grusel-Durchlauf durchs Haus, etwa 2 bis 3½ Minuten, sich steigernd.
 
 - **Start:** nur im einfachen Modus. Vom Startpunkt aus liegt vorne an der Hecke die Wärmepumpe,
   oben drauf ein roter Knopf. Hand an den Knopf, **Grip** drücken.
+- **Vom Handy:** im Handy-Viewer der Schalter **sc**. Oranger Rand = wartet, orange gefüllt = läuft.
+  Geht nur, solange die Brille im einfachen Modus ist.
 - **Verzögerung:** Nach dem Knopf (nur ein Klick) sieht alles normal aus. Erst wenn die Person
   zusammengerechnet **15 s im Haus** war und gerade drinnen ist, geht es los. Wer vorher die
   Zombies startet oder in den vollen Modus wechselt, hebt das Warten auf.

@@ -83,7 +83,8 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
   (`scripts/viewer_server.gd`, HTTP + Server-Sent Events), das Handy rendert selbst (`viewer/index.html`, WebGL2 ohne Bibliotheken).
 - `viewer/haus.dat` erzeugt `tools/viewer_modell.gd` aus `a24_foto.tscn`, also nur aus der Hauptvariante (Texturen 512 px, ca. 20 MB). Liegt nicht in git;
   nach neuem Bake neu erzeugen. Ins APK kommt `viewer/` über `include_filter` im Pico-Preset.
-- Braucht `permissions/internet=true`. Jeder im selben WLAN kann zusehen. Gäste-WLANs sperren oft Gerät zu Gerät.
+- Braucht `permissions/internet=true`. Jeder im selben WLAN kann zusehen und die Modi schalten (`POST /modus/sc|zo/0|1`
+  mit Kopf `X-ArchViz`, damit fremde Webseiten nicht schalten können). Gäste-WLANs sperren oft Gerät zu Gerät.
 - Türen, Fenster, Raffstores und Szenenwechsel werden nicht übertragen.
 
 ## Controller
