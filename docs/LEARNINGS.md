@@ -13,6 +13,15 @@ Stand: 26.12.2026, Godot 4.7.2, Pico 4 Ultra Enterprise, OpenXR Vendors 5.1.0.
   Glow aus, Nachbearbeitung schaltet Foveation ab.
 - **Meta Quest** ist zurückgestellt. Der letzte Stand dafür ist Commit `1ad4b90`.
 
+## Licht und Dunkelheit zur Laufzeit (Grusel-Edition, `grusel/`)
+
+- Das Licht steckt in den Texturen, die Materialien sind unbeleuchtet: Lampen und `SpotLight3D`
+  bewirken nichts. Dunkelheit und Taschenlampe rechnet ein eigener Shader (`grusel/nacht.gd`),
+  der die vorhandene Textur weiterverwendet (kein zweiter Texturensatz).
+- Beim Tauschen beide Materialarten beachten: normale (UV1) und `bake_uv2.gdshader` (Atlas auf
+  UV2). `material_override` geht den Flächenmaterialien vor, Lamellen sind ein `MultiMesh`.
+- Physikabfragen (`direct_space_state`) nur aus `_physics_process` heraus, sonst `null`.
+
 ## Standby und Ladebildschirm
 
 - **Symptom:** Nach Standby oder beim ersten Start nur der Ladebildschirm, nach Neustart der App geht es.

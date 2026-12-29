@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 XRManager="*res://scripts/xr_manager.gd"
 SceneManager="*res://scripts/scene_manager.gd"
 ViewerServer="*res://scripts/viewer_server.gd"
+Grusel="*res://grusel/grusel.gd"
 
 [debug]
 

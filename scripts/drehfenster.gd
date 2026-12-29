@@ -434,3 +434,38 @@ func _process(delta: float) -> void:
 			continue
 		f.stand = move_toward(f.stand, f.ziel, deg_to_rad(f.get("tempo", tempo)) * delta)
 		f.mesh.rotation.y = f.zu + f.stand
+
+
+# ---------------------------------------------------------------------------
+# Fernbedienung (grusel/grusel.gd)
+# ---------------------------------------------------------------------------
+
+## Zimmertüren: Index, Mitte und Richtung Band -> freie Kante (Welt), geschlossen?
+func tueren() -> Array[Dictionary]:
+	var liste: Array[Dictionary] = []
+	for i in _fluegel.size():
+		var f := _fluegel[i]
+		if not f.tuer:
+			continue
+		var mesh: MeshInstance3D = f.mesh
+		var arm: Vector3 = (mesh.get_parent() as Node3D).global_basis \
+				* (Basis(Vector3.UP, f.zu) * (f.arm as Vector3))
+		liste.append({"index": i, "mitte": mesh.global_position + arm * 0.5, "arm": arm.normalized(),
+				"zu": absf(f.stand) < 0.02 and absf(f.ziel) < 0.02})
+	return liste
+
+
+## Tür öffnen (weg von der Person) oder schließen, mit eigenem Tempo in Grad pro Sekunde.
+func fahre_tuer(index: int, auf: bool, grad_pro_sekunde: float) -> void:
+	_fluegel[index].ziel = _tuerwinkel(_fluegel[index]) if auf else 0.0
+	_fluegel[index]["tempo"] = grad_pro_sekunde
+
+
+## Stellung aller Flügel merken bzw. wiederherstellen.
+func zustand() -> Array:
+	return _fluegel.map(func(f): return f.stand)
+
+
+func stelle_zurueck(staende: Array) -> void:
+	for i in mini(staende.size(), _fluegel.size()):
+		_stelle(_fluegel[i], staende[i])

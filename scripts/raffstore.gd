@@ -409,3 +409,33 @@ func _exit_tree() -> void:
 	for hand in _haende:
 		if is_instance_valid(hand.aim):
 			hand.aim.queue_free()
+
+
+# ---------------------------------------------------------------------------
+# Fernbedienung (grusel/grusel.gd)
+# ---------------------------------------------------------------------------
+
+## Alle Raffstores auf diesen Stand fahren (100 = zu).
+func fahre_alle(prozent: float) -> void:
+	for s in _stores:
+		s.ziel = prozent
+		s.faehrt = not is_equal_approx(s.stand, prozent)
+
+
+## Mitte der Fenster in Weltkoordinaten (für Geräusche).
+func orte() -> Array:
+	return _stores.map(func(s): return (s.wurzel as Node3D).to_global(
+			Vector3(s.e.width * 0.5, s.e.height * 0.5, 0.0)))
+
+
+func zustand() -> Array:
+	return _stores.map(func(s): return [s.stand, s.ziel, s.faehrt])
+
+
+func stelle_zurueck(staende: Array) -> void:
+	for i in mini(staende.size(), _stores.size()):
+		var s := _stores[i]
+		s.stand = staende[i][0]
+		s.ziel = staende[i][1]
+		s.faehrt = staende[i][2]
+		_stelle(s)
