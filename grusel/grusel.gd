@@ -1,7 +1,8 @@
 ## Grusel-Edition (Easter Egg). Autoload "Grusel", Ablauf und Bedienung: grusel/README.md
 ##
 ## Start: nur im einfachen Modus, Knopf auf der Wärmepumpe mit Grip drücken.
-## Nach dem Knopf bleibt alles normal. Erst nach VORLAUF Sekunden im Haus geht es los.
+## Nach dem Knopf bleibt alles normal. Erst nach VORLAUF Sekunden im Haus geht es los, vom
+## Handy aus sofort. Beides beginnt unmerklich: Es dämmert über UEBERGANG Sekunden.
 ## Ende: nach dem Finale von selbst. Vorher: A eine Sekunde halten (Moduswechsel), den Knopf
 ## noch einmal drücken oder am Desktop die Rücktaste. Danach ist alles wie vorher.
 ##
@@ -15,6 +16,7 @@ const TOENE := "res://grusel/sounds/%s.wav"
 const SICHTWINKEL := 50.0        # Grad zur Blickrichtung, innerhalb gilt die Figur als gesehen
 const VORLAUF := 15.0            # Sekunden im Haus, bevor nach dem Knopf etwas passiert
 const KUERZEL := "sc"            # Schalter im Handy-Viewer
+const UEBERGANG := 30.0          # Sekunden vom Tageslicht zur Dämmerung
 
 enum Akt { AUS, WARTEN, STROM, UNRUHE, HAUS, BEGEGNUNG, JAGD, FINALE }
 
@@ -35,6 +37,7 @@ var _weg: Array = []             # ausgeblendete Möbel (leeres Haus)
 
 var _hell := 1.0
 var _hell_ziel := 1.0
+var _hell_tempo := 0.15          # Änderung der Helligkeit je Sekunde
 var _lampe := 0.0
 var _lampe_ziel := 0.0
 var _lampe_am_kopf := false      # im Finale leuchtet der Blick
@@ -66,13 +69,13 @@ func fern_stand() -> int:
 	return 0 if akt == Akt.AUS else 1 if akt == Akt.WARTEN else 2
 
 
-## Schalter im Handy-Viewer. Wirkt wie der Knopf, nur ohne Klick.
+## Schalter im Handy-Viewer: beginnt sofort, ohne Warten auf die Zeit im Haus.
 func fern(an: bool) -> void:
 	if not an:
 		if akt != Akt.AUS:
 			abbrechen()
 	elif akt == Akt.AUS and XRManager.einfach and not _anderer_laeuft() and is_instance_valid(_schalter):
-		_scharf(false)
+		_starte()
 
 
 ## Läuft gerade der Zombie-Modus?
@@ -147,12 +150,11 @@ func _physics_process(delta: float) -> void:
 # ---------------------------------------------------------------------------
 
 ## Knopf gedrückt: nur merken, sichtbar ändert sich nichts.
-func _scharf(klick := true) -> void:
+func _scharf() -> void:
 	akt = Akt.WARTEN
 	_uhr = 0.0
 	_im_haus = 0.0
-	if klick:
-		_ton("schalter", _schalter.global_position)
+	_ton("schalter", _schalter.global_position)
 
 
 func _warte(delta: float) -> void:
@@ -177,22 +179,20 @@ func _starte() -> void:
 	_stores_vorher = stores.zustand() if stores else []
 	_hell = 1.0
 	_hell_ziel = 1.0
+	_hell_tempo = 0.15
 	_lampe = 0.0
 	_lampe_ziel = 0.0
 	_lampe_am_kopf = false
 	_flackern_bis = 0.0
 
-	_plane(0.6, func():
-		_ton("strom_aus")
-		_blende_auf(1.0, 5.0))
-	_plane(1.0, func():          # Materialtausch und Shader-Übersetzen passieren im Dunkeln
-		_nacht.ein(_welt)
-		_hell = 0.35
-		_hell_ziel = 0.35)
-	_plane(2.6, func():
-		_blende_auf(0.0, 1.0)
-		_schleife("drohne", null, -14.0))
-	_plane(4.0, func(): _wechsle(Akt.UNRUHE))
+	_plane(0.1, func():          # bei hell = 1 ist der Materialtausch nicht zu sehen
+		_nacht.ein(_welt, false)
+		_hell_ziel = 0.35
+		_hell_tempo = 0.65 / UEBERGANG
+		_schleife("drohne", null, -50.0)    # schleicht sich mit ein
+		var drohne: Node = _schleifen["drohne"]
+		drohne.create_tween().tween_property(drohne, "volume_db", -14.0, UEBERGANG))
+	_plane(UEBERGANG, func(): _wechsle(Akt.UNRUHE))
 
 
 func _wechsle(neu: Akt) -> void:
@@ -200,6 +200,7 @@ func _wechsle(neu: Akt) -> void:
 	_seit = 0.0
 	_termine.clear()
 	_daten = {}
+	_hell_tempo = 0.15
 	match neu:
 		Akt.UNRUHE:
 			_plane(3.0, func(): _ton("klopfen", _unter_mir(), 2.0))
@@ -622,7 +623,8 @@ func _flackere(sekunden: float) -> void:
 
 
 func _licht(delta: float) -> void:
-	_hell = move_toward(_hell, _hell_ziel, delta * 0.15)
+	_hell = move_toward(_hell, _hell_ziel, delta * _hell_tempo)
+	_nacht.himmel(clampf((_hell - 0.35) / 0.65, 0.0, 1.0))
 	_lampe = move_toward(_lampe, _lampe_ziel, delta * 6.0)
 	# höchstens drei Einbrüche pro Sekunde, schnelleres Blitzen kann Anfälle auslösen
 	var faktor := 0.2 if _uhr < _flackern_bis and sin(_uhr * TAU * 3.0) > 0.2 else 1.0

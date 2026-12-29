@@ -7,7 +7,9 @@ Ein Grusel-Durchlauf durchs Haus, etwa 2 bis 3½ Minuten, sich steigernd.
 - **Start:** nur im einfachen Modus. Vom Startpunkt aus liegt vorne an der Hecke die Wärmepumpe,
   oben drauf ein roter Knopf. Hand an den Knopf, **Grip** drücken.
 - **Vom Handy:** im Handy-Viewer der Schalter **sc**. Oranger Rand = wartet, orange gefüllt = läuft.
-  Geht nur, solange die Brille im einfachen Modus ist.
+  Beginnt **sofort**, ohne Warten. Geht nur, solange die Brille im einfachen Modus ist.
+- **Beginn:** ohne Knall und Schwarzblende. Licht und Himmel dämmern über 30 s weg, das Brummen
+  schleicht sich ein.
 - **Verzögerung:** Nach dem Knopf (nur ein Klick) sieht alles normal aus. Erst wenn die Person
   zusammengerechnet **15 s im Haus** war und gerade drinnen ist, geht es los. Wer vorher die
   Zombies startet oder in den vollen Modus wechselt, hebt das Warten auf.
@@ -25,7 +27,7 @@ Der zweite Modus (Zombies) steht in `zombie/README.md`; es läuft immer nur eine
 
 | Stufe | Was passiert | Weiter, wenn |
 |---|---|---|
-| Strom | Stromausfall, Dämmerung, Brummen | nach 4 s |
+| Dämmerung | Es wird langsam dunkel, leises Brummen | nach 30 s (`UEBERGANG`) |
 | 1 Unruhe | Klopfen von unten, Schritte oben, eine Tür geht von selbst auf | im Haus nach 38 s, sonst nach 75 s |
 | 2 Haus lebt | Raffstores fahren zu, Türen knallen, fast dunkel, Taschenlampe in der rechten Hand, Flüstern | nach 25 s |
 | 3 Begegnung | Atmen hinter einer Tür; wer näher als 2,3 m kommt, dem geht sie auf | nach der Begegnung; kommt 30 s niemand, erscheint er anderswo |

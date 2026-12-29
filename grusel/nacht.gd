@@ -15,14 +15,26 @@ var _env: Environment
 var _alt := {}
 
 
-func ein(welt: Node) -> void:
+## sofort = false lässt den Himmel, wie er ist; er wird dann mit himmel() übergeblendet.
+func ein(welt: Node, sofort := true) -> void:
 	for knoten in welt.find_children("*", "WorldEnvironment", true, false):
 		_env = (knoten as WorldEnvironment).environment
 		if _env:
-			_alt = {"modus": _env.background_mode, "farbe": _env.background_color}
-			_env.background_mode = Environment.BG_COLOR
-			_env.background_color = NACHTHIMMEL
+			_alt = {"modus": _env.background_mode, "farbe": _env.background_color,
+					"energie": _env.background_energy_multiplier}
+			if sofort:
+				himmel(0.0)
 	ersetze(welt)
+
+
+## anteil 1 = Himmel wie am Tag, 0 = Nachthimmel. Dazwischen wird er dunkler gedreht.
+func himmel(anteil: float) -> void:
+	if _env == null or _alt.is_empty():
+		return
+	var tag := anteil > 0.0
+	_env.background_mode = _alt.modus if tag else Environment.BG_COLOR
+	_env.background_color = _alt.farbe if tag else NACHTHIMMEL
+	_env.background_energy_multiplier = _alt.energie * (anteil if tag else 1.0)
 
 
 ## Alles unterhalb von wurzel verdunkeln. Knoten mit Meta "leuchtet" bleiben, wie sie sind.
@@ -60,6 +72,7 @@ func aus() -> void:
 	if _env and not _alt.is_empty():
 		_env.background_mode = _alt.modus
 		_env.background_color = _alt.farbe
+		_env.background_energy_multiplier = _alt.energie
 	_env = null
 	_alt = {}
 
@@ -85,7 +98,9 @@ func _nacht_material(alt: Material) -> ShaderMaterial:
 	var skala := Vector3.ONE
 	var versatz := Vector3.ZERO
 	var eckfarben := false
+	var beleuchtet := false           # ein paar Flächen rechnen mit Sonne, das muss so bleiben
 	if alt is BaseMaterial3D:
+		beleuchtet = alt.shading_mode != BaseMaterial3D.SHADING_MODE_UNSHADED
 		textur = alt.albedo_texture
 		farbe = alt.albedo_color
 		skala = alt.uv1_scale
@@ -107,7 +122,11 @@ func _nacht_material(alt: Material) -> ShaderMaterial:
 			farbe = alt.get_shader_parameter("farbe")
 
 	var material := ShaderMaterial.new()
-	material.shader = _variante(seiten, durchsichtig)
+	material.shader = _variante(seiten, durchsichtig, beleuchtet)
+	if beleuchtet:
+		material.set_shader_parameter("rauheit", alt.roughness)
+		material.set_shader_parameter("metall", alt.metallic)
+		material.set_shader_parameter("glanz", alt.metallic_specular)
 	material.set_shader_parameter("textur", textur)
 	material.set_shader_parameter("farbe", farbe)
 	material.set_shader_parameter("uv2", uv2)
@@ -119,10 +138,10 @@ func _nacht_material(alt: Material) -> ShaderMaterial:
 	return material
 
 
-func _variante(seiten: int, durchsichtig: bool) -> Shader:
-	var schluessel := "%d%s" % [seiten, durchsichtig]
+func _variante(seiten: int, durchsichtig: bool, beleuchtet: bool) -> Shader:
+	var schluessel := "%d%s%s" % [seiten, durchsichtig, beleuchtet]
 	if not _shader.has(schluessel):
-		var modus: String = "unshaded, " + ["cull_back", "cull_front", "cull_disabled"][seiten]
+		var modus: String = ("" if beleuchtet else "unshaded, ") + ["cull_back", "cull_front", "cull_disabled"][seiten]
 		if durchsichtig:
 			modus += ", blend_mix, depth_draw_never"
 		var shader := Shader.new()
@@ -140,6 +159,9 @@ uniform float hell = 1.0;
 uniform float lampe = 0.0;
 uniform vec3 lampe_ort;
 uniform vec3 lampe_richtung = vec3(0.0, 0.0, -1.0);
+uniform float rauheit = 1.0;
+uniform float metall = 0.0;
+uniform float glanz = 0.5;
 
 varying vec3 welt;
 varying vec3 normale;
@@ -161,9 +183,15 @@ void fragment() {
 	float reichweite = clamp(1.0 - abstand / 11.0, 0.0, 1.0);
 	float schraeg = 0.45 + 0.55 * abs(dot(normalize(normale), r));
 	float strahl = lampe * kegel * reichweite * schraeg * 1.6;
-	ALBEDO = c.rgb * (hell * vec3(0.55, 0.65, 1.0) + strahl * vec3(1.0, 0.93, 0.8));
+	// bei hell = 1 sieht alles aus wie vorher, erst mit der Dämmerung wird es bläulich
+	vec3 ton = mix(vec3(1.0), vec3(0.55, 0.65, 1.0), clamp((1.0 - hell) / 0.65, 0.0, 1.0));
+	%s
 	%s
 }
-""" % [modus, "ALPHA = c.a;" if durchsichtig else "if (c.a < schnitt) discard;"]
+""" % [modus,
+				"ALBEDO = c.rgb * hell * ton; EMISSION = c.rgb * strahl * vec3(1.0, 0.93, 0.8);\n\t"
+				+ "ROUGHNESS = rauheit; METALLIC = metall; SPECULAR = glanz * hell;" if beleuchtet
+				else "ALBEDO = c.rgb * (hell * ton + strahl * vec3(1.0, 0.93, 0.8));",
+				"ALPHA = c.a;" if durchsichtig else "if (c.a < schnitt) discard;"]
 		_shader[schluessel] = shader
 	return _shader[schluessel]

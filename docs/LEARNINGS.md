@@ -20,6 +20,9 @@ Stand: 26.12.2026, Godot 4.7.2, Pico 4 Ultra Enterprise, OpenXR Vendors 5.1.0.
   der die vorhandene Textur weiterverwendet (kein zweiter Texturensatz).
 - Beim Tauschen beide Materialarten beachten: normale (UV1) und `bake_uv2.gdshader` (Atlas auf
   UV2). `material_override` geht den Flächenmaterialien vor, Lamellen sind ein `MultiMesh`.
+- Ein paar Materialien sind doch beleuchtet (z. B. Wärmepumpe). Sie brauchen im Nacht-Shader eine
+  beleuchtete Variante, sonst werden die Flächen beim Umschalten sichtbar flach. Bei `hell = 1`
+  ist der Tausch dann kaum zu sehen, deshalb kann die Dämmerung weich beginnen.
 - Physikabfragen (`direct_space_state`) nur aus `_physics_process` heraus, sonst `null`.
 
 ## Wege durchs Haus (Zombie-Modus, `zombie/`)
