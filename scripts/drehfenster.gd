@@ -19,6 +19,12 @@
 ##
 ## Im einfachen Modus gehen Türen beim Darauf-zu-Gehen auf (schiebe_auf, aus xr_locomotion.gd).
 ##
+## Falttüren: "<Geschoss>_Falttür_<Nr>_Blatt_A|_B|_Griff", geschlossen exportiert. Blatt A dreht
+## um seinen Ursprung an der Zarge, Blatt B um das Band zwischen den Blättern, um denselben
+## Winkel in Gegenrichtung; das freie Ende bleibt so in der Laufschiene. Die Faltseite ergibt
+## sich aus der Lage von Blatt A: weg von seiner Dicke. Mit Grip am Griff: zur Faltseite oder
+## zur Zarge hin bewegen öffnet, zurück schließt.
+##
 ## Schiebetüren: jedes Mesh "Schiebetür*". Mit Grip irgendwo am Blatt fassen und entlang seiner
 ## Längsachse schieben, vorerst ohne Anschlag.
 extends Node
@@ -35,9 +41,12 @@ const MAUS_LAYER: int = 16       # nur für die Maus, der VR-Zielstrahl sieht ih
 @export var reichweite: float = 0.25   # Abstand Hand - Fenstergriff zum Zupacken (m)
 @export var vorlauf: float = 1.0       # einfacher Modus: Türen gehen so weit vor einem auf (m)
 @export var schiebe_tempo: float = 180.0   # Grad pro Sekunde, sonst läuft man ins Blatt
+@export var faltwinkel: float = 88.0   # Falttüren, Grad je Blatt
+@export var faltweg: float = 0.55      # Handweg für ganz auf (m)
 
 var _fluegel: Array[Dictionary] = []
 var _schieber: Array[Dictionary] = []   # mesh, start, achse (im Elternraum), stand (m)
+var _falt: Array[Dictionary] = []       # a, b, Ausgangslage, seite, griffpunkt, stand, ziel
 
 
 func _ready() -> void:
@@ -51,6 +60,8 @@ func _ready() -> void:
 	_finde_paare()
 	for mesh: MeshInstance3D in wurzel.find_children("*_Tür_*_Blatt*", "MeshInstance3D", true, false):
 		_erfasse_tuer(mesh)
+	for mesh: MeshInstance3D in wurzel.find_children("*_Falttür_*_Blatt_A*", "MeshInstance3D", true, false):
+		_erfasse_falttuer(mesh)
 	for mesh: MeshInstance3D in wurzel.find_children("Schiebet*", "MeshInstance3D", true, false):
 		var box := mesh.mesh.get_aabb()
 		var laengs := Vector3.RIGHT if box.size.x > box.size.z else Vector3.BACK
@@ -83,10 +94,14 @@ func _erfasse(mesh: MeshInstance3D) -> void:
 
 
 func _bediene_per_maus(mesh: MeshInstance3D, box: AABB) -> void:
+	_klickbar(mesh, box, schalte.bind(_fluegel.size() - 1))
+
+
+func _klickbar(mesh: MeshInstance3D, box: AABB, aktion: Callable) -> void:
 	var area := Area3D.new()
 	area.collision_layer = MAUS_LAYER
 	area.collision_mask = 0
-	area.set_meta("maus", schalte.bind(_fluegel.size() - 1))
+	area.set_meta("maus", aktion)
 	mesh.add_child(area)
 	area.position = box.get_center()
 	var form := CollisionShape3D.new()
@@ -123,6 +138,55 @@ func _erfasse_tuer(mesh: MeshInstance3D) -> void:
 		if _fluegel[i].tuer and _fluegel[i].fenster == teile[0]:
 			_fluegel[i].partner = index
 			_fluegel[index].partner = i
+
+
+func _erfasse_falttuer(a: MeshInstance3D) -> void:
+	var stamm := String(a.name).get_slice("_Blatt_A", 0)
+	var b: MeshInstance3D = null
+	var griff: MeshInstance3D = null
+	for nachbar in a.get_parent().get_children():
+		if String(nachbar.name).begins_with(stamm + "_Blatt_B"):
+			b = nachbar
+		elif String(nachbar.name).begins_with(stamm + "_Griff"):
+			griff = nachbar
+	if b == null or griff == null:
+		push_warning("Drehfenster: Falttür %s unvollständig." % stamm)
+		return
+	griff.reparent(b)
+	var f := {
+		"a": a, "b": b, "a_ort": a.position, "a_dreh": a.rotation.y,
+		"b_ort": b.position, "b_dreh": b.rotation.y,
+		"seite": signf(a.mesh.get_aabb().get_center().z),
+		"griffpunkt": griff.transform * griff.mesh.get_aabb().get_center(),
+		"stand": 0.0, "ziel": 0.0,
+	}
+	_falt.append(f)
+	for blatt: MeshInstance3D in [a, b]:
+		_klickbar(blatt, blatt.mesh.get_aabb(), schalte_falt.bind(_falt.size() - 1))
+
+
+## stand = Faltwinkel in Bogenmaß, 0 = zu.
+func _stelle_falt(f: Dictionary, stand: float) -> void:
+	f.stand = stand
+	var winkel: float = f.seite * stand
+	f.a.rotation.y = f.a_dreh + winkel
+	f.b.position = f.a_ort + Basis(Vector3.UP, winkel) * (f.b_ort - f.a_ort)
+	f.b.rotation.y = f.b_dreh - winkel
+
+
+func schalte_falt(index: int) -> void:
+	var f := _falt[index]
+	f.erase("tempo")
+	f.ziel = deg_to_rad(faltwinkel) if f.ziel < 0.02 else 0.0
+
+
+## Handweg, der öffnet: zur Zarge von Blatt A hin und auf die Faltseite (waagrecht, in m).
+func _faltzug(f: Dictionary, hand: Vector3) -> float:
+	var lokal: Vector3 = (f.a.get_parent() as Node3D).to_local(hand)
+	var zu := Basis(Vector3.UP, f.a_dreh)
+	var zur_zarge: Vector3 = -(zu * Vector3.RIGHT)
+	var zur_faltseite: Vector3 = zu * Vector3(0.0, 0.0, -f.seite)
+	return lokal.dot(zur_zarge + zur_faltseite)
 
 
 ## Freie Aufschlagseiten einer Tür als [kleinster, größter] Winkel. Erst bei der ersten
@@ -317,6 +381,20 @@ func schiebe_auf(person: Vector3, boden: float, richtung: Vector3) -> void:
 				if f.partner >= 0:
 					_schiebe(f.partner)
 				break
+	for i in _falt.size():
+		var f := _falt[i]
+		var a: MeshInstance3D = f.a
+		if f.ziel > 0.02 or absf(a.global_position.y - boden) > 1.0:
+			continue
+		var breite: float = a.mesh.get_aabb().size.x + f.b.mesh.get_aabb().size.x
+		var ende: Vector3 = a.global_position + a.global_basis.x.normalized() * breite
+		var band := Vector2(a.global_position.x, a.global_position.z)
+		for versatz: Vector2 in [Vector2.ZERO, quer, -quer]:
+			if Geometry2D.segment_intersects_segment(hier + versatz, hier + versatz + vor,
+					band, Vector2(ende.x, ende.z)) != null:
+				schalte_falt(i)
+				f["tempo"] = schiebe_tempo
+				break
 
 
 func _schiebe(index: int) -> void:
@@ -351,6 +429,14 @@ func greife(hand: Vector3) -> Dictionary:
 		if d < abstand:
 			abstand = d
 			schieber = i
+	var falt := -1
+	for i in _falt.size():
+		var d := hand.distance_to((_falt[i].b as Node3D).to_global(_falt[i].griffpunkt))
+		if d < abstand:
+			abstand = d
+			falt = i
+	if falt >= 0:
+		return {"falt": falt, "weg": _faltzug(_falt[falt], hand), "stand": _falt[falt].stand}
 	if schieber >= 0:
 		var s := _schieber[schieber]
 		return {"schieber": schieber, "weg": _schiebeweg(s, hand), "stand": s.stand}
@@ -389,6 +475,13 @@ func _greifpunkt(f: Dictionary, hand: Vector3) -> Vector3:
 
 ## Flügel folgt der Drehung der Hand um das Band, relativ zum Zupacken (kein Sprung).
 func ziehe(griff: Dictionary, hand: Vector3) -> void:
+	if griff.has("falt"):
+		var t := _falt[griff.falt]
+		var grenze_falt := deg_to_rad(faltwinkel)
+		_stelle_falt(t, clampf(griff.stand + (_faltzug(t, hand) - griff.weg) / faltweg * grenze_falt,
+				0.0, grenze_falt))
+		t.ziel = t.stand
+		return
 	if griff.has("schieber"):
 		var s := _schieber[griff.schieber]
 		s.stand = griff.stand + _schiebeweg(s, hand) - griff.weg
@@ -434,6 +527,9 @@ func _process(delta: float) -> void:
 			continue
 		f.stand = move_toward(f.stand, f.ziel, deg_to_rad(f.get("tempo", tempo)) * delta)
 		f.mesh.rotation.y = f.zu + f.stand
+	for f in _falt:
+		if f.stand != f.ziel:
+			_stelle_falt(f, move_toward(f.stand, f.ziel, deg_to_rad(f.get("tempo", tempo)) * delta))
 
 
 # ---------------------------------------------------------------------------
@@ -463,9 +559,14 @@ func fahre_tuer(index: int, auf: bool, grad_pro_sekunde: float) -> void:
 
 ## Stellung aller Flügel merken bzw. wiederherstellen.
 func zustand() -> Array:
-	return _fluegel.map(func(f): return f.stand)
+	return (_fluegel + _falt).map(func(f): return f.stand)
 
 
 func stelle_zurueck(staende: Array) -> void:
-	for i in mini(staende.size(), _fluegel.size()):
-		_stelle(_fluegel[i], staende[i])
+	var alle := _fluegel + _falt
+	for i in mini(staende.size(), alle.size()):
+		if i < _fluegel.size():
+			_stelle(alle[i], staende[i])
+		else:
+			alle[i].ziel = staende[i]
+			_stelle_falt(alle[i], staende[i])

@@ -63,6 +63,11 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 | Zimmertür | `<Geschoss>_Tür_NN_Blatt[_A/_B]`, `..._Griff[_A/_B]` | Ursprung am Band, geschlossen exportiert |
 | Haustür | `EG_Haustuer_Flügel_N`, `EG_Haustuer_Rahmen` | wie ein Fensterflügel, nur nach innen |
 | Raffstores | `raffstores.json` im Modellordner | wird mit den Modellen kopiert |
+| Falttür | `<Geschoss>_Falttür_NN_Blatt_A/_B`, `..._Griff` | Ursprung A an der Zarge, B am Band zwischen den Blättern, geschlossen |
+
+- Falttür: Die Faltseite liest Godot aus Blatt A (weg von seiner Dicke). Der Griff sitzt nahe der
+  Laufschiene und bewegt sich fast nur entlang der Wand, deshalb zählt beim Ziehen beides: Weg zur
+  Zarge und zur Faltseite.
 
 - Bei den Türblättern liegt die Breite nicht auf derselben lokalen Achse wie bei den Fensterflügeln.
   Die Achse immer aus der Geometrie ableiten.
@@ -115,8 +120,9 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 
 ## Zwei Varianten (Foto-Bakes)
 
-- Blender liefert `export_foto` (Haustür mit Seitenfenster) und `export_foto_variante` (ohne, Badfenster
-  und Haustür 110 cm) mit eigenen Kollidern und eigenen Atlanten. Nicht mischen.
+- Hauptvariante: `export_foto`. Test-Variante: seit 30.12. `export_foto_261229` (Falttüren); die
+  Haustür-Variante `export_foto_variante` ist verworfen. Welche Ordner gelten, steht in
+  `tools/foto_szenen.py` (`VARIANTEN`). Kollider und Atlanten nicht mischen.
 - Sobald die Bakes fertig sind: `python tools/foto_szenen.py "<Blender-Ordner>"`, dann in Godot importieren.
 - `a24_foto.tscn` ist die Hauptszene (Sonden, Himmel, Sonne). `a24_foto_variante.tscn` wird daraus
   erzeugt und nicht von Hand geändert.

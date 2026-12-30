@@ -2,7 +2,7 @@
 
 Aufruf im Projektordner, sobald die Bakes fertig sind:
     python tools/foto_szenen.py "<Blender-Ordner>"
-Kopiert export_foto und export_foto_variante samt Kollidern (ohne People) und schreibt
+Kopiert die Export-Ordner aus VARIANTEN samt Kollidern (ohne People) und schreibt
 a24_foto_variante.tscn neu aus a24_foto.tscn. a24_foto.tscn ist die Hauptszene: dort
 ändern, danach dieses Skript erneut laufen lassen. Danach in Godot importieren.
 """
@@ -17,7 +17,8 @@ SZENEN = PROJEKT / "scenes" / "environment"
 # (Modellordner im Blender-Ordner, Ziel unter assets, Kolliderordner, Kollider im Projekt)
 VARIANTEN = [
     ("export_foto", "Exportfoto", "export_collider", "kollider.glb"),
-    ("export_foto_variante", "Exportfoto_variante", "export_collider_variante", "kollider_variante.glb"),
+    # Test-Variante: seit 30.12. der Entwurf A24-261229 (Falttüren im OG)
+    ("export_foto_261229", "Exportfoto_variante", "export_collider_261229", "kollider_variante.glb"),
 ]
 
 
