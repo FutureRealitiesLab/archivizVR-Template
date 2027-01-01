@@ -102,6 +102,8 @@ var gravity_enabled: bool = true
 var fly_mode: bool = false
 ## Von raffstore.gd gesetzt, solange per Grip und Thumbstick die Messkugel verstellt wird
 var gesperrt: bool = false
+## Von raffstore.gd im einfachen Modus: je Hand (links, rechts) zeigt sie auf einen Schalter
+var am_schalter: Array[bool] = [false, false]
 var _fly_up_pressed: bool = false
 var _fly_down_pressed: bool = false
 var _a_zeit: float = -1.0     # so lange wird A schon gehalten, -1 = nicht gedrückt
@@ -213,6 +215,8 @@ func _process_einfach(delta: float) -> void:
 			if hand < 0:
 				_bogen.waehle(1 - i)
 			continue
+		if am_schalter[i]:      # Trigger gehört jetzt dem Raffstore-Schalter
+			continue
 		if controller and controller.get_is_active():
 			var wert: float = controller.get_float("trigger")
 			if wert > maxf(druck, 0.3):
@@ -226,6 +230,7 @@ func _process_einfach(delta: float) -> void:
 		for knoten in get_tree().get_nodes_in_group("greifbar"):
 			if _bogen.weite > 0.0 and knoten.has_method("schiebe_auf"):
 				knoten.schiebe_auf(xr_camera.global_position, global_position.y, vorwaerts)
+	_bogen.am_schalter = am_schalter
 	_setze_bogen_boden()
 
 

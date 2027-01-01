@@ -5,7 +5,9 @@
 ## stecken im exportierten Modell (dort immer 0 % = offen).
 ##
 ## Bedienung: VR: mit einem der beiden Controller auf den Schalter zielen, Trigger = fahren/stoppen,
-## Grip = Lamellenneigung. Desktop: Blick auf den Schalter, linke / rechte Maustaste.
+## Grip = Lamellenneigung. Im einfachen Modus (Trigger = gehen) übernimmt der Controller die
+## Schalterfunktion, sobald er auf einen nahen Schalter zeigt; so lange geht man mit ihm nicht.
+## Wer schon mit gedrücktem Trigger geht, läuft beim Überstreichen eines Schalters weiter. Desktop: Blick auf den Schalter, linke / rechte Maustaste.
 ## Trigger bzw. Linksklick ohne Schalter im Ziel: Maßband (massband.gd).
 ## VR: Das Maßband misst an der roten Kugel an der Controllerspitze. Grip (ohne etwas zu fassen)
 ## plus Thumbstick vor/zurück verschiebt sie; solange ist die Fortbewegung gesperrt.
@@ -20,6 +22,7 @@ const MAUS_LAYER: int = 16           # Drehflügel, nur am Desktop anklickbar
 const NEIGUNGEN: Array[float] = [30.0, 60.0, 0.0]
 const Massband := preload("res://scripts/massband.gd")
 const KUGEL_MAX := 5.0               # größter Abstand der Messkugel (m)
+const NAH := 2.5                     # einfacher Modus: Schalter nur aus der Nähe, sonst stört er beim Gehen
 
 @export_file("*.json") var daten: String = "res://assets/Exportfoto/raffstores.json"
 ## Nur diese Fenster (Namen aus der JSON). Leer = alle.
@@ -208,8 +211,8 @@ func neige(s: Dictionary) -> void:
 
 
 ## Trifft ein Strahl einen Schalter? Wände dazwischen verdecken ihn.
-func _ziel_unter(von: Vector3, richtung: Vector3, layer: int = SCHALTER_LAYER) -> Dictionary:
-	var q := PhysicsRayQueryParameters3D.create(von, von + richtung * 5.0, layer | 1)
+func _ziel_unter(von: Vector3, richtung: Vector3, layer: int = SCHALTER_LAYER, weite: float = 5.0) -> Dictionary:
+	var q := PhysicsRayQueryParameters3D.create(von, von + richtung * weite, layer | 1)
 	q.collide_with_areas = true
 	var treffer := get_world_3d().direct_space_state.intersect_ray(q)
 	if treffer and treffer.collider is Area3D:
@@ -235,20 +238,57 @@ func _physics_process(delta: float) -> void:
 	origin.set("gesperrt", sperre)
 
 
-## Einfacher Modus: nur mit Grip fassen und ziehen; keine Schalter, Strahlen oder Messkugel.
+## Einfacher Modus: mit Grip fassen und ziehen, Schalter nur, wenn man darauf zeigt.
+## Kein Maßband, keine Messkugel.
 func _ruhe() -> void:
-	for hand in _haende:
-		hand.strahl.visible = false
+	var origin: Node = _haende[0].aim.get_parent()
+	var belegt: Array[bool] = [false, false]
+	for i in _haende.size():
+		var hand := _haende[i]
+		var aim: XRController3D = hand.aim
 		hand.kugel.visible = false
 		hand.stellt = false
-		var grip: bool = hand.aim.is_button_pressed("grip_click")
-		if not _halte(hand, grip) and grip and not hand.grip:
-			_fasse(hand)
+		var trigger: bool = aim.is_button_pressed("trigger_click")
+		var grip: bool = aim.is_button_pressed("grip_click")
+		var fasst := _halte(hand, grip)
+		if not fasst and grip and not hand.grip:
+			fasst = _fasse(hand)
+
+		# Hand mit Waffe (Zombie-Modus) schaltet nicht
+		var geht := origin.get_node_or_null("LeftController" if i == 0 else "RightController")
+		var treffer := {}
+		if not fasst and not (geht and geht.has_meta("waffe")):
+			treffer = _ziel_unter(aim.global_position, -aim.global_basis.z, SCHALTER_LAYER, NAH)
+		# gleiche Schwelle wie beim Gehen (xr_locomotion.gd)
+		var gedrueckt: bool = aim.get_float("trigger") > 0.3
+		hand.am_schalter = (not treffer.is_empty() and (hand.am_schalter or not hand.gedrueckt)) \
+				or (hand.am_schalter and gedrueckt)
+		hand.gedrueckt = gedrueckt
+		belegt[i] = hand.am_schalter
+
+		_zeige_strahl(hand, treffer if hand.am_schalter else {})
+		if hand.am_schalter and treffer:
+			if trigger and not hand.trigger and treffer.collider.has_meta("trigger"):
+				treffer.collider.get_meta("trigger").call()
+				aim.trigger_haptic_pulse("haptic", 0.0, 0.4, 0.03, 0.0)
+			if grip and not hand.grip and treffer.collider.has_meta("grip"):
+				treffer.collider.get_meta("grip").call()
 		# gedrückte Tasten merken, damit beim Umschalten nichts ausgelöst wird
-		hand.trigger = hand.aim.is_button_pressed("trigger_click")
+		hand.trigger = trigger
 		hand.grip = grip
 	_massband.loesche()
-	_haende[0].aim.get_parent().set("gesperrt", false)
+	origin.set("gesperrt", false)
+	origin.set("am_schalter", belegt)
+
+
+## Strahl bis zum Treffer, ohne Treffer aus.
+func _zeige_strahl(hand: Dictionary, treffer: Dictionary) -> void:
+	var strahl: MeshInstance3D = hand.strahl
+	strahl.visible = not treffer.is_empty()
+	if strahl.visible:
+		var laenge: float = (hand.aim as Node3D).global_position.distance_to(treffer.position)
+		strahl.scale.z = laenge
+		strahl.position = Vector3(0, 0, -laenge * 0.5)
 
 
 ## Grip ins Leere plus Thumbstick verschiebt die Messkugel. true = Fortbewegung sperren.
@@ -286,11 +326,7 @@ func _bediene(hand: Dictionary) -> void:
 		return
 
 	var treffer := _ziel_unter(von, -aim.global_basis.z)
-	strahl.visible = not treffer.is_empty()
-	if strahl.visible:
-		var laenge := von.distance_to(treffer.position)
-		strahl.scale.z = laenge
-		strahl.position = Vector3(0, 0, -laenge * 0.5)
+	_zeige_strahl(hand, treffer)
 	if trigger and not hand.trigger:
 		if treffer and treffer.collider.has_meta("trigger"):
 			treffer.collider.get_meta("trigger").call()
@@ -357,7 +393,8 @@ func _erzeuge_zielstrahlen() -> void:
 		kugel.mesh = punkt
 		aim.add_child(kugel)
 		_haende.append({"aim": aim, "strahl": strahl, "kugel": kugel, "abstand": 0.0, "stellt": false,
-				"trigger": false, "grip": false, "gefasst": {}})
+				"trigger": false, "grip": false, "gefasst": {},
+				"am_schalter": false, "gedrueckt": false})
 
 
 func _unhandled_input(event: InputEvent) -> void:

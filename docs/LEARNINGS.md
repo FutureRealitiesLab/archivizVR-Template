@@ -105,6 +105,8 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 
 ## Controller
 
+- Einfacher Modus und Raffstore-Schalter teilen sich den Trigger: Die Hand übernimmt die Schalterfunktion nur,
+  wenn beim Draufzeigen der Trigger nicht schon gedrückt ist (`raffstore.gd`, `am_schalter`), Reichweite 2,5 m.
 - VR startet im einfachen Modus (`XRManager.einfach`): nur Trigger = vorwärts. A rechts 1 s halten
   schaltet um; A kurz (nächste Szene) löst deshalb erst beim Loslassen aus.
 - `assets/controller/`: `pico-4u` aus den WebXR Input Profiles (MIT, Lizenz liegt daneben), Ursprung

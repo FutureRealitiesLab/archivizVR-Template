@@ -26,7 +26,9 @@ mit automatischem First-Person-View Fallback für Desktop.
   1,5 m weit reicht (1,5 m/s) und nach unten geneigt kürzer und langsamer wird, ab 75 Grad steht man.
   Geführt wird er vom Controller des zuletzt gedrückten Triggers. **A eine Sekunde halten** schaltet auf alle
   Funktionen um und genauso zurück. Im einfachen Modus gehen Zimmertüren und Haustür beim
-  Darauf-zu-Gehen 1 m vorher von selbst auf. Die folgenden Punkte gelten für „alle Funktionen“.
+  Darauf-zu-Gehen 1 m vorher von selbst auf. Zeigt ein Controller aus höchstens
+  2,5 m auf einen Raffstore-Schalter, wird er zum Schalter (Trigger fahren/stoppen, Grip Lamellen) und geht
+  solange nicht. Die folgenden Punkte gelten für „alle Funktionen“.
 - **Schiebetüren:** mit Grip am Blatt fassen und entlang der Längsachse schieben (noch ohne Anschlag).
 - **Falttüren:** mit Grip am Griff, zur Zarge oder zur Faltseite ziehen.
   Am Desktop rechte Maustaste.

@@ -17,6 +17,8 @@ var richtung := Vector3.FORWARD
 var weite := 0.0
 ## Bodenhöhe unter dem Aufsetzpunkt, von xr_locomotion.gd im Physikschritt gesetzt
 var boden_y := 0.0
+## Je Hand: zeigt sie auf einen Schalter, gibt es für sie keinen Bogen
+var am_schalter: Array[bool] = [false, false]
 
 var _hand: XRController3D                  # führende Hand, Pose "aim"
 var _haende: Array[XRController3D] = []    # links, rechts
@@ -74,7 +76,8 @@ func _bestimme_richtung() -> void:
 func _process(_delta: float) -> void:
 	if not _hand.is_inside_tree() or not _hand.get_is_active():
 		_hand = _haende[0] if _hand == _haende[1] else _haende[1]
-	visible = XRManager.einfach and _hand.is_inside_tree() and _hand.get_is_active()
+	visible = XRManager.einfach and _hand.is_inside_tree() and _hand.get_is_active() \
+			and not am_schalter[_haende.find(_hand)]
 	if not visible:
 		return
 	_bestimme_richtung()
