@@ -14,10 +14,9 @@ import sys
 PROJEKT = pathlib.Path(__file__).resolve().parent.parent
 ASSETS = PROJEKT / "assets"
 SZENEN = PROJEKT / "scenes" / "environment"
-# Entwurf A24-261229 (Falttüren im OG), auf Wunsch die einzige Variante, obwohl er im Blender-Ordner
-# inzwischen im Archiv liegt. Frühere Stände stehen in der Git-Historie.
-MODELLE = "archiv/varianten/export_foto_261229"
-KOLLIDER = "archiv/varianten/export_collider_261229"
+# Hauptentwurf A24-261229 (Falttüren im OG); frühere Stände stehen in der Git-Historie
+MODELLE = "export_foto_261229"
+KOLLIDER = "export_collider_261229"
 
 
 def lese(pfad):

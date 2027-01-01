@@ -128,10 +128,8 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 
 ## Foto-Bake
 
-- Es gibt nur eine Szene, `a24_foto.tscn`, mit dem Bake A24-261229 (Falttüren). Entscheidung vom 1.1.:
-  Im Blender-Ordner liegt dieser Entwurf seit demselben Tag unter `archiv\varianten\`, laut `UEBERGABE_01-01.md`
-  ist dort `A24-261227` (Schiebetüren) die Hauptvariante. Vor dem nächsten Import klären, welcher Stand gilt,
-  und `MODELLE`/`KOLLIDER` in `tools/foto_szenen.py` entsprechend setzen.
+- Hauptentwurf ist `A24-261229` (Falttüren), Exporte `export_foto_261229` und `export_collider_261229`.
+  Es gibt nur eine Szene, `a24_foto.tscn`. Die Schiebetür-Version `A24-261227` ist archiviert.
 - `.import`-Dateien nie aus Blender kopieren. Neue Modelle bekommen die Einstellungen von `EG.gltf`.
 - Ein in Blender offen exportierter Flügel steht auch in Godot offen (erster Griff oder Klick schließt).
 - Noch ungetestet: Ausrichtung des Himmels (helle Seite nach Südsüdost) und die Wirkung der Sonne
