@@ -1,9 +1,12 @@
-## Erzeugt aus a24 das kleine Modell für den Handy-Viewer: viewer/haus.dat (gzip).
+## Erzeugt aus den beiden a24-Szenen die kleinen Modelle für den Handy-Viewer:
+## viewer/haus.dat und viewer/haus_variante.dat (gzip).
 ## Nach jedem neuen Bake vor dem APK-Export laufen lassen:
 ##   godot --headless --path . -s tools/viewer_modell.gd
 ##
-## Inhalt: u32 Länge des JSON-Kopfs, JSON (Bilder, Teile), dann die Binärdaten.
+## Inhalt: u32 Länge des JSON-Kopfs, JSON (Bilder, Teile, Raffstores), dann die Binärdaten.
 ## Flächen gleichen Materials werden zusammengefasst; Ecke = x, y, z, u, v (float32).
+## Bewegliche Teile (Flügel, Türen, Schiebetüren samt Griffen) bleiben unter dem Namen ihres
+## Blatts getrennt ("knoten"), passend zu drehfenster.gd, viewer_stand().
 extends SceneTree
 
 const KANTE := 512
@@ -14,7 +17,17 @@ var _bild_nr := {}
 
 
 func _init() -> void:
-	var szene: Node3D = load("res://scenes/environment/a24_foto.tscn").instantiate()
+	_erzeuge("res://scenes/environment/a24_foto.tscn", "haus", "res://assets/Exportfoto/raffstores.json")
+	_erzeuge("res://scenes/environment/a24_foto_variante.tscn", "haus_variante",
+			"res://assets/Exportfoto_variante/raffstores.json")
+	quit()
+
+
+func _erzeuge(pfad_szene: String, name: String, raffstores: String) -> void:
+	_daten = PackedByteArray()
+	_bilder = []
+	_bild_nr = {}
+	var szene: Node3D = load(pfad_szene).instantiate()
 	var gruppen := {}
 	for mesh: MeshInstance3D in szene.get_node("Modell").find_children("*", "MeshInstance3D", true, false):
 		# nicht in den Baum gehängt (sonst laufen die Skripte), Lage selbst aufmultiplizieren
@@ -28,21 +41,22 @@ func _init() -> void:
 		if not sichtbar:
 			continue
 		for i in mesh.mesh.get_surface_count():
-			_sammle(gruppen, mesh.mesh.surface_get_arrays(i), mesh.get_active_material(i), lage)
+			_sammle(gruppen, mesh.mesh.surface_get_arrays(i), mesh.get_active_material(i), lage, _knoten(mesh))
 
 	var teile: Array = []
 	for g: Dictionary in gruppen.values():
 		var ecken: PackedFloat32Array = g.ecken
 		var index: PackedInt32Array = g.index
 		teile.append({
-			"bild": g.bild, "farbe": g.farbe,
+			"bild": g.bild, "farbe": g.farbe, "knoten": g.knoten,
 			"ecken": [_daten.size(), ecken.size() / 5],
 			"index": [_daten.size() + ecken.size() * 4, index.size()],
 		})
 		_daten.append_array(ecken.to_byte_array())
 		_daten.append_array(index.to_byte_array())
 
-	var kopf := JSON.stringify({"bilder": _bilder, "teile": teile}).to_utf8_buffer()
+	var kopf := JSON.stringify({"bilder": _bilder, "teile": teile,
+			"raffstores": _raffstores(raffstores)}).to_utf8_buffer()
 	while (4 + kopf.size()) % 4 != 0:
 		kopf.append(32)
 	var alles := PackedByteArray()
@@ -50,15 +64,43 @@ func _init() -> void:
 	alles.encode_u32(0, kopf.size())
 	alles.append_array(kopf)
 	alles.append_array(_daten)
-	var datei := FileAccess.open("res://viewer/haus.dat", FileAccess.WRITE)
+	var ziel := "res://viewer/%s.dat" % name
+	var datei := FileAccess.open(ziel, FileAccess.WRITE)
 	datei.store_buffer(alles.compress(FileAccess.COMPRESSION_GZIP))
 	datei.close()
-	print("Viewer-Modell: %d Teile, %d Bilder, %.1f MB entpackt, %.1f MB gepackt" % [teile.size(),
-			_bilder.size(), alles.size() / 1e6, FileAccess.get_file_as_bytes("res://viewer/haus.dat").size() / 1e6])
-	quit()
+	print("Viewer-Modell %s: %d Teile, %d Bilder, %.1f MB entpackt, %.1f MB gepackt" % [name, teile.size(),
+			_bilder.size(), alles.size() / 1e6, FileAccess.get_file_as_bytes(ziel).size() / 1e6])
+	szene.free()
 
 
-func _sammle(gruppen: Dictionary, a: Array, material: Material, lage: Transform3D) -> void:
+## Name des Blatts, mit dem sich dieses Mesh bewegt, "" = steht fest.
+func _knoten(mesh: MeshInstance3D) -> String:
+	var n := String(mesh.name)
+	if "_Flügel_" in n or n.begins_with("Schiebet") or "_Blatt" in n and ("_Tür_" in n or "_Falttür_" in n):
+		return n
+	if "_Griff" in n and ("_Tür_" in n or "_Falttür_" in n):
+		var stamm := n.get_slice("_Griff", 0)
+		var flagge := n.get_slice("_Griff", 1).left(2)
+		var blatt := stamm + "_Blatt" + (flagge if flagge in ["_A", "_B"] else "")
+		if "_Falttür_" in n:
+			blatt = stamm + "_Blatt_B"
+		for nachbar in mesh.get_parent().get_children():
+			if String(nachbar.name).begins_with(blatt):
+				return String(nachbar.name)
+	return ""
+
+
+## Lage und Maße der Raffstores, wie raffstore.gd sie baut.
+## (raffstore.gd lässt sich mit -s nicht laden, deshalb direkt aus der JSON)
+func _raffstores(pfad: String) -> Array:
+	var liste: Array = []
+	for e: Dictionary in (load(pfad) as JSON).data:
+		liste.append({"p": e.position, "yaw": e.yaw, "b": e.width, "h": e.height, "s": e.slat_w,
+				"z": e.depth - e.slat_w * 0.5 - 0.041})
+	return liste
+
+
+func _sammle(gruppen: Dictionary, a: Array, material: Material, lage: Transform3D, knoten: String) -> void:
 	var bild := -1
 	var farbe := [0.8, 0.8, 0.8, 1.0]
 	var m := material as BaseMaterial3D
@@ -70,9 +112,9 @@ func _sammle(gruppen: Dictionary, a: Array, material: Material, lage: Transform3
 		if textur:
 			bild = _bild(textur)
 
-	var schluessel := "%d %s" % [bild, farbe]
+	var schluessel := "%s %d %s" % [knoten, bild, farbe]
 	if not gruppen.has(schluessel):
-		gruppen[schluessel] = {"bild": bild, "farbe": farbe, "ecken": PackedFloat32Array(), "index": PackedInt32Array()}
+		gruppen[schluessel] = {"bild": bild, "farbe": farbe, "knoten": knoten, "ecken": PackedFloat32Array(), "index": PackedInt32Array()}
 	var g: Dictionary = gruppen[schluessel]
 	var punkte: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 	var uv = a[Mesh.ARRAY_TEX_UV]

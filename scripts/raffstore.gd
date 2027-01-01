@@ -36,6 +36,7 @@ var _massband: Node3D
 
 
 func _ready() -> void:
+	add_to_group("viewer_raffstore")
 	_massband = Massband.new()
 	add_child(_massband)
 	_lamellen_material = ShaderMaterial.new()
@@ -426,6 +427,11 @@ func fahre_alle(prozent: float) -> void:
 func orte() -> Array:
 	return _stores.map(func(s): return (s.wurzel as Node3D).to_global(
 			Vector3(s.e.width * 0.5, s.e.height * 0.5, 0.0)))
+
+
+## Für den Handy-Viewer: je Raffstore Stand (%) und Lamellenwinkel.
+func viewer_stand() -> Array:
+	return _stores.map(func(s): return [snappedf(s.stand, 0.1), s.winkel])
 
 
 func zustand() -> Array:

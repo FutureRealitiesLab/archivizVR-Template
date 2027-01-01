@@ -6,6 +6,7 @@ Kopiert die Export-Ordner aus VARIANTEN samt Kollidern (ohne People) und schreib
 a24_foto_variante.tscn neu aus a24_foto.tscn. a24_foto.tscn ist die Hauptszene: dort
 ändern, danach dieses Skript erneut laufen lassen. Danach in Godot importieren.
 """
+import json
 import pathlib
 import re
 import shutil
@@ -68,6 +69,25 @@ def variante(text):
     return text.replace("res://assets/kollision/kollider.glb", "res://assets/kollision/kollider_variante.glb")
 
 
+def absturzsicherung(text, modelle):
+    """Ankleidefenster (OG West_02) bodentief, aber ohne sichtbare Absturzsicherung im Export:
+    die des Nachbarfensters ein zweites Mal setzen, auf 0,62 m halbiert. Maße aus dem Blender-Stand
+    A24-261229; entfällt, sobald der Export eine eigene mitbringt."""
+    option = modelle / "Option_Sturzsicherung.gltf"
+    fenster = json.loads(lese(modelle / "OG_Fenster.gltf"))
+    if not option.exists() or "West_02_Sturzsicherung" in lese(option):
+        return text
+    for knoten in fenster["nodes"]:
+        if knoten.get("name", "").startswith("OG_Fenster_West_02_Flügel"):
+            teile = fenster["meshes"][knoten["mesh"]]["primitives"]
+            if max(fenster["accessors"][t["attributes"]["POSITION"]]["max"][1] for t in teile) < 1.8:
+                return text     # festes Unterlicht, keine Sicherung nötig
+    muster = re.search(r'\[node name="Option_Sturzsicherung" parent="Modell" instance=ExtResource\("([^"]+)"\)\]\n', text)
+    zusatz = (f'[node name="Sturzsicherung_Ankleide" parent="Modell" instance=ExtResource("{muster[1]}")]\n'
+              "transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, -3.585)\n\n")
+    return text[:muster.start()] + zusatz + text[muster.start():]
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -79,6 +99,7 @@ def main():
                    "res://assets/kollision/kollider_variante.glb")
 
     text = variante(lese(SZENEN / "a24_foto.tscn"))
+    text = absturzsicherung(text, ASSETS / VARIANTEN[1][1])
     fehlt = [p for p in re.findall(r'path="res://(assets/[^"]+)"', text) if not (PROJEKT / p).exists()]
     if fehlt:
         sys.exit("Fehlt (Bake fertig?): " + ", ".join(fehlt))

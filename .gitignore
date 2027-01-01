@@ -78,4 +78,4 @@ desktop.ini
 # - *.ogg
 
 # Handy-Viewer: wird aus der Szene erzeugt (tools/viewer_modell.gd)
-viewer/haus.dat
+viewer/haus*.dat

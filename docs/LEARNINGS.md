@@ -89,11 +89,20 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 
 - Stream (Casting) geht bei Pico nicht aufs iPhone. Deshalb schickt die App nur die Kameralage
   (`scripts/viewer_server.gd`, HTTP + Server-Sent Events), das Handy rendert selbst (`viewer/index.html`, WebGL2 ohne Bibliotheken).
-- `viewer/haus.dat` erzeugt `tools/viewer_modell.gd` aus `a24_foto.tscn`, also nur aus der Hauptvariante (Texturen 512 px, ca. 20 MB). Liegt nicht in git;
-  nach neuem Bake neu erzeugen. Ins APK kommt `viewer/` über `include_filter` im Pico-Preset.
+- `tools/viewer_modell.gd` erzeugt `viewer/haus.dat` und `viewer/haus_variante.dat` aus den beiden a24-Szenen
+  (Texturen 512 px, je ca. 19 MB). Liegen nicht in git; nach neuem Bake neu erzeugen. Ins APK kommt `viewer/`
+  über `include_filter` im Pico-Preset.
+- Das Handy merkt sich die Modelle in IndexedDB (geht über http, der Cache-Speicher nur über https) und lädt nur
+  bei neuer Prüfsumme. Die App schickt Modellname und MD5 mit der Position.
+- Bewegliches: Flügel, Türen und Schiebetüren sind im Viewer-Modell eigene Teile unter dem Namen ihres Blatts,
+  die App schickt deren Bewegung gegenüber dem Export. Raffstores zeichnet das Handy selbst aus
+  `raffstores.json` und dem Stand. Neue bewegliche Bauteile brauchen beides (`drehfenster.gd` `viewer_stand`,
+  `viewer_modell.gd` `_knoten`).
+- `-s`-Skripte kennen beim Laden keine Autoloads: Meldungen dazu beim Erzeugen sind harmlos, Werte aus
+  solchen Skripten aber nicht lesbar.
 - Braucht `permissions/internet=true`. Jeder im selben WLAN kann zusehen und die Modi schalten (`POST /modus/sc|zo/0|1`
   mit Kopf `X-ArchViz`, damit fremde Webseiten nicht schalten können). Gäste-WLANs sperren oft Gerät zu Gerät.
-- Türen, Fenster, Raffstores und Szenenwechsel werden nicht übertragen.
+- Grusel- und Zombie-Effekte werden nicht übertragen.
 
 ## Controller
 
@@ -131,6 +140,8 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 - Noch ungetestet: Ausrichtung des Himmels (helle Seite nach Südsüdost) und die Wirkung der Sonne
   auf die PBR-Teile.
 - `Option_Sturzsicherung` liegt sichtbar unter `Modell` (ohne Kollision).
+- Sie deckt nur `OG_Fenster_West_01`. Ist das Ankleidefenster `West_02` bodentief (Variante A24-261229), setzt
+  `tools/foto_szenen.py` sie dort ein zweites Mal, halb so breit. Entfällt, sobald der Export eine eigene hat.
 
 ## APK exportieren
 

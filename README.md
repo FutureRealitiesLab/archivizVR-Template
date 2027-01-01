@@ -17,6 +17,8 @@ mit automatischem First-Person-View Fallback für Desktop.
   rechte Fenster und Türen.
 - **Handy-Viewer:** Handy im selben WLAN, im Browser die Adresse öffnen (klebt in der Brille außen am Griff
   des rechten Controllers, Port 8080). Ich-Ansicht wie in der Brille und Übersicht von oben.
+  Folgt der Szene der Brille, zeigt bewegte Fenster, Türen und Raffstores und behält das Modell
+  im Browser (neu geladen wird nur nach Änderungen).
   Unten links schalten **sc** (Grusel) und **zo** (Zombies) die Easter Eggs ein und aus.
   **Nach jedem neuen Bake** vor dem APK-Export: `godot --headless --path . -s tools/viewer_modell.gd`
 - **Start in VR:** einfacher Modus, nur Trigger = gehen und Grip = Fenster, Türen und

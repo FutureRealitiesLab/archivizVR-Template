@@ -47,6 +47,7 @@ const MAUS_LAYER: int = 16       # nur für die Maus, der VR-Zielstrahl sieht ih
 var _fluegel: Array[Dictionary] = []
 var _schieber: Array[Dictionary] = []   # mesh, start, achse (im Elternraum), stand (m)
 var _falt: Array[Dictionary] = []       # a, b, Ausgangslage, seite, griffpunkt, stand, ziel
+var _ruhelage := {}                     # Mesh -> Kehrwert der Lage wie exportiert (Handy-Viewer)
 
 
 func _ready() -> void:
@@ -67,6 +68,27 @@ func _ready() -> void:
 		var laengs := Vector3.RIGHT if box.size.x > box.size.z else Vector3.BACK
 		_schieber.append({"mesh": mesh, "start": mesh.position,
 				"achse": (mesh.basis * laengs).normalized(), "stand": 0.0})
+	for f in _fluegel + _schieber:
+		_ruhelage[f.mesh] = (f.mesh as Node3D).global_transform.affine_inverse()
+	for f in _falt:
+		for blatt: Node3D in [f.a, f.b]:
+			_ruhelage[blatt] = blatt.global_transform.affine_inverse()
+	add_to_group("viewer_teil")
+
+
+## Für den Handy-Viewer: Name -> Bewegung gegenüber dem Export (Welt) als 12 Zahlen
+## (Basis spaltenweise, dann Ursprung). Nur was bewegt ist. Griffe fahren mit ihrem Blatt.
+func viewer_stand() -> Dictionary:
+	var bewegt := {}
+	for mesh: Node3D in _ruhelage:
+		var d: Transform3D = mesh.global_transform * (_ruhelage[mesh] as Transform3D)
+		if d.is_equal_approx(Transform3D.IDENTITY):
+			continue
+		var zahlen: Array = []
+		for v: Vector3 in [d.basis.x, d.basis.y, d.basis.z, d.origin]:
+			zahlen.append_array([snappedf(v.x, 0.0001), snappedf(v.y, 0.0001), snappedf(v.z, 0.0001)])
+		bewegt[String(mesh.name)] = zahlen
+	return bewegt
 
 
 func _erfasse(mesh: MeshInstance3D) -> void:
