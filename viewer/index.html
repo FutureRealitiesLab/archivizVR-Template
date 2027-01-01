@@ -159,7 +159,7 @@ async function lade(name, stand) {
 		});
 		teile.sort((a, b) => (a.farbe[3] < 1) - (b.farbe[3] < 1));   // Durchsichtiges zuletzt
 		raffstores = kopf.raffstores || [];
-		geladen = name + stand;
+		geladen = stand;
 		meldung = "";
 	} catch (e) {
 		meldung = "Fehler: " + e.message;
@@ -213,7 +213,7 @@ quelle.onmessage = e => {
 	ziel = JSON.parse(e.data);
 	zuletzt = performance.now();
 	zeigeModi();
-	if (!laedt && geladen !== ziel.m + ziel.v) lade(ziel.m, ziel.v);
+	if (!laedt && geladen !== ziel.v) lade("haus", ziel.v);
 };
 
 // ---- Schalter für die Modi (nur im einfachen Modus der Brille) ----

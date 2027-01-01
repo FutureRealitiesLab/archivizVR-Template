@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1")
 folder = "res://scenes/environment"
-scenes = PackedStringArray("res://scenes/environment/a24_foto.tscn", "res://scenes/environment/a24_foto_variante.tscn", "res://scenes/environment/demo_room.tscn")
+scenes = PackedStringArray("res://scenes/environment/a24_foto.tscn", "res://scenes/environment/demo_room.tscn")
 disabled = PackedStringArray("res://scenes/environment/demo_room.tscn")

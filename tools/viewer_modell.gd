@@ -1,5 +1,4 @@
-## Erzeugt aus den beiden a24-Szenen die kleinen Modelle für den Handy-Viewer:
-## viewer/haus.dat und viewer/haus_variante.dat (gzip).
+## Erzeugt aus a24 das kleine Modell für den Handy-Viewer: viewer/haus.dat (gzip).
 ## Nach jedem neuen Bake vor dem APK-Export laufen lassen:
 ##   godot --headless --path . -s tools/viewer_modell.gd
 ##
@@ -18,15 +17,10 @@ var _bild_nr := {}
 
 func _init() -> void:
 	_erzeuge("res://scenes/environment/a24_foto.tscn", "haus", "res://assets/Exportfoto/raffstores.json")
-	_erzeuge("res://scenes/environment/a24_foto_variante.tscn", "haus_variante",
-			"res://assets/Exportfoto_variante/raffstores.json")
 	quit()
 
 
 func _erzeuge(pfad_szene: String, name: String, raffstores: String) -> void:
-	_daten = PackedByteArray()
-	_bilder = []
-	_bild_nr = {}
 	var szene: Node3D = load(pfad_szene).instantiate()
 	var gruppen := {}
 	for mesh: MeshInstance3D in szene.get_node("Modell").find_children("*", "MeshInstance3D", true, false):

@@ -9,15 +9,14 @@ mit automatischem First-Person-View Fallback für Desktop.
 ## Aktueller Stand (28.12.2026)
 
 - **Zielgerät:** Pico 4 Ultra Enterprise, Export-Preset "Pico 4 Ultra Enterprise". Meta ist zurückgestellt.
-- **Szenen:** `a24_foto` (Haustür mit Seitenfenster) und `a24_foto_variante` (Test: Entwurf A24-261229 mit
-  Falttüren im OG), beide ohne People,
-  Wechsel mit A/B. Die früheren Szenen (Set 1 und People) stehen in der Git-Historie bis `777dd6b`.
+- **Szene:** `a24_foto`, Entwurf A24-261229 mit Falttüren im OG. Es gibt nur diese eine; frühere Stände und
+  Varianten stehen in der Git-Historie.
 - **Bedienung in VR:** Trigger schaltet Raffstores. Fenster und Türen nur mit Grip am Griff,
   stufenlos, jeder Flügel für sich, Fenster bis zur Wand (höchstens 180 Grad). Am Desktop: linke Maustaste Raffstores,
   rechte Fenster und Türen.
 - **Handy-Viewer:** Handy im selben WLAN, im Browser die Adresse öffnen (klebt in der Brille außen am Griff
   des rechten Controllers, Port 8080). Ich-Ansicht wie in der Brille und Übersicht von oben.
-  Folgt der Szene der Brille, zeigt bewegte Fenster, Türen und Raffstores und behält das Modell
+  Zeigt bewegte Fenster, Türen und Raffstores und behält das Modell
   im Browser (neu geladen wird nur nach Änderungen).
   Unten links schalten **sc** (Grusel) und **zo** (Zombies) die Easter Eggs ein und aus.
   **Nach jedem neuen Bake** vor dem APK-Export: `godot --headless --path . -s tools/viewer_modell.gd`
@@ -29,7 +28,7 @@ mit automatischem First-Person-View Fallback für Desktop.
   Funktionen um und genauso zurück. Im einfachen Modus gehen Zimmertüren und Haustür beim
   Darauf-zu-Gehen 1 m vorher von selbst auf. Die folgenden Punkte gelten für „alle Funktionen“.
 - **Schiebetüren:** mit Grip am Blatt fassen und entlang der Längsachse schieben (noch ohne Anschlag).
-- **Falttüren** (nur Test-Variante): mit Grip am Griff, zur Zarge oder zur Faltseite ziehen.
+- **Falttüren:** mit Grip am Griff, zur Zarge oder zur Faltseite ziehen.
   Am Desktop rechte Maustaste.
 - **Controller:** Pico-Modelle mit beweglichen Tasten; Beschriftungen erscheinen beim Ansehen.
 - **Maßband:** Trigger bzw. Linksklick neben einem Schalter setzt Punkt A, dann Punkt B, dann löschen.

@@ -1,8 +1,8 @@
 ## Autoload "ViewerServer": Handy-Viewer im selben WLAN.
 ##
-## Liefert über HTTP die Seite (viewer/index.html) und die Modelle (viewer/haus*.dat) aus und
-## schickt auf /pose laufend Ort und Blickrichtung der Kamera, das Modell zur laufenden Szene
-## (mit Prüfsumme, damit das Handy nur bei Änderungen neu lädt) sowie bewegte Türen, Fenster und
+## Liefert über HTTP die Seite (viewer/index.html) und das Modell (viewer/haus.dat) aus und
+## schickt auf /pose laufend Ort und Blickrichtung der Kamera, dessen Prüfsumme
+## (, damit das Handy nur bei Änderungen neu lädt) sowie bewegte Türen, Fenster und
 ## Raffstores (Server-Sent Events, der Browser verbindet sich nach Abbrüchen selbst neu). Entgegengenommen wird nur POST /modus/<kürzel>/<0|1>,
 ## die Schalter für die Modi der Gruppe "spielmodus" (Grusel "sc", Zombies "zo").
 ## Jeder im selben Netz kann zusehen und schalten.
@@ -14,9 +14,7 @@ const BROCKEN := 262144         # höchstens so viel je Bild und Verbindung send
 const SEITEN := {
 	"/": ["res://viewer/index.html", "text/html; charset=utf-8", ""],
 	"/haus.dat": ["res://viewer/haus.dat", "application/octet-stream", "Content-Encoding: gzip\r\n"],
-	"/haus_variante.dat": ["res://viewer/haus_variante.dat", "application/octet-stream", "Content-Encoding: gzip\r\n"],
 }
-const MODELLE: Array[String] = ["haus", "haus_variante"]
 
 ## Adresse fürs Handy, "" = kein Netz
 var adresse := ""
@@ -24,7 +22,7 @@ var adresse := ""
 var _server := TCPServer.new()
 var _gaeste: Array[Dictionary] = []   # tcp, anfrage, ausgabe, ab, pose, seit
 var _zeit := 0.0
-var _stand := {}                      # Modell -> Prüfsumme
+var _stand := ""                      # Prüfsumme des Modells
 
 
 func _ready() -> void:
@@ -33,10 +31,7 @@ func _ready() -> void:
 		push_warning("ViewerServer: Port %d nicht frei." % PORT)
 		set_process(false)
 		return
-	for modell in MODELLE:
-		var pfad := "res://viewer/%s.dat" % modell
-		if FileAccess.file_exists(pfad):
-			_stand[modell] = FileAccess.get_md5(pfad)
+	_stand = FileAccess.get_md5("res://viewer/haus.dat")
 	for ip in IP.get_local_addresses():
 		if ip.begins_with("192.168.") or ip.begins_with("10.") or (ip.begins_with("172.") \
 				and ip.get_slice(".", 1).to_int() >= 16 and ip.get_slice(".", 1).to_int() <= 31):
@@ -71,16 +66,14 @@ func _pose() -> PackedByteArray:
 	var modi := {}
 	for modus in get_tree().get_nodes_in_group("spielmodus"):
 		modi[modus.KUERZEL] = modus.fern_stand()
-	var modell: String = MODELLE[1] if "variante" in SceneManager.get_current_scene_path() else MODELLE[0]
 	var bewegt := {}
 	var raffstores: Array = []
 	for teil in get_tree().get_nodes_in_group("viewer_teil"):
 		bewegt.merge(teil.viewer_stand())
 	for teil in get_tree().get_nodes_in_group("viewer_raffstore"):
 		raffstores = teil.viewer_stand()
-	return ("data: {\"p\":[%.3f,%.3f,%.3f],\"q\":[%.4f,%.4f,%.4f,%.4f],\"einfach\":%s,\"modi\":%s,\"m\":\"%s\",\"v\":\"%s\",\"b\":%s,\"r\":%s}\n\n"
-			% [p.x, p.y, p.z, q.x, q.y, q.z, q.w, XRManager.einfach, JSON.stringify(modi), modell,
-			_stand.get(modell, ""), JSON.stringify(bewegt), JSON.stringify(raffstores)]).to_utf8_buffer()
+	return ("data: {\"p\":[%.3f,%.3f,%.3f],\"q\":[%.4f,%.4f,%.4f,%.4f],\"einfach\":%s,\"modi\":%s,\"v\":\"%s\",\"b\":%s,\"r\":%s}\n\n"
+			% [p.x, p.y, p.z, q.x, q.y, q.z, q.w, XRManager.einfach, JSON.stringify(modi), _stand, JSON.stringify(bewegt), JSON.stringify(raffstores)]).to_utf8_buffer()
 
 
 ## Der eigene Kopf "X-ArchViz" hält fremde Webseiten fern: Ein Browser schickt ihn nur von der

@@ -640,6 +640,9 @@ script = ExtResource("40_uv2")
 
 [node name="Umgebung_K_03_03" parent="Modell" unique_id=1547838722 instance=ExtResource("n62")]
 
+[node name="Sturzsicherung_Ankleide" parent="Modell" instance=ExtResource("n64")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, -3.585)
+
 [node name="Option_Sturzsicherung" parent="Modell" instance=ExtResource("n64")]
 
 [node name="Kollision" parent="." unique_id=1003953826 instance=ExtResource("n63")]

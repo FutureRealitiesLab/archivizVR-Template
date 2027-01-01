@@ -89,11 +89,10 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 
 - Stream (Casting) geht bei Pico nicht aufs iPhone. Deshalb schickt die App nur die Kameralage
   (`scripts/viewer_server.gd`, HTTP + Server-Sent Events), das Handy rendert selbst (`viewer/index.html`, WebGL2 ohne Bibliotheken).
-- `tools/viewer_modell.gd` erzeugt `viewer/haus.dat` und `viewer/haus_variante.dat` aus den beiden a24-Szenen
-  (Texturen 512 px, je ca. 19 MB). Liegen nicht in git; nach neuem Bake neu erzeugen. Ins APK kommt `viewer/`
-  über `include_filter` im Pico-Preset.
+- `tools/viewer_modell.gd` erzeugt `viewer/haus.dat` aus `a24_foto.tscn` (Texturen 512 px, ca. 19 MB).
+  Liegt nicht in git; nach neuem Bake neu erzeugen. Ins APK kommt `viewer/` über `include_filter` im Pico-Preset.
 - Das Handy merkt sich die Modelle in IndexedDB (geht über http, der Cache-Speicher nur über https) und lädt nur
-  bei neuer Prüfsumme. Die App schickt Modellname und MD5 mit der Position.
+  bei neuer Prüfsumme. Die App schickt die MD5 mit der Position.
 - Bewegliches: Flügel, Türen und Schiebetüren sind im Viewer-Modell eigene Teile unter dem Namen ihres Blatts,
   die App schickt deren Bewegung gegenüber dem Export. Raffstores zeichnet das Handy selbst aus
   `raffstores.json` und dem Stand. Neue bewegliche Bauteile brauchen beides (`drehfenster.gd` `viewer_stand`,
@@ -127,15 +126,13 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 - Baken über `Bake.bat`, Kollision getrennt über `Collider.bat` (bei Änderungen an der Architektur beide).
 - Übergabe zwischen Blender und Godot: `UEBERGABE.md` im Blender-Ordner.
 
-## Zwei Varianten (Foto-Bakes)
+## Foto-Bake
 
-- Hauptvariante: `export_foto`. Test-Variante: seit 30.12. `export_foto_261229` (Falttüren); die
-  Haustür-Variante `export_foto_variante` ist verworfen. Welche Ordner gelten, steht in
-  `tools/foto_szenen.py` (`VARIANTEN`). Kollider und Atlanten nicht mischen.
-- Sobald die Bakes fertig sind: `python tools/foto_szenen.py "<Blender-Ordner>"`, dann in Godot importieren.
-- `a24_foto.tscn` ist die Hauptszene (Sonden, Himmel, Sonne). `a24_foto_variante.tscn` wird daraus
-  erzeugt und nicht von Hand geändert.
-- `.import`-Dateien nie aus Blender kopieren. Neue Ordner bekommen die Einstellungen der Hauptvariante.
+- Es gibt nur eine Szene, `a24_foto.tscn`, mit dem Bake A24-261229 (Falttüren). Entscheidung vom 1.1.:
+  Im Blender-Ordner liegt dieser Entwurf seit demselben Tag unter `archiv\varianten\`, laut `UEBERGABE_01-01.md`
+  ist dort `A24-261227` (Schiebetüren) die Hauptvariante. Vor dem nächsten Import klären, welcher Stand gilt,
+  und `MODELLE`/`KOLLIDER` in `tools/foto_szenen.py` entsprechend setzen.
+- `.import`-Dateien nie aus Blender kopieren. Neue Modelle bekommen die Einstellungen von `EG.gltf`.
 - Ein in Blender offen exportierter Flügel steht auch in Godot offen (erster Griff oder Klick schließt).
 - Noch ungetestet: Ausrichtung des Himmels (helle Seite nach Südsüdost) und die Wirkung der Sonne
   auf die PBR-Teile.
