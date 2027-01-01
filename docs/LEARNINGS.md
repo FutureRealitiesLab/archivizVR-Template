@@ -137,8 +137,7 @@ Deshalb überlebt es neue Bakes, solange diese Namen bleiben:
 - Noch ungetestet: Ausrichtung des Himmels (helle Seite nach Südsüdost) und die Wirkung der Sonne
   auf die PBR-Teile.
 - `Option_Sturzsicherung` liegt sichtbar unter `Modell` (ohne Kollision).
-- Sie deckt nur `OG_Fenster_West_01`. Ist das Ankleidefenster `West_02` bodentief (Variante A24-261229), setzt
-  `tools/foto_szenen.py` sie dort ein zweites Mal, halb so breit. Entfällt, sobald der Export eine eigene hat.
+- Sie enthält auch die Sicherung am Ankleidefenster (`OG_Fenster_West_02_Sturzsicherung`).
 
 ## APK exportieren
 

@@ -2,10 +2,9 @@
 
 Aufruf im Projektordner, sobald der Bake fertig ist:
     python tools/foto_szenen.py "<Blender-Ordner>"
-Kopiert den Export-Ordner samt Kollider (ohne People) und setzt in a24_foto.tscn die
-Absturzsicherung am Ankleidefenster. Danach in Godot importieren.
+Kopiert den Export-Ordner samt Kollider (ohne People) und prüft, ob a24_foto.tscn
+alle Dateien findet. Danach in Godot importieren.
 """
-import json
 import pathlib
 import re
 import shutil
@@ -55,27 +54,6 @@ def kopiere_modelle(quelle, ordner):
                            f"res://assets/{ordner}/{datei.name}")
 
 
-def absturzsicherung(text, modelle):
-    """Ankleidefenster (OG West_02) bodentief, aber ohne sichtbare Absturzsicherung im Export:
-    die des Nachbarfensters ein zweites Mal setzen, auf 0,62 m halbiert. Maße aus dem Blender-Stand
-    A24-261229; entfällt, sobald der Export eine eigene mitbringt."""
-    option = modelle / "Option_Sturzsicherung.gltf"
-    fenster = json.loads(lese(modelle / "OG_Fenster.gltf"))
-    if not option.exists() or "West_02_Sturzsicherung" in lese(option):
-        return text
-    for knoten in fenster["nodes"]:
-        if knoten.get("name", "").startswith("OG_Fenster_West_02_Flügel"):
-            teile = fenster["meshes"][knoten["mesh"]]["primitives"]
-            if max(fenster["accessors"][t["attributes"]["POSITION"]]["max"][1] for t in teile) < 1.8:
-                return text     # festes Unterlicht, keine Sicherung nötig
-    if 'name="Sturzsicherung_Ankleide"' in text:
-        return text
-    muster = re.search(r'\[node name="Option_Sturzsicherung" parent="Modell" instance=ExtResource\("([^"]+)"\)\]\n', text)
-    zusatz = (f'[node name="Sturzsicherung_Ankleide" parent="Modell" instance=ExtResource("{muster[1]}")]\n'
-              "transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.5, 0, 0, -3.585)\n\n")
-    return text[:muster.start()] + zusatz + text[muster.start():]
-
-
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -84,11 +62,10 @@ def main():
     shutil.copy2(blender / KOLLIDER / "kollider.glb", ASSETS / "kollision" / "kollider.glb")
 
     szene = SZENEN / "a24_foto.tscn"
-    text = absturzsicherung(lese(szene), ASSETS / "Exportfoto")
+    text = lese(szene)
     fehlt = [p for p in re.findall(r'path="res://(assets/[^"]+)"', text) if not (PROJEKT / p).exists()]
     if fehlt:
         sys.exit("Fehlt (Bake fertig?): " + ", ".join(fehlt))
-    schreibe(szene, text)
     print("Modelle kopiert")
 
 if __name__ == "__main__":

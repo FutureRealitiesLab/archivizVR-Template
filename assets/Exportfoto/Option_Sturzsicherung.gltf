@@ -8,7 +8,8 @@
 		{
 			"name":"Scene",
 			"nodes":[
-				0
+				0,
+				1
 			]
 		}
 	],
@@ -26,6 +27,21 @@
 				16.175085067749023,
 				3.1599998474121094,
 				-15.934139251708984
+			]
+		},
+		{
+			"mesh":1,
+			"name":"OG_Fenster_West_02_Sturzsicherung.001",
+			"rotation":[
+				0,
+				-0.7071066498756409,
+				0,
+				0.70710688829422
+			],
+			"translation":[
+				16.175086975097656,
+				3.1599998474121094,
+				-11.554455757141113
 			]
 		}
 	],
@@ -52,6 +68,19 @@
 					"attributes":{
 						"POSITION":0,
 						"NORMAL":1
+					},
+					"indices":2,
+					"material":0
+				}
+			]
+		},
+		{
+			"name":"OG_Fenster_West_02_Sturzsicherung.001",
+			"primitives":[
+				{
+					"attributes":{
+						"POSITION":3,
+						"NORMAL":4
 					},
 					"indices":2,
 					"material":0
@@ -87,6 +116,28 @@
 			"componentType":5123,
 			"count":432,
 			"type":"SCALAR"
+		},
+		{
+			"bufferView":3,
+			"componentType":5126,
+			"count":288,
+			"max":[
+				0.6200000047683716,
+				0.8999999761581421,
+				0.05999999865889549
+			],
+			"min":[
+				0.004999999888241291,
+				0.04500000178813934,
+				0.014999999664723873
+			],
+			"type":"VEC3"
+		},
+		{
+			"bufferView":4,
+			"componentType":5126,
+			"count":288,
+			"type":"VEC3"
 		}
 	],
 	"bufferViews":[
@@ -107,11 +158,23 @@
 			"byteLength":864,
 			"byteOffset":6912,
 			"target":34963
+		},
+		{
+			"buffer":0,
+			"byteLength":3456,
+			"byteOffset":7776,
+			"target":34962
+		},
+		{
+			"buffer":0,
+			"byteLength":3456,
+			"byteOffset":11232,
+			"target":34962
 		}
 	],
 	"buffers":[
 		{
-			"byteLength":7776,
+			"byteLength":14688,
 			"uri":"Option_Sturzsicherung.bin"
 		}
 	]
